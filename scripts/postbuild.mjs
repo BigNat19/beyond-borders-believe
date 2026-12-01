@@ -37,7 +37,34 @@ for (const name of hidden) {
   }
 }
 
+// Next 16's static export writes segment prefetch payloads as folders (info/__next.info/__PAGE__.txt)
+// while the client requests dotted names (info/__next.info.__PAGE__.txt). A static host can't map
+// one to the other, so write the dotted copies too; otherwise every prefetch logs a 404.
+let flattened = 0;
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (!entry.isDirectory()) continue;
+    if (entry.name.startsWith("__next.")) {
+      const copy = (sub, prefix) => {
+        for (const f of readdirSync(sub, { withFileTypes: true })) {
+          const p = join(sub, f.name);
+          const name = `${prefix}.${f.name}`;
+          if (f.isDirectory()) copy(p, name);
+          else {
+            writeFileSync(join(dir, name), readFileSync(p));
+            flattened++;
+          }
+        }
+      };
+      copy(full, entry.name);
+    } else walk(full);
+  }
+};
+walk(out);
+
 // GitHub Pages must not run Jekyll over the export (it hides folders that start with _).
 writeFileSync(join(out, ".nojekyll"), "");
 
 console.log(hidden.length ? `postbuild: hidden pages removed (${removed.join(", ") || "none built"}).` : "postbuild: no hidden pages.");
+console.log(`postbuild: ${flattened} prefetch payloads copied to the names the client requests.`);

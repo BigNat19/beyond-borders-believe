@@ -18,3 +18,5 @@ build-kit/ref/
 shots/
 .lighthouse/
 build-kit/.claude/
+.playwright-mcp/
+build-kit/.playwright-mcp/

@@ -59,7 +59,7 @@ export const viewport: Viewport = {
 // The hero's entrance runs once: html.m-enter lets its CSS hide the start frame, and only a
 // script can set it, so the hero stands whole without scripts. m-entered ends it for later visits.
 const enterScript =
-  "(function(h){h.classList.add('m-enter');setTimeout(function(){h.classList.add('m-enter-done')},700);setTimeout(function(){h.classList.add('m-entered')},1700)})(document.documentElement)";
+  "(function(h){h.classList.add('m-enter');setTimeout(function(){h.classList.add('m-enter-done')},700);setTimeout(function(){h.classList.add('m-entered')},2400)})(document.documentElement)";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const c = getContent();

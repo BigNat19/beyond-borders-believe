@@ -1,7 +1,7 @@
 import { getContent, money, progress } from "@/lib/content";
 
 /** Progress toward the goal. At $0 it leads with the goal and shows the empty track as a
- *  starting line (gold notch at zero, quarter marks), never "$0 raised of". */
+ *  starting line (gold dot at zero, quarter marks), never "$0 raised of". */
 export function ProgressBar({ large = false, animate = false }: { large?: boolean; animate?: boolean }) {
   const c = getContent();
   const p = progress(c);
@@ -27,6 +27,8 @@ export function ProgressBar({ large = false, animate = false }: { large?: boolea
           </p>
         )}
       </div>
+      <div className="progress__bar">
+      <span className="progress__zero" aria-hidden="true" />
       <div
         className="progress__track"
         role="progressbar"
@@ -36,7 +38,11 @@ export function ProgressBar({ large = false, animate = false }: { large?: boolea
         aria-valuenow={p.raised}
         aria-valuetext={valueText}
       >
+        {[25, 50, 75].map((t) => (
+          <i key={t} className="progress__tick" style={{ left: `${t}%` }} aria-hidden="true" />
+        ))}
         <div className="progress__fill" style={{ ["--ratio" as string]: p.ratio }} {...(animate && p.started ? { "data-fill": "" } : {})} />
+      </div>
       </div>
       <p className="progress__note">
         {p.started

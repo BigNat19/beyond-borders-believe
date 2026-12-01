@@ -4,7 +4,7 @@
    Beyond Borders Believe: one system for the whole site.
    Dark gala: navy ground, gold accent, ivory text. Client palette via
    tasteskill `start.mjs brand` (bg #0B1A33, ink #F4EFE4, accent #C9A14A),
-   tuned for AA: gold on navy 7.0:1, navy on gold 7.0:1, muted ivory 8.4:1.
+   tuned for AA: gold on navy 7.2:1, navy on gold 7.2:1, muted ivory (navy-tinted) 10:1.
    ========================================================================== */
 
 :root {
@@ -15,7 +15,7 @@
   --gold: #c9a14a;
   --gold-light: #e6c979;
   --ivory: #f4efe4;
-  --ivory-muted: #bdb6a6;
+  --ivory-muted: #bcc4d4;
   --line: rgb(244 239 228 / 0.14);
   --line-strong: rgb(244 239 228 / 0.28);
 
@@ -509,23 +509,26 @@ html.m-enter:not(.m-entered) [data-rise] {
   position: relative;
   height: 10px;
   border-radius: var(--r-pill);
-  background:
-    repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), rgb(244 239 228 / 0.22) calc(25% - 1px) 25%),
-    rgb(244 239 228 / 0.08);
+  background: rgb(244 239 228 / 0.08);
   box-shadow: inset 0 0 0 1px var(--line);
   overflow: hidden;
 }
-.progress__track::before {
-  /* the starting line: a gold notch at zero, so $0 reads as "about to begin" */
-  content: "";
+.progress__bar { position: relative; }
+.progress__zero {
+  /* the starting point: a gold dot at zero, so $0 reads as "about to begin" */
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  border-radius: 2px;
+  left: -3px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
   background: var(--gold);
+  box-shadow: 0 0 0 3px var(--navy);
+  z-index: 1;
 }
+.progress--large .progress__zero { width: 22px; height: 22px; margin-top: -11px; }
+.progress__tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(244 239 228 / 0.22); }
 .progress__fill {
   position: absolute;
   inset: 0;
@@ -565,7 +568,7 @@ html.m-enter:not(.m-entered) [data-fill] {
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  transition: background-size 320ms var(--ease-out), color 200ms var(--ease-out);
+  transition: background-size 240ms var(--ease-out), color 200ms ease;
   padding-bottom: 0.06em;
 }
 .cause__desc { grid-column: 1; max-width: 44rem; color: var(--ivory-muted); font-size: var(--t-body); }
@@ -645,12 +648,14 @@ html.m-enter:not(.m-entered) [data-fill] {
   border-radius: inherit;
   pointer-events: none;
   opacity: var(--glow-o);
-  transition: opacity 320ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out);
 }
+.spot[data-active="true"]::before,
+.spot[data-active="true"]::after { transition-duration: 240ms; }
 .spot::before {
   z-index: -1;
   background: radial-gradient(var(--spot-size) circle at var(--x) var(--y),
-    rgb(230 201 121 / calc(var(--strength) * 0.24)), transparent 62%);
+    rgb(230 201 121 / calc(var(--strength) * 0.3)), transparent 62%);
 }
 .spot::after {
   /* the lit rim: the same light, masked to the 1px border */
@@ -662,6 +667,7 @@ html.m-enter:not(.m-entered) [data-fill] {
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .spot[data-active="true"] { --glow-o: 1; }
+.spot:focus-visible { --glow-o: 1; --x: 50%; --y: 0%; }
 /* touch screens and reduced motion: a still glow at the top of each card */
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .spot { --glow-o: 0.85; --x: 50%; --y: -10%; }
@@ -683,7 +689,7 @@ a.spot:active { transform: scale(0.985); }
   letter-spacing: -0.02em;
   color: var(--ivory);
 }
-.tier__more { font: 400 0.42em/1 var(--font-text); letter-spacing: 0; color: var(--ivory-muted); margin-left: 0.25em; }
+.tier__more { font: 400 0.9375rem/1 var(--font-text); letter-spacing: 0; color: var(--ivory-muted); margin-left: 0.25em; }
 .tier__list { list-style: none; margin: 0; padding: var(--s-4) 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: var(--t-small); line-height: 1.45; }
 .tier__list li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
 .tier__tick { width: 16px; height: 16px; margin-top: 2px; color: var(--gold); }

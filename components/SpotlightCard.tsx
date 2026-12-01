@@ -25,13 +25,21 @@ export function SpotlightCard({ step, href, className = "", children, label }: P
     let current = { x: 0, y: 0 };
     let inside = false;
 
-    const tick = () => {
-      current.x += (target.x - current.x) * 0.16;
-      current.y += (target.y - current.y) * 0.16;
+    let last = 0;
+    const tick = (now: number) => {
+      // frame-rate independent smoothing: the same feel at 60 Hz and 120 Hz
+      const dt = last ? Math.min(64, now - last) : 16.7;
+      last = now;
+      const k = 1 - Math.pow(1 - 0.16, dt / 16.7);
+      current.x += (target.x - current.x) * k;
+      current.y += (target.y - current.y) * k;
       el.style.setProperty("--x", `${current.x.toFixed(1)}px`);
       el.style.setProperty("--y", `${current.y.toFixed(1)}px`);
       const settled = Math.abs(target.x - current.x) < 0.3 && Math.abs(target.y - current.y) < 0.3;
-      raf = settled && !inside ? 0 : requestAnimationFrame(tick);
+      if (settled && !inside) {
+        raf = 0;
+        last = 0;
+      } else raf = requestAnimationFrame(tick);
     };
     const local = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
