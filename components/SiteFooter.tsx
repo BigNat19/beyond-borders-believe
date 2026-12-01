@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { asset } from "@/lib/asset";
 import { getContent, money, navItems } from "@/lib/content";
 import { Instagram } from "./icons";
+import { LogoPair } from "./LogoPair";
 import { SponsorButton } from "./SponsorButton";
 
 /** The closing screen on every page: the ask, the directory, and the giant event wordmark. */
@@ -23,10 +23,7 @@ export function SiteFooter() {
       </div>
 
       <div className="wrap footer__grid">
-        {/* Stand-in logo (a JPG with a white box), shown as-is on an ivory badge; never redrawn. */}
-        <span className="footer__badge">
-          <img src={asset("/brand/bb-logo.jpg")} width={76} height={76} alt="Beyond Borders, established 2012" loading="lazy" decoding="async" />
-        </span>
+        <LogoPair size={84} lazy className="footer__logos" />
         <div>
           <nav className="footer__nav" aria-label="Footer">
             <ul>

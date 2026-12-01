@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CauseList } from "@/components/CauseList";
 import { HeroImage } from "@/components/HeroImage";
+import { LogoPair } from "@/components/LogoPair";
 import { Moments } from "@/components/Moments";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SponsorButton } from "@/components/SponsorButton";
@@ -25,7 +26,10 @@ export default function Home() {
         <HeroImage />
         <div className="wrap hero__inner">
         <div className="hero__copy">
-          <h1 id="hero-title" className="hero__title" data-rise style={{ ["--d" as string]: "0ms" }}>
+          <div className="hero__logos" data-rise style={{ ["--d" as string]: "0ms" }}>
+            <LogoPair size={92} lazy />
+          </div>
+          <h1 id="hero-title" className="hero__title" data-rise style={{ ["--d" as string]: "40ms" }}>
             <span className="hero__name">
               {prefix && <>{prefix} </>}
               <span className="hero__name-word">{prefix ? word : event.name}</span>

@@ -3,7 +3,8 @@
 // github.com and the build makes the web versions from it:
 //   public/images/generated/hero-<width>.{avif,webp,jpg}   at most 2400 px wide, never wider than the source
 //   public/og.jpg                                         the 1200x630 share image
-//   public/favicon.png, public/apple-touch-icon.png        from the Beyond Borders logo
+//   public/brand/*-badge-<size>.{png,webp}                both logos cut to their circles (never redrawn)
+//   public/favicon.png, public/apple-touch-icon.png        from the Believe event logo
 //   lib/generated/hero.json                               sizes the <img> tag needs (explicit width/height)
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -59,25 +60,67 @@ writeFileSync(
   JSON.stringify({ version, widths, width: srcWidth, height: outHeight }, null, 2) + "\n",
 );
 
-// Share image: the cropped hero filling 1200x630, centred where objectPosition says.
+// ---------------------------------------------------------------- logos
+// Both logos are circular badges on a plain square ground. Cut each one to its circle (found from
+// the pixels, so a replacement file works too) so it sits on navy with no box. Never redrawn.
+async function badge(file) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bg = [data[0], data[1], data[2]];
+  let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < info.height; y++)
+    for (let x = 0; x < info.width; x++) {
+      const i = (y * info.width + x) * 3;
+      if (Math.abs(data[i] - bg[0]) + Math.abs(data[i + 1] - bg[1]) + Math.abs(data[i + 2] - bg[2]) > 40) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  const d = Math.max(x1 - x0, y1 - y0) + 1;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const left = Math.max(0, Math.round(cx - d / 2)), top = Math.max(0, Math.round(cy - d / 2));
+  const size = Math.min(d, info.width - left, info.height - top);
+  const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - 0.5}" fill="#fff"/></svg>`);
+  return sharp(file).extract({ left, top, width: size, height: size }).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
+}
+
+const brand = join(root, "public/brand");
+const believe = await badge(join(brand, "believe-logo-source.webp"));
+const bb = await badge(join(brand, "bb-logo.jpg"));
+for (const [name, buf, sizes] of [["believe-badge", believe, [512, 192]], ["bb-badge", bb, [256]]]) {
+  for (const s of sizes) {
+    await sharp(buf).resize(s, s).png({ compressionLevel: 9 }).toFile(join(brand, `${name}-${s}.png`));
+    await sharp(buf).resize(s, s).webp({ quality: 88 }).toFile(join(brand, `${name}-${s}.webp`));
+  }
+}
+
+// Browser-tab icon and home-screen icon: the Believe event logo.
+await sharp(believe).resize(64, 64).png().toFile(join(root, "public/favicon.png"));
+await sharp(believe)
+  .resize(156, 156)
+  .extend({ top: 12, bottom: 12, left: 12, right: 12, background: "#0b1a33" })
+  .flatten({ background: "#0b1a33" })
+  .png()
+  .toFile(join(root, "public/apple-touch-icon.png"));
+
+// Share image: the cropped hero filling 1200x630, shaded navy on the left, with the event logo.
 const [px, py] = hero.objectPosition.split(" ").map((v) => parseInt(v, 10) / 100);
 const cover = await sharp(cropped).metadata();
 const scale = Math.max(1200 / cover.width, 630 / cover.height);
 const rw = Math.round(cover.width * scale);
 const rh = Math.round(cover.height * scale);
+const shade = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0b1a33" stop-opacity="0.92"/><stop offset="0.42" stop-color="#0b1a33" stop-opacity="0.7"/><stop offset="0.75" stop-color="#0b1a33" stop-opacity="0.1"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/></svg>`,
+);
 await sharp(cropped)
   .resize(rw, rh)
   .extract({ left: Math.round((rw - 1200) * px), top: Math.round((rh - 630) * py), width: 1200, height: 630 })
-  .jpeg({ quality: 80, mozjpeg: true })
+  .composite([
+    { input: shade, top: 0, left: 0 },
+    { input: await sharp(believe).resize(380, 380).png().toBuffer(), top: 125, left: 90 },
+  ])
+  .jpeg({ quality: 82, mozjpeg: true })
   .toFile(join(root, "public/og.jpg"));
-
-// Favicons from the logo (shown as-is, on its own white ground; never redrawn).
-const logo = join(root, "public/brand/bb-logo.jpg");
-await sharp(logo).resize(64, 64, { fit: "contain", background: "#ffffff" }).png().toFile(join(root, "public/favicon.png"));
-await sharp(logo)
-  .resize(150, 150, { fit: "contain", background: "#ffffff" })
-  .extend({ top: 15, bottom: 15, left: 15, right: 15, background: "#ffffff" })
-  .png()
-  .toFile(join(root, "public/apple-touch-icon.png"));
 
 console.log(`Hero images made from ${hero.image}: ${widths.join(", ")} px wide (source ${W}x${H}, cropped to ${W}x${height}).`);

@@ -20,3 +20,5 @@ shots/
 build-kit/.claude/
 .playwright-mcp/
 build-kit/.playwright-mcp/
+public/brand/*-badge-*.png
+public/brand/*-badge-*.webp

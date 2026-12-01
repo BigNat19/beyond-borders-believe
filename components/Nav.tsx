@@ -8,6 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { NavItem } from "@/lib/content";
+import { LogoPair } from "./LogoPair";
 
 type Props = {
   items: NavItem[];
@@ -93,8 +94,11 @@ export function Nav({ items, brandPrefix, brandWord, pillLabel, sponsorAction, i
         </a>
         <div className="nav__pill">
           <Link className="nav__brand" href="/" aria-label={`${brandPrefix} ${brandWord}, home`}>
-            <span className="nav__brand-prefix">{brandPrefix}&nbsp;</span>
-            <span className="nav__brand-word">{brandWord}</span>
+            <LogoPair size={38} decorative />
+            <span className="nav__brand-text">
+              <span className="nav__brand-prefix">{brandPrefix}&nbsp;</span>
+              <span className="nav__brand-word">{brandWord}</span>
+            </span>
           </Link>
           <nav className="nav__center" aria-label="Main">
             <ul className="nav__links">
