@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Beyond Borders Believe",
+  "extensions": {
+    "colorMeta": {
+      "navy":        { "role": "neutral", "displayName": "Gala Navy", "canonical": "#0b1a33", "tonalRamp": ["#040a14", "#07111f", "#0b1a33", "#102342", "#1c3560", "#3a5482", "#7f93b5", "#d5dcea"] },
+      "navy-deep":   { "role": "neutral", "displayName": "Midnight Navy", "canonical": "#07111f", "tonalRamp": ["#02060c", "#07111f", "#0b1a33", "#132744", "#22385c", "#42577a", "#8494b0", "#d6dce7"] },
+      "navy-lift":   { "role": "neutral", "displayName": "Lifted Navy", "canonical": "#102342", "tonalRamp": ["#060d19", "#0b1a33", "#102342", "#16294b", "#25406b", "#4a6593", "#8ea2c4", "#dbe2ef"] },
+      "gold":        { "role": "primary", "displayName": "Antique Gold", "canonical": "#c9a14a", "tonalRamp": ["#2e220a", "#4f3c14", "#7a5e22", "#a17f34", "#c9a14a", "#e6c979", "#f1dfae", "#faf3e1"] },
+      "gold-light":  { "role": "primary", "displayName": "Candlelight Gold", "canonical": "#e6c979", "tonalRamp": ["#33280e", "#57451a", "#866c2e", "#b39545", "#d6b65f", "#e6c979", "#f2e2b4", "#fbf5e4"] },
+      "ivory":       { "role": "neutral", "displayName": "Programme Ivory", "canonical": "#f4efe4", "tonalRamp": ["#2a2722", "#4a463e", "#6f6a60", "#958f84", "#bab4a8", "#dad4c8", "#f4efe4", "#fbf9f4"] },
+      "ivory-muted": { "role": "neutral", "displayName": "Muted Ivory", "canonical": "#bcc4d4", "tonalRamp": ["#1f2430", "#363d4c", "#525b6c", "#727c8f", "#959fb2", "#bcc4d4", "#d9dee8", "#f2f4f8"] },
+      "line":        { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(244 239 228 / 0.14)" },
+      "line-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "rgb(244 239 228 / 0.28)" }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display", "purpose": "The hero title only; the headline line beneath is the same face at 0.5em, weight 400." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2s and the program statement." },
+      "title":    { "displayName": "Title", "purpose": "h3s and tier amounts, scaled 1 / 1.1 / 1.2 / 1.38 up the ladder." },
+      "lead":     { "displayName": "Lead", "purpose": "Muted intro paragraphs under headings, max 40rem." },
+      "body":     { "displayName": "Body", "purpose": "Running text, facts and list items." },
+      "label":    { "displayName": "Label", "purpose": "Tier names and card calls to action; sentence case, never uppercase." }
+    },
+    "shadows": [
+      { "name": "nav-float", "value": "0 12px 32px -18px rgb(0 0 0 / 0.7)", "purpose": "Under the sticky pill nav only, lifting it off scrolling content." },
+      { "name": "zero-halo", "value": "0 0 0 3px var(--navy)", "purpose": "Navy ring cutting the gold zero dot out of the progress track." },
+      { "name": "spotlight-wash", "value": "radial-gradient(var(--spot-size) circle at var(--x) var(--y), rgb(201 161 74 / calc(var(--strength) * 0.34)), transparent 62%)", "purpose": "The gold light that follows the pointer inside tier cards; a lit 1px rim is masked from the same light." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Default for state changes, hovers, presses and the hero rise (160 to 240ms; rise 640ms)." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "The progress fill on entrance (900ms, 320ms delay)." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Opening the full-screen mobile menu (250ms clip-path wipe)." },
+      { "name": "press", "value": "transform: scale(0.97) over 160ms", "purpose": "Active state of buttons, the goal pill and the menu toggle; linked cards use 0.985." },
+      { "name": "hero-rise", "value": "opacity 0 + translateY(8px) to rest, 640ms ease-out, stagger 0/50/110/170/245ms", "purpose": "The one hero entrance; reduced motion swaps it for a 220ms linear fade." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "400px" },
+      { "name": "nav-compact", "value": "520px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "facts", "value": "900px" },
+      { "name": "lg", "value": "960px" },
+      { "name": "tiers", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The gold pill for the sponsor ask; the only gold-filled control.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Become a sponsor</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 600 1rem/1 var(--font-text, 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif); letter-spacing: 0.005em; text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #e6c979; outline-offset: 3px; } .ds-btn-primary { background: #c9a14a; color: #0b1a33; } .ds-btn-primary:hover { background: #e6c979; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-outlined pill for the second action beside the ask.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">See the causes</a>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 600 1rem/1 var(--font-text, 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif); text-decoration: none; background: transparent; color: #f4efe4; border: 1px solid rgb(244 239 228 / 0.28); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn2:hover { border-color: #c9a14a; color: #e6c979; } .ds-btn2:active { transform: scale(0.97); } .ds-btn2:focus-visible { outline: 2px solid #e6c979; outline-offset: 3px; }"
+    },
+    {
+      "name": "Pill Nav",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating sticky pill: wordmark left, links centre, gold goal pill right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">Beyond Borders <span>Believe</span></a><ul class=\"ds-nav-links\"><li><a href=\"#\" aria-current=\"page\">Causes</a></li><li><a href=\"#\">Info</a></li><li><a href=\"#\">Sponsors</a></li></ul><a class=\"ds-goal-pill\" href=\"#\">Goal $300,000</a></nav>",
+      "css": ".ds-nav { height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 8px 0 22px; border-radius: 999px; background: #07111f; border: 1px solid rgb(244 239 228 / 0.14); box-shadow: 0 12px 32px -18px rgb(0 0 0 / 0.7); color: #f4efe4; font-family: var(--font-text, 'Hanken Grotesk', system-ui, sans-serif); } .ds-nav-brand { justify-self: start; font: 500 1.125rem/1 var(--font-display, 'Bodoni Moda', Didot, Georgia, serif); letter-spacing: -0.01em; color: #f4efe4; text-decoration: none; white-space: nowrap; } .ds-nav-brand span { color: #e6c979; } .ds-nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 0.9375rem; font-weight: 500; color: #bcc4d4; text-decoration: none; transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav-links a:hover { color: #f4efe4; } .ds-nav-links a[aria-current=page] { color: #f4efe4; background: rgb(244 239 228 / 0.07); } .ds-nav-links a:focus-visible, .ds-goal-pill:focus-visible { outline: 2px solid #e6c979; outline-offset: 3px; } .ds-goal-pill { justify-self: end; display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #c9a14a; color: #e6c979; font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-goal-pill:hover { background: rgb(201 161 74 / 0.12); } .ds-goal-pill:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Spotlight Tier Card",
+      "kind": "card",
+      "refersTo": "tier-card",
+      "description": "Sponsorship tier on navy-lift with a gold glow at the top; the glow follows the pointer in the build and grows up the ladder.",
+      "html": "<a class=\"ds-tier\" href=\"#\"><span class=\"ds-tier-name\">Spotlight</span><span class=\"ds-tier-amount\">$5,000</span><ul class=\"ds-tier-list\"><li><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.5 6.5 11.5 12.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Logo on the gala program</li></ul><span class=\"ds-tier-go\">Sponsor at this tier</span></a>",
+      "css": ".ds-tier { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 16px; max-width: 280px; padding: 24px; border-radius: 22px; background: linear-gradient(180deg, #16294b, #102342 70%); border: 1px solid color-mix(in oklab, #c9a14a 55%, transparent); color: #f4efe4; text-decoration: none; font-family: var(--font-text, 'Hanken Grotesk', system-ui, sans-serif); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-tier::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(560px circle at 50% -10%, rgb(201 161 74 / 0.34), transparent 62%); } .ds-tier:hover { transform: translateY(-2px); } .ds-tier:active { transform: scale(0.985); } .ds-tier:focus-visible { outline: 2px solid #e6c979; outline-offset: 3px; } .ds-tier-name { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.01em; color: #e6c979; } .ds-tier-amount { font: 500 2.6rem/1 var(--font-display, 'Bodoni Moda', Didot, Georgia, serif); letter-spacing: -0.02em; } .ds-tier-list { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid rgb(244 239 228 / 0.14); display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.45; } .ds-tier-list li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; } .ds-tier-list svg { width: 16px; height: 16px; margin-top: 2px; color: #c9a14a; } .ds-tier-go { font-size: 0.9375rem; font-weight: 600; color: #e6c979; }"
+    },
+    {
+      "name": "Progress Line",
+      "kind": "custom",
+      "description": "Fundraising progress as a starting line: pill track, gold fill, gold dot at zero.",
+      "html": "<div class=\"ds-progress\"><div class=\"ds-progress-top\"><span class=\"ds-progress-goal\">Goal <span>$300,000</span></span><span class=\"ds-progress-pct\">Starting soon</span></div><div class=\"ds-progress-bar\"><span class=\"ds-progress-zero\"></span><div class=\"ds-progress-track\"><span class=\"ds-progress-fill\" style=\"--ratio:0.2\"></span></div></div></div>",
+      "css": ".ds-progress { display: grid; gap: 12px; max-width: 30rem; color: #f4efe4; font-family: var(--font-text, 'Hanken Grotesk', system-ui, sans-serif); } .ds-progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .ds-progress-goal { font-weight: 600; font-size: 1.0625rem; } .ds-progress-goal span { color: #e6c979; font-variant-numeric: tabular-nums lining-nums; } .ds-progress-pct { color: #bcc4d4; font-size: 0.9375rem; } .ds-progress-bar { position: relative; } .ds-progress-track { position: relative; height: 10px; border-radius: 999px; background: rgb(244 239 228 / 0.08); box-shadow: inset 0 0 0 1px rgb(244 239 228 / 0.14); overflow: hidden; } .ds-progress-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to right, #c9a14a, #e6c979); transform-origin: left center; transform: scaleX(var(--ratio, 0)); } .ds-progress-zero { position: absolute; left: -3px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #c9a14a; box-shadow: 0 0 0 3px #0b1a33; z-index: 1; }"
+    },
+    {
+      "name": "Cause Row",
+      "kind": "custom",
+      "description": "Type-led list row: Bodoni name with a drawn gold underline on hover, muted description, gold call to action.",
+      "html": "<a class=\"ds-cause\" href=\"#\"><span class=\"ds-cause-name\">Children's Foundation of Guelph and Wellington</span><span class=\"ds-cause-go\">About the cause <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8h10M9 4.5 12.5 8 9 11.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-cause-desc\">Support for children and families across the region.</span></a>",
+      "css": ".ds-cause { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 48px; padding-block: 28px; border-bottom: 1px solid rgb(244 239 228 / 0.28); color: #f4efe4; text-decoration: none; font-family: var(--font-text, 'Hanken Grotesk', system-ui, sans-serif); } .ds-cause-name { font: 500 2rem/1.1 var(--font-display, 'Bodoni Moda', Didot, Georgia, serif); letter-spacing: -0.015em; background-image: linear-gradient(#e6c979, #e6c979); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 0.06em; transition: background-size 240ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-cause:hover .ds-cause-name { background-size: 100% 1px; } .ds-cause:focus-visible { outline: 2px solid #e6c979; outline-offset: 3px; } .ds-cause-go { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 0.9375rem; color: #e6c979; white-space: nowrap; } .ds-cause-go svg { width: 0.95em; height: 0.95em; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-cause:hover .ds-cause-go svg { transform: translateX(3px); } .ds-cause-desc { grid-column: 1; max-width: 38rem; color: #bcc4d4; font-size: 1.0625rem; }"
+    },
+    {
+      "name": "Note",
+      "kind": "card",
+      "refersTo": "note",
+      "description": "Gold-edged callout for information that is coming soon.",
+      "html": "<p class=\"ds-note\">Sponsorship contact details are coming soon.</p>",
+      "css": ".ds-note { margin: 0; padding: 24px 32px; border-radius: 14px; border: 1px solid color-mix(in oklab, #c9a14a 45%, transparent); background: rgb(201 161 74 / 0.06); color: #f4efe4; max-width: 46rem; font-family: var(--font-text, 'Hanken Grotesk', system-ui, sans-serif); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Room on the Night",
+    "overview": "The site is the gala itself, seen after dark: a navy room, ivory type, and gold reserved for the things that matter (the event word, money, the ask). It reads like a printed evening programme. Didone display type carries the formality; a plain grotesk carries every fact. Pages are type-led and generous, one idea per screen, with sections that fill the viewport and hand off across 1px ivory hairlines.\n\nThe ask and the proof travel together. Wherever the gold primary button appears, the track record (raised amounts, the progress line) sits within the same view. Depth is quiet: tonal steps of navy, hairlines, and one lit material, the gold light that follows the pointer across the sponsorship cards and grows stronger up the tier ladder.\n\nMotion is ceremonial and brief: one rise-and-fade entrance for the hero, one word-by-word highlight on the program statement, a progress fill that runs once, and small press and hover responses everywhere else. Every page closes on the same screen: the ask, the directory, and a giant gold BELIEVE wordmark.",
+    "keyCharacteristics": [
+      "Navy ground, gold as the single accent, ivory text; dark-only (`color-scheme: dark`).",
+      "Bodoni Moda at weight 500 for headings, names and money; Hanken Grotesk for everything read.",
+      "Pills for every control: nav bar, buttons, goal pill, menu toggle, progress track.",
+      "1px ivory hairlines (14% and 28%) instead of boxes and shadows.",
+      "Full-viewport sections, alternating navy and navy-deep.",
+      "One signature material: the pointer-following gold spotlight on tier cards."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Gold is the only hue besides navy and ivory. It marks the event word, money, the ask and focus; it is never a background for large areas other than the primary button.", "section": "colors" },
+      { "name": "The Gold-Means-Value Rule", "body": "Money figures and the event word take gold-light; ordinary emphasis stays ivory. A gold word should always be worth looking at.", "section": "colors" },
+      { "name": "The Serif-for-Names Rule", "body": "Bodoni is for headings, names, dates, money, the wordmarks and the full-screen menu rows. Buttons, nav-bar links, labels and paragraphs are always Hanken Grotesk.", "section": "typography" },
+      { "name": "The Tabular Money Rule", "body": "Every money figure carries the `money` treatment (tabular, lining numerals).", "section": "typography" },
+      { "name": "The Light-Not-Shadow Rule", "body": "Emphasis is light, not elevation: the tier cards glow gold (a radial wash and a lit 1px rim) rather than rising on shadows. Strength climbs with the tier (0.5, 0.62, 0.8, 1), and Spotlight also gets a wider light and a gold-tinted border. Touch screens and reduced motion get a still glow at the top of each card.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep gold to the event word, money, the ask, focus and the wordmark; everything else is navy and ivory.",
+      "Do put proof (raised amounts, the progress line) in the same view as every primary sponsor button.",
+      "Do use a full pill (999px) for every interactive control and 22px or 14px corners for surfaces.",
+      "Do separate content with 1px ivory hairlines (line at 14%, line-strong at 28%) and navy tonal steps rather than shadows.",
+      "Do set headings, names, dates, money and wordmarks in Bodoni Moda 500 with -0.015em tracking, and everything else in Hanken Grotesk.",
+      "Do use the motion tokens: ease-out `cubic-bezier(0.23, 1, 0.32, 1)` for state changes (160 to 240ms), ease-in-out for the progress fill, the drawer curve for the menu, and press scales of 0.97.",
+      "Do gate hover effects behind `(hover: hover) and (pointer: fine)` and give every motion a reduced-motion fallback.",
+      "Do keep tap targets at least 44px.",
+      "Do end every page on the closing footer with the BELIEVE wordmark."
+    ],
+    "donts": [
+      "Don't use stars, sparkles, wish or faith motifs; Believe is a name, not a theme.",
+      "Don't put gradients on text or use glass or blur effects.",
+      "Don't add a hue beyond navy, gold and ivory.",
+      "Don't put text over the hero photo; it fades into navy beside the copy.",
+      "Don't set buttons, nav-bar links or labels in the display serif, or set labels in uppercase.",
+      "Don't add drop shadows to cards; the gold light is their emphasis.",
+      "Don't redraw or recolour the Beyond Borders logo; show it as-is on the ivory badge."
+    ]
+  }
+}

@@ -17,7 +17,7 @@ Live: https://bignat19.github.io/beyond-borders-believe/ · Repo: https://github
 - impeccable detect run and fixed; motion review (emil) applied.
 
 ## Next
-- impeccable critique fixes, then tag `launch-ready`.
+- Done: impeccable critique (22/32, material fixes applied), DESIGN.md, tag `launch-ready` (f45a6d4). Next: hidden Entertainment and Team pages fill in as content arrives; polish.
 - Team to supply: final hero photo, times, program lines, sponsorship email, approved cause text (Nash Dunlop first), sponsors, performers, team.
 
 ## Open decisions
