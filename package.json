@@ -11,7 +11,9 @@
     "predev": "npm run images",
     "dev": "next dev",
     "serve": "node scripts/serve.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "crawl": "node scripts/crawl.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

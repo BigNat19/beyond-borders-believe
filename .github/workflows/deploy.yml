@@ -38,6 +38,9 @@ jobs:
       - name: Validate content/site.json
         run: npm run validate
 
+      - name: Content tests
+        run: npm test
+
       - name: Build
         run: npm run build
         env:

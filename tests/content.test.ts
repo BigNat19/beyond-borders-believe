@@ -1,0 +1,132 @@
+// Unit tests for the content contract: the things a team member can get wrong on github.com
+// must fail with a message naming the field, and the derived labels must follow the content.
+// Run: npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parseContent, type SiteContent } from "../lib/content-schema";
+
+const good = JSON.parse(readFileSync(new URL("../content/site.json", import.meta.url), "utf8"));
+const clone = (): any => structuredClone(good);
+const problems = (raw: unknown) => {
+  const r = parseContent(raw);
+  return r.ok ? [] : r.problems;
+};
+
+test("the shipped site.json is valid", () => {
+  assert.deepEqual(problems(good), []);
+});
+
+test("a misspelled field fails and names it", () => {
+  const c = clone();
+  c.fundraising.raisd = c.fundraising.raised;
+  delete c.fundraising.raised;
+  const p = problems(c);
+  assert.ok(p.some((m) => m.startsWith("fundraising.raised:") && m.includes("missing")), p.join("\n"));
+  assert.ok(p.some((m) => m.includes('"raisd" isn\'t a field')), p.join("\n"));
+});
+
+test("money written as text fails with a plain hint", () => {
+  const c = clone();
+  c.fundraising.goal = "$300,000";
+  assert.match(problems(c).join("\n"), /fundraising\.goal: must be a number of whole dollars/);
+});
+
+test("cents are rejected (money is whole dollars)", () => {
+  const c = clone();
+  c.fundraising.raised = 10.5;
+  assert.match(problems(c).join("\n"), /fundraising\.raised: must be whole dollars/);
+});
+
+test("a bad date and a bad time fail", () => {
+  const c = clone();
+  c.event.date = "Jan 16 2027";
+  c.event.startTime = "6pm";
+  const p = problems(c).join("\n");
+  assert.match(p, /event\.date: must be a date written YEAR-MONTH-DAY/);
+  assert.match(p, /event\.startTime: must be a 24-hour time/);
+});
+
+test("a sponsor pointing at a missing tier fails", () => {
+  const c = clone();
+  c.sponsors = [{ id: "acme", name: "Acme", tierId: "platinum" }];
+  assert.match(problems(c).join("\n"), /sponsors\[0\]\.tierId: "platinum" isn't a tier/);
+});
+
+test("duplicate ids fail", () => {
+  const c = clone();
+  c.causes[1].id = c.causes[0].id;
+  assert.match(problems(c).join("\n"), /causes\[1\]\.id: .* is used twice/);
+});
+
+test("an invalid email fails; empty is allowed", () => {
+  const c = clone();
+  c.sponsorship.contactEmail = "sponsors at school";
+  assert.match(problems(c).join("\n"), /sponsorship\.contactEmail: must be a full email address/);
+  c.sponsorship.contactEmail = "";
+  assert.deepEqual(problems(c), []);
+});
+
+test("flags must be booleans, not strings", () => {
+  const c = clone();
+  c.team.visible = "true";
+  assert.match(problems(c).join("\n"), /team\.visible: must be true or false/);
+});
+
+// ------------------------------------------------------------ derived state (lib/content.ts)
+// lib/content.ts imports site.json through the @/ alias, so these helpers are checked here
+// against copies of the parsed content rather than through getContent().
+import { money, pillLabel, progress, sponsorHref, causeDescription, navItems, timeLine } from "../lib/content";
+
+const parsed = (c: any): SiteContent => {
+  const r = parseContent(c);
+  if (!r.ok) throw new Error(r.problems.join("\n"));
+  return r.content;
+};
+
+test("money is Canadian dollars with no cents", () => {
+  assert.equal(money(300000), "$300,000");
+  assert.equal(money(1199052), "$1,199,052");
+});
+
+test("the nav pill reads Goal at $0 and $X raised after", () => {
+  const c = clone();
+  assert.equal(pillLabel(parsed(c)), "Goal $300,000");
+  c.fundraising.raised = 150000;
+  assert.equal(pillLabel(parsed(c)), "$150,000 raised");
+  assert.equal(progress(parsed(c)).percent, 50);
+});
+
+test("Become a sponsor goes to /sponsors until an email is set", () => {
+  const c = clone();
+  assert.deepEqual(sponsorHref(parsed(c)), { href: "/sponsors/", external: false });
+  c.sponsorship.contactEmail = "sponsors@example.ca";
+  const h = sponsorHref(parsed(c));
+  assert.equal(h.external, true);
+  assert.match(h.href, /^mailto:sponsors@example\.ca\?subject=Sponsoring%20Beyond%20Borders%20Believe$/);
+});
+
+test("a cause description shows only once approved", () => {
+  const c = parsed(clone());
+  const nash = c.causes.find((x) => x.id === "nash-dunlop")!;
+  assert.equal(nash.needsReview, true);
+  assert.equal(causeDescription(nash), null);
+  assert.ok(causeDescription({ ...nash, needsReview: false }));
+});
+
+test("hidden pages are left out of the nav", () => {
+  const c = clone();
+  assert.ok(!navItems(parsed(c)).some((i) => i.href === "/team/" || i.href === "/entertainment/"));
+  c.team.visible = true;
+  c.entertainment.visible = true;
+  const hrefs = navItems(parsed(c)).map((i) => i.href);
+  assert.ok(hrefs.includes("/team/") && hrefs.includes("/entertainment/"));
+});
+
+test("a missing time reads as null (shown as 'Times announced soon')", () => {
+  const c = clone();
+  assert.equal(timeLine(parsed(c)), null);
+  c.event.startTime = "18:00";
+  c.event.endTime = "22:30";
+  assert.equal(timeLine(parsed(c)), "6 p.m. to 10:30 p.m.");
+});
