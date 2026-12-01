@@ -22,6 +22,8 @@ export default function Home() {
     <>
       {/* ------------------------------------------------------------ hero */}
       <section className="hero" data-enter aria-labelledby="hero-title">
+        <HeroImage />
+        <div className="wrap hero__inner">
         <div className="hero__copy">
           <h1 id="hero-title" className="hero__title" data-rise style={{ ["--d" as string]: "0ms" }}>
             <span className="hero__name">
@@ -48,7 +50,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <HeroImage />
+        </div>
       </section>
 
       {/* ------------------------------------------------------------ causes */}
@@ -65,13 +67,13 @@ export default function Home() {
       {/* ------------------------------------------------------------ the night */}
       <section className="section section--deep section--screen" id="night" aria-labelledby="night-title">
         <div className="wrap">
-          <h2 id="night-title" className="night__title">
-            Gala night at the {event.venue}
-          </h2>
-          <p className="night__date">
+          <h2 id="night-title" className="night__date">
             <time dateTime={event.date}>
               {weekday}, <span>{rest.join(", ")}</span>
             </time>
+          </h2>
+          <p className="lead" style={{ marginTop: "var(--s-5)" }}>
+            Gala night at the {event.venue}, in downtown Guelph.
           </p>
           <dl className="facts">
             <div>
@@ -125,7 +127,7 @@ export default function Home() {
             </p>
           </div>
           <TierLadder linked />
-          <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-7)" }}>
+          <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-6)" }}>
             <SponsorButton />
           </div>
         </div>

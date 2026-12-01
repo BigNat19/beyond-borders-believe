@@ -1,0 +1,6 @@
+[
+  { "check": "container-edges", "target": "section.hero > div.hero__media", "reason": "The client brief fixes the hero layout: the photo fills the right 60% of the hero to the viewport edge, its left edge fading into navy; it is not meant to sit on the container lines." },
+  { "check": "no-visual", "target": "section#causes", "reason": "The brief allows only the one cleared hero photo (archive photos show minors, permission unconfirmed) and asks for a type-led causes list; no other licensed picture exists for these charities." },
+  { "check": "no-visual", "target": "section#night", "reason": "The brief limits photographs to the cleared hero placeholder; this section is deliberately type-led (the date set large) until the team supplies event photos." },
+  { "check": "no-visual", "target": "section#sponsor", "reason": "The brief limits photographs to the cleared hero placeholder; the sponsor tiers are the visual here (Spotlight Card component), and no sponsor logos exist yet." }
+]

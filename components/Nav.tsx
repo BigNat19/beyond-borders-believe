@@ -88,6 +88,9 @@ export function Nav({ items, brandPrefix, brandWord, pillLabel, sponsorAction, i
   return (
     <>
       <header className="nav">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <div className="nav__pill">
           <Link className="nav__brand" href="/" aria-label={`${brandPrefix} ${brandWord}, home`}>
             <span className="nav__brand-prefix">{brandPrefix}&nbsp;</span>

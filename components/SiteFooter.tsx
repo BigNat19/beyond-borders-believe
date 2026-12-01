@@ -45,9 +45,9 @@ export function SiteFooter() {
         </a>
       </div>
 
-      <span className="footer__word" aria-hidden="true">
-        {c.event.word.toUpperCase()}
-      </span>
+      <div className="wrap" aria-hidden="true">
+        <span className="footer__word">{c.event.word.toUpperCase()}</span>
+      </div>
     </footer>
   );
 }

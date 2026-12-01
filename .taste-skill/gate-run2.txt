@@ -1,0 +1,110 @@
+gate: checking out/index.html (place); this takes a few minutes on a CPU Chrome
+gate: 35 FAIL open
+  FAIL scroll-reveal    dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link "See event info"  [1440]
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal    section#sponsor > div.wrap > div.btn-row.btn-row--stack > a.btn.btn--primary "Become a spo  [1440]
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL scroll-reveal    footer.footer.closing > div.wrap.close__inner > div.btn-row.btn-row--stack > a.btn.btn--pr  [1440]
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL no-visual        section#causes "Three Guelph causes"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#night "Gala night at the River Run Centre"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#sponsor "Ways to sponsor the gala"  [1440]
+       pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL heading-scale    h2#night-title "Gala night at the River Run Centre"  [1440, 390]
+       the text under this h2 reads larger: its letters are 50.0px tall (x-height, 108.16px) against the heading's 24.0px (x-height, 51.36px)
+       fix: set the heading larger than the text under it, or that text smaller: the heading reads first
+  FAIL heading-scale    div.wrap > p.night__date > time > span "January 16, 2027"  [1440, 390]
+       the figure "January 16, 2027" is set at 108.2px, larger than the h1 (76px)
+       fix: set figures below the h1: a stat reads as data, not as the headline
+  FAIL section-height   footer.footer.closing "Sponsor Beyond Borders BelieveSponsorshi"  [1440]
+       the section's content does not fit it: its content is 108px taller than the section (scrollHeight 1007, clientHeight 899); its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding)
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-height (screen-height) section#sponsor "Ways to sponsor the galaFour ways for a "  [1440, 390]
+       the section's content does not fit it: its lowest content ends 836px below its top, past 828px (the section less 72px of bottom padding) (SR-2)
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-air      section#causes > div.wrap > ul.causes "Nash Dunlop Community FundVisit their si"  [1440]
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air      section#night > div.wrap > dl.facts "WhereRiver Run CentreWoolwich Street, do"  [1440]
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-heading      h2#night-title "Gala night at the River Run Centre"  [1440]
+       headings of two sections show whole on one screen at 14 of 91 scroll positions (15.4%; at scroll 1100, 1150, 1200, 1250px), here with "Nash Dunlop Community Fund": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  main#main > section.hero "Beyond Borders BelieveA student charity "  [1440]
+       the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the page's container starts at 100px; the margin is 64-120px at 1440px (one container, equal margins, 2px
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  a.skip-link "Skip to content"  [1440]
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  header.nav > div.nav__pill "Beyond Borders BelieveHomeInfoCausesSpon"  [1440]
+       a box runs 78-1348px, outside the container lines of the nav at 100-1340px: full width is for background layers and grounds only (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  h1#hero-title "Beyond Borders BelieveA student charity "  [1440]
+       8 text blocks start on a left line at x 172, 72px from the container's left: text starts on the container's left, or on one split line (x 627, 732, 837) (also "Beyond Borders Believe", "A student charity gala in Guelph",
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  footer.footer.closing > span.footer__word "BELIEVE"  [1440]
+       "BELIEVE" is set centred across 1440px, over half the 1240px container: text that wide is set left (SR-6)
+       fix: set the text left (text-align: start)
+  FAIL container-edges  section.hero > div.hero__media > picture > img "A large group of Beyond Borders students"  [1440]
+       a <img> over half the container wide runs 576-1440px, not on the container's lines at 0-1440px (and 1 more like it: "Beyond Borders is a one-") (SR-6)
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL spill            section.hero h1.hero__title "Beyond Borders BelieveA student "  [1440]
+       x 72 to 552, the page runs 100 to 1340
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            section.hero p.hero__sub "One evening, planned and run by "  [1440]
+       x 72 to 552, the page runs 100 to 1340
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            section.hero p.hero__when "Saturday, January 16, 2027River "  [1440]
+       x 72 to 552, the page runs 100 to 1340
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            section.hero p.progress__goal "Our goal: $300,000"  [1440]
+       x 72 to 217.3, the page runs 100 to 1340
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            section.hero p.progress__note "Last year's gala, Evolve, raised"  [1440]
+       x 72 to 552, the page runs 100 to 1340
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            section.hero div.btn-row.btn-row--stack "Become a sponsorSee the causes"  [1440]
+       x 72 to 552, the page runs 100 to 1340
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL edge-left        #sponsor a.spot.card "Silver$2,500Social media recogni"  [1440]
+       starts at x 385.7; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor a.spot.card "Gold$5,000Featured social media "  [1440]
+       starts at x 687.5; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor a.spot.card "Spotlight$10,000or moreThree fea"  [1440]
+       starts at x 1005.6; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-right       footer.footer.closing span.footer__badge  [1440, 390]
+       ends at x 192; the right line is 1340
+       fix: end it on the .wrap right line
+  FAIL edge-left        footer.footer.closing div "HomeInfoCausesSponsorsResultsA B"  [1440]
+       starts at x 256; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        footer.footer.closing a.footer__social "@beyond.borders"  [1440]
+       starts at x 1172.3; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL screen-height    #causes section.section.section--screen "Three Guelph causesThe money rai"  [1440]
+       900px, 1.08 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-height    #night section.section.section--deep "Gala night at the River Run Cent"  [1440]
+       900px, 1.08 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-height    #program section.section.section--deep "Who's behind the galaSince 2012,"  [1440]
+       900px, 1.08 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL hero-fold        section.hero section.hero "Beyond Borders BelieveA student "  [390]
+       ends at y 788, above the fold (844)
+       fix: the hero fills the first screen alone, its button inside it
+  18 WARN (not blocking), first: assets (the page); scroll-reveal section#program > div.wrap > p.mo-wh__te; scroll-reveal div.wrap > div.statement__more > p:nth-o; card-visual section#sponsor > div.wrap > div.tiers "; copy-headline h1#hero-title "Beyond Borders Believe A 
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 35 (round 2 of 3)

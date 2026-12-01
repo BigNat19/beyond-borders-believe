@@ -1,6 +1,6 @@
 {
  "start": "2026-12-01T05:22:15.136Z",
- "round": 1,
+ "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "fail",
@@ -11,6 +11,15 @@
    "status": "fail",
    "fails": 53,
    "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-01T05:30:22.659Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 35,
+   "round": 2,
    "reused": false,
    "stopHookActive": false
   }
@@ -28,34 +37,65 @@
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "bdf3862ad97bf838:da39a3ee",
+ "roundKey": "13aebdb5e75e3ece:da39a3ee",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "bdf3862ad97bf838",
+ "fp": "13aebdb5e75e3ece",
  "page": "out/index.html",
  "found": {
   "fails": [
    {
-    "check": "no-visual",
-    "where": "section#causes \"Three Guelph causes\"",
-    "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "check": "scroll-reveal",
+    "where": "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency",
     "ids": [
-     "no-visual"
+     "scroll-reveal"
     ],
     "wheres": [
-     "section#causes \"Three Guelph causes\""
+     "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#sponsor > div.wrap > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#sponsor > div.wrap > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "footer.footer.closing > div.wrap.close__inner > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "footer.footer.closing > div.wrap.close__inner > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\""
     ]
    },
    {
     "check": "no-visual",
-    "where": "section#night \"Saturday, January 16, 2027\"",
+    "where": "section#causes \"Three Guelph causes\"",
     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
@@ -67,12 +107,29 @@
      "no-visual"
     ],
     "wheres": [
-     "section#night \"Saturday, January 16, 2027\""
+     "section#causes \"Three Guelph causes\""
     ]
    },
    {
     "check": "no-visual",
-    "where": "section#sponsor \"Sponsorship tiers\"",
+    "where": "section#night \"Gala night at the River Run Centre\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#night \"Gala night at the River Run Centre\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#sponsor \"Ways to sponsor the gala\"",
     "msg": "pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
@@ -83,47 +140,14 @@
      "no-visual"
     ],
     "wheres": [
-     "section#sponsor \"Sponsorship tiers\""
-    ]
-   },
-   {
-    "check": "text-only",
-    "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
-    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "text-only"
-    ],
-    "wheres": [
-     "main#main > section.close \"Put your business behind Beyond Borders \""
-    ]
-   },
-   {
-    "check": "copy-headings",
-    "where": "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\"",
-    "msg": "\"Nash Dunlop Community Fund\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Sponsorship tiers\")",
-    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "copy-headings"
-    ],
-    "wheres": [
-     "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\""
+     "section#sponsor \"Ways to sponsor the gala\""
     ]
    },
    {
     "check": "heading-scale",
-    "where": "h2#night-title \"Saturday, January 16, 2027\"",
-    "msg": "an h2 at 108.2px, as large as the h1 (76px) or larger",
-    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "where": "h2#night-title \"Gala night at the River Run Centre\"",
+    "msg": "the text under this h2 reads larger: its letters are 50.0px tall (x-height, 108.16px) against the heading's 24.0px (x-height, 51.36px)",
+    "fix": "set the heading larger than the text under it, or that text smaller: the heading reads first",
     "widths": [
      1440,
      390
@@ -133,14 +157,14 @@
      "heading-scale"
     ],
     "wheres": [
-     "h2#night-title \"Saturday, January 16, 2027\""
+     "h2#night-title \"Gala night at the River Run Centre\""
     ]
    },
    {
     "check": "heading-scale",
-    "where": "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\"",
-    "msg": "an h3 at 50.9px, as large as the smallest h2 (51.4px) or larger (and 2 more like it: \"Children's Foundation of\", \"Guelph Wish Fund\")",
-    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "where": "div.wrap > p.night__date > time > span \"January 16, 2027\"",
+    "msg": "the figure \"January 16, 2027\" is set at 108.2px, larger than the h1 (76px)",
+    "fix": "set figures below the h1: a stat reads as data, not as the headline",
     "widths": [
      1440,
      390
@@ -150,158 +174,14 @@
      "heading-scale"
     ],
     "wheres": [
-     "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\""
-    ]
-   },
-   {
-    "check": "off-grid",
-    "where": "section#causes > div.wrap > div.section__head.section__head--row > a.link \"About the causes\"",
-    "msg": "left edge at 1208.5px, 16.5px off a common edge of its section at 1225px (3 elements, like span.cause__go)",
-    "fix": "move it onto the page margin, or the column edge its section uses",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "off-grid"
-    ],
-    "wheres": [
-     "section#causes > div.wrap > div.section__head.section__head--row > a.link \"About the causes\""
-    ]
-   },
-   {
-    "check": "photo-upscale",
-    "where": "section.hero > div.hero__media > picture > img \"img: A large group of Beyond Borders stu\"",
-    "msg": "hero-1200.avif: 864x385 shown at 864x538, blown up 1.40x",
-    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "photo-upscale"
-    ],
-    "wheres": [
-     "section.hero > div.hero__media > picture > img \"img: A large group of Beyond Borders stu\""
-    ]
-   },
-   {
-    "check": "motion-layer",
-    "where": "html[data-motion]",
-    "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
-    "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "motion-layer"
-    ],
-    "wheres": [
-     "html[data-motion]"
-    ]
-   },
-   {
-    "check": "section-tile",
-    "where": "section#causes \"Three Guelph causes\"",
-    "msg": "the section is 1053px tall (1.17 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1846px) shows 152px of it and 705px of the next section, its heading \"Saturday, January 16, 2027\" on screen",
-    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-tile"
-    ],
-    "wheres": [
-     "section#causes \"Three Guelph causes\""
-    ]
-   },
-   {
-    "check": "section-tile",
-    "where": "section#sponsor \"Sponsorship tiers\"",
-    "msg": "the section is 956px tall (1.06 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 3603px) shows 55px of it and 826px of the next section, its heading \"Who's behind the gala\" on screen",
-    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-tile"
-    ],
-    "wheres": [
-     "section#sponsor \"Sponsorship tiers\""
-    ]
-   },
-   {
-    "check": "empty-area",
-    "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-    "msg": "63% of the section is empty: 16px under its last (a.btn.btn--primary), 61% beside content that covers under half the container, in its 457px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-area"
-    ],
-    "wheres": [
-     "main#main > section.close \"Put your business behind Beyond Borders \""
-    ]
-   },
-   {
-    "check": "map-link",
-    "where": "dl.facts > div:nth-of-type(1) > dd:nth-of-type(3) > a.link \"Get directions\"",
-    "msg": "\"Get directions\" promises directions but its search (\"River Run Centre Guelph\") holds no street: a map of a district or a town shows nobody the door",
-    "fix": "with a street from the brief, \"Get directions\" to its search; a district only: \"See the area\"; a town only: no map link",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "map-link"
-    ],
-    "wheres": [
-     "dl.facts > div:nth-of-type(1) > dd:nth-of-type(3) > a.link \"Get directions\""
-    ]
-   },
-   {
-    "check": "run-on",
-    "where": "h2#close-title \"Put your business behind Beyond Borders \"",
-    "msg": "\"Put your business behind | Beyond Borders Believe\": the heading runs its first sentence into the grey second one with no stop",
-    "fix": "end the heading's first sentence with a full stop before its grey second one (\"Rooms and prices. Breakfast included.\")",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "run-on"
-    ],
-    "wheres": [
-     "h2#close-title \"Put your business behind Beyond Borders \""
-    ]
-   },
-   {
-    "check": "hero-screen",
-    "where": "main#main > section.hero \"Beyond Borders BelieveA student charity \"",
-    "msg": "the hero ends at 946px on a 900px screen, 46px below the fold: it ends at the fold, 1px either way (SR-1)",
-    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "hero-screen"
-    ],
-    "wheres": [
-     "main#main > section.hero \"Beyond Borders BelieveA student charity \""
+     "div.wrap > p.night__date > time > span \"January 16, 2027\""
     ]
    },
    {
     "check": "section-height",
-    "where": "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\"",
-    "msg": "the section is 459px tall (0.5 screens), 441px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
-    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "where": "footer.footer.closing \"Sponsor Beyond Borders BelieveSponsorshi\"",
+    "msg": "the section's content does not fit it: its content is 108px taller than the section (scrollHeight 1007, clientHeight 899); its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
     "widths": [
      1440
     ],
@@ -310,31 +190,14 @@
      "section-height"
     ],
     "wheres": [
-     "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\""
+     "footer.footer.closing \"Sponsor Beyond Borders BelieveSponsorshi\""
     ]
    },
    {
     "check": "section-height",
-    "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-    "msg": "the section is 673px tall (0.7 screens), 227px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
-    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-height"
-    ],
-    "wheres": [
-     "main#main > section.close \"Put your business behind Beyond Borders \"",
-     "main#main > section.hero \"Beyond Borders BelieveA student charity \""
-    ]
-   },
-   {
-    "check": "section-height",
-    "where": "section#night \"Saturday, January 16, 2027WhereRiver Run\"",
-    "msg": "the section is 705px tall (0.8 screens), 195px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Three Guelph causesThe m\", \"Who's behind the galaSin\", \"Sponsorship tiersFour wa\") (SR-2)",
-    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "where": "section#sponsor \"Ways to sponsor the galaFour ways for a \"",
+    "msg": "the section's content does not fit it: its lowest content ends 836px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
     "widths": [
      1440,
      390
@@ -342,50 +205,49 @@
     "from": "consistency",
     "ids": [
      "section-height",
-     "screen-short",
      "screen-height"
     ],
     "wheres": [
-     "section#night \"Saturday, January 16, 2027WhereRiver Run\"",
-     "#night section.section.section--deep \"Saturday, January 16, 2027WhereR\""
+     "section#sponsor \"Ways to sponsor the galaFour ways for a \"",
+     "#sponsor section.section.section--screen \"Ways to sponsor the galaFour way\""
     ]
    },
    {
-    "check": "one-section",
-    "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-    "msg": "the screen at scroll 4717px (the top of section 7) shows 441px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "check": "section-air",
+    "where": "section#causes > div.wrap > ul.causes \"Nash Dunlop Community FundVisit their si\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "one-section"
+     "section-air"
     ],
     "wheres": [
-     "main#main > section.close \"Put your business behind Beyond Borders \""
+     "section#causes > div.wrap > ul.causes \"Nash Dunlop Community FundVisit their si\""
     ]
    },
    {
-    "check": "one-section",
-    "where": "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\"",
-    "msg": "the screen at scroll 4500px (stride 5) shows 242px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "check": "section-air",
+    "where": "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "one-section"
+     "section-air"
     ],
     "wheres": [
-     "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\""
+     "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\""
     ]
    },
    {
     "check": "one-heading",
-    "where": "h2#tiers-title \"Sponsorship tiers\"",
-    "msg": "headings of two sections show whole on one screen at 6 of 95 scroll positions (6.3%; at scroll 2000, 2050, 2100, 3950px), here with \"Saturday, January 16, 2027\": at most 3% on a desktop (SR-5)",
+    "where": "h2#night-title \"Gala night at the River Run Centre\"",
+    "msg": "headings of two sections show whole on one screen at 14 of 91 scroll positions (15.4%; at scroll 1100, 1150, 1200, 1250px), here with \"Nash Dunlop Community Fund\": at most 3% on a desktop (SR-5)",
     "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
     "widths": [
      1440
@@ -395,29 +257,13 @@
      "one-heading"
     ],
     "wheres": [
-     "h2#tiers-title \"Sponsorship tiers\""
-    ]
-   },
-   {
-    "check": "container-edges",
-    "where": "header.nav \"Beyond Borders BelieveHomeInfoCausesSpon\"",
-    "msg": "the nav's content runs 123px from the left and 109px from the right (read from its outermost blocks: no .wrap): the page's container starts at 28px; 123 and 109px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
-    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "container-edges"
-    ],
-    "wheres": [
-     "header.nav \"Beyond Borders BelieveHomeInfoCausesSpon\""
+     "h2#night-title \"Gala night at the River Run Centre\""
     ]
    },
    {
     "check": "container-edges",
     "where": "main#main > section.hero \"Beyond Borders BelieveA student charity \"",
-    "msg": "the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the page's container starts at 28px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 6 more like it: \"Three Guelph causesThe m\", \"Saturday, January 16, 20\", \"Sponsorship tiersFour wa\") (SR-6)",
+    "msg": "the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the page's container starts at 100px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
     "widths": [
      1440
@@ -448,9 +294,9 @@
    },
    {
     "check": "container-edges",
-    "where": "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\"",
-    "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 4 more like it: \"Beyond Borders BelieveA \", main#main > section.hero > div.hero__media, \"HomeInfoCausesSponsorsRe\") (SR-6)",
-    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "where": "header.nav > div.nav__pill \"Beyond Borders BelieveHomeInfoCausesSpon\"",
+    "msg": "a box runs 78-1348px, outside the container lines of the nav at 100-1340px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
     "widths": [
      1440
     ],
@@ -459,29 +305,13 @@
      "container-edges"
     ],
     "wheres": [
-     "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\""
-    ]
-   },
-   {
-    "check": "container-edges",
-    "where": "footer.footer > span.footer__word \"BELIEVE\"",
-    "msg": "1 text block starts on a left line at x 152, 124px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (SR-6)",
-    "fix": "start the text on the container's left, or on the one split line every split shares",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "container-edges"
-    ],
-    "wheres": [
-     "footer.footer > span.footer__word \"BELIEVE\""
+     "header.nav > div.nav__pill \"Beyond Borders BelieveHomeInfoCausesSpon\""
     ]
    },
    {
     "check": "container-edges",
     "where": "h1#hero-title \"Beyond Borders BelieveA student charity \"",
-    "msg": "8 text blocks start on a left line at x 128, 100px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (also \"Beyond Borders Believe\", \"A student charity gala in Guelph\", \"One evening, planned and run by \") (and 7 more like it: \"Beyond Borders BelieveA \", x 100, \"Three Guelph causes\") (SR-6)",
+    "msg": "8 text blocks start on a left line at x 172, 72px from the container's left: text starts on the container's left, or on one split line (x 627, 732, 837) (also \"Beyond Borders Believe\", \"A student charity gala in Guelph\", \"One evening, planned and run by \") (SR-6)",
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
@@ -496,8 +326,24 @@
    },
    {
     "check": "container-edges",
+    "where": "footer.footer.closing > span.footer__word \"BELIEVE\"",
+    "msg": "\"BELIEVE\" is set centred across 1440px, over half the 1240px container: text that wide is set left (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.footer.closing > span.footer__word \"BELIEVE\""
+    ]
+   },
+   {
+    "check": "container-edges",
     "where": "section.hero > div.hero__media > picture > img \"A large group of Beyond Borders students\"",
-    "msg": "a <img> over half the container wide runs 576-1440px, not on the container's lines at 0-1440px (and 3 more like it: \"Nash Dunlop Community Fu\", \"WhereRiver Run CentreWoo\", \"Beyond Borders is a one-\") (SR-6)",
+    "msg": "a <img> over half the container wide runs 576-1440px, not on the container's lines at 0-1440px (and 1 more like it: \"Beyond Borders is a one-\") (SR-6)",
     "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
     "widths": [
      1440
@@ -511,89 +357,105 @@
     ]
    },
    {
-    "check": "row-lines",
-    "where": "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\"",
-    "msg": "a row of 3 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1340px, the container's right line at 1412px (2px either way) (SR-7)",
-    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "check": "spill",
+    "where": "section.hero h1.hero__title \"Beyond Borders BelieveA student \"",
+    "msg": "x 72 to 552, the page runs 100 to 1340",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
     "widths": [
      1440
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "row-lines"
+     "spill"
     ],
     "wheres": [
-     "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\""
+     "section.hero h1.hero__title \"Beyond Borders BelieveA student \""
     ]
    },
    {
-    "check": "row-lines",
-    "where": "section#sponsor > div.wrap > div.tiers \"Bronze$1,000Social media recognitionPlaq\"",
-    "msg": "a row of 4 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1340px, the container's right line at 1412px (2px either way) (SR-7)",
-    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "check": "spill",
+    "where": "section.hero p.hero__sub \"One evening, planned and run by \"",
+    "msg": "x 72 to 552, the page runs 100 to 1340",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
     "widths": [
      1440
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "row-lines"
+     "spill"
     ],
     "wheres": [
-     "section#sponsor > div.wrap > div.tiers \"Bronze$1,000Social media recognitionPlaq\""
+     "section.hero p.hero__sub \"One evening, planned and run by \""
     ]
    },
    {
-    "check": "scroll-reveal",
-    "where": "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "check": "spill",
+    "where": "section.hero p.hero__when \"Saturday, January 16, 2027River \"",
+    "msg": "x 72 to 552, the page runs 100 to 1340",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
     "widths": [
-     390
+     1440
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "scroll-reveal"
+     "spill"
     ],
     "wheres": [
-     "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\""
+     "section.hero p.hero__when \"Saturday, January 16, 2027River \""
     ]
    },
    {
-    "check": "off-grid",
-    "where": "nav.footer__nav > ul > li:nth-of-type(5) > a \"Results\"",
-    "msg": "left edge at 30px, 10px off the page margin at 20px (44 elements, like p.footer__credit)",
-    "fix": "move it onto the page margin, or the column edge its section uses",
+    "check": "spill",
+    "where": "section.hero p.progress__goal \"Our goal: $300,000\"",
+    "msg": "x 72 to 217.3, the page runs 100 to 1340",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
     "widths": [
-     390
+     1440
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "off-grid"
+     "spill"
     ],
     "wheres": [
-     "nav.footer__nav > ul > li:nth-of-type(5) > a \"Results\""
+     "section.hero p.progress__goal \"Our goal: $300,000\""
     ]
    },
    {
-    "check": "hero-fill",
-    "where": "section#causes \"Three Guelph causes\"",
-    "msg": "the next section shows on the first screen: it starts at 967px on a 1024px screen (the hero ends at 904px)",
-    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "check": "spill",
+    "where": "section.hero p.progress__note \"Last year's gala, Evolve, raised\"",
+    "msg": "x 72 to 552, the page runs 100 to 1340",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
     "widths": [
-     768
+     1440
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "hero-fill"
+     "spill"
     ],
     "wheres": [
-     "section#causes \"Three Guelph causes\""
+     "section.hero p.progress__note \"Last year's gala, Evolve, raised\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "section.hero div.btn-row.btn-row--stack \"Become a sponsorSee the causes\"",
+    "msg": "x 72 to 552, the page runs 100 to 1340",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "section.hero div.btn-row.btn-row--stack \"Become a sponsorSee the causes\""
     ]
    },
    {
     "check": "edge-left",
-    "where": "#sponsor h3.tier__name \"Bronze\"",
-    "msg": "starts at x 131; the lines are 100 and the column starts",
+    "where": "#sponsor a.spot.card \"Silver$2,500Social media recogni\"",
+    "msg": "starts at x 385.7; the lines are 100 and the column starts",
     "fix": "start it on the .wrap left line",
     "widths": [
      1440
@@ -603,13 +465,13 @@
      "edge-left"
     ],
     "wheres": [
-     "#sponsor h3.tier__name \"Bronze\""
+     "#sponsor a.spot.card \"Silver$2,500Social media recogni\""
     ]
    },
    {
     "check": "edge-left",
-    "where": "#sponsor p.tier__amount.money \"$1,000\"",
-    "msg": "starts at x 131; the lines are 100 and the column starts",
+    "where": "#sponsor a.spot.card \"Gold$5,000Featured social media \"",
+    "msg": "starts at x 687.5; the lines are 100 and the column starts",
     "fix": "start it on the .wrap left line",
     "widths": [
      1440
@@ -619,13 +481,13 @@
      "edge-left"
     ],
     "wheres": [
-     "#sponsor p.tier__amount.money \"$1,000\""
+     "#sponsor a.spot.card \"Gold$5,000Featured social media \""
     ]
    },
    {
     "check": "edge-left",
-    "where": "#sponsor ul.tier__list \"Social media recognitionPlaque o\"",
-    "msg": "starts at x 131; the lines are 100 and the column starts",
+    "where": "#sponsor a.spot.card \"Spotlight$10,000or moreThree fea\"",
+    "msg": "starts at x 1005.6; the lines are 100 and the column starts",
     "fix": "start it on the .wrap left line",
     "widths": [
      1440
@@ -635,245 +497,16 @@
      "edge-left"
     ],
     "wheres": [
-     "#sponsor ul.tier__list \"Social media recognitionPlaque o\""
-    ]
-   },
-   {
-    "check": "edge-left",
-    "where": "#sponsor h3.tier__name \"Gold\"",
-    "msg": "starts at x 718.5; the lines are 100 and the column starts",
-    "fix": "start it on the .wrap left line",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "edge-left"
-    ],
-    "wheres": [
-     "#sponsor h3.tier__name \"Gold\""
-    ]
-   },
-   {
-    "check": "edge-left",
-    "where": "#sponsor p.tier__amount.money \"$5,000\"",
-    "msg": "starts at x 718.5; the lines are 100 and the column starts",
-    "fix": "start it on the .wrap left line",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "edge-left"
-    ],
-    "wheres": [
-     "#sponsor p.tier__amount.money \"$5,000\""
-    ]
-   },
-   {
-    "check": "edge-left",
-    "where": "#sponsor ul.tier__list \"Featured social media placementH\"",
-    "msg": "starts at x 718.5; the lines are 100 and the column starts",
-    "fix": "start it on the .wrap left line",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "edge-left"
-    ],
-    "wheres": [
-     "#sponsor ul.tier__list \"Featured social media placementH\""
-    ]
-   },
-   {
-    "check": "edge-left",
-    "where": "#sponsor h3.tier__name \"Spotlight\"",
-    "msg": "starts at x 1036.6; the lines are 100 and the column starts",
-    "fix": "start it on the .wrap left line",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "edge-left"
-    ],
-    "wheres": [
-     "#sponsor h3.tier__name \"Spotlight\""
-    ]
-   },
-   {
-    "check": "edge-left",
-    "where": "#sponsor p.tier__amount.money \"$10,000or more\"",
-    "msg": "starts at x 1036.6; the lines are 100 and the column starts",
-    "fix": "start it on the .wrap left line",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "edge-left"
-    ],
-    "wheres": [
-     "#sponsor p.tier__amount.money \"$10,000or more\""
-    ]
-   },
-   {
-    "check": "edge-left",
-    "where": "#sponsor ul.tier__list \"Three featured social posts60-se\"",
-    "msg": "starts at x 1036.6; the lines are 100 and the column starts",
-    "fix": "start it on the .wrap left line",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "edge-left"
-    ],
-    "wheres": [
-     "#sponsor ul.tier__list \"Three featured social posts60-se\""
-    ]
-   },
-   {
-    "check": "screen-height",
-    "where": "#causes section.section \"Three Guelph causesThe money rai\"",
-    "msg": "1053px, 1.26 screens; a section is exactly one or two (--h)",
-    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-height"
-    ],
-    "wheres": [
-     "#causes section.section \"Three Guelph causesThe money rai\""
-    ]
-   },
-   {
-    "check": "neighbour",
-    "where": "#night section.section.section--deep \"Saturday, January 16, 2027WhereR\"",
-    "msg": "framed, 2px of #sponsor section.section \"Sponsorship tiersFour ways for a\" shows",
-    "fix": "keep the next section's heading and picture out of this screen",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "neighbour"
-    ],
-    "wheres": [
-     "#night section.section.section--deep \"Saturday, January 16, 2027WhereR\""
-    ]
-   },
-   {
-    "check": "screen-height",
-    "where": "#sponsor section.section \"Sponsorship tiersFour ways for a\"",
-    "msg": "956px, 1.14 screens; a section is exactly one or two (--h)",
-    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-height"
-    ],
-    "wheres": [
-     "#sponsor section.section \"Sponsorship tiersFour ways for a\""
-    ]
-   },
-   {
-    "check": "screen-short",
-    "where": "#program section.section.section--deep \"Who's behind the galaSince 2012,\"",
-    "msg": "826px tall; one screen under the nav is 836px",
-    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-short",
-     "screen-height"
-    ],
-    "wheres": [
-     "#program section.section.section--deep \"Who's behind the galaSince 2012,\""
-    ]
-   },
-   {
-    "check": "screen-short",
-    "where": "section.close section.close \"Put your business behind Beyond \"",
-    "msg": "673px tall; one screen under the nav is 836px",
-    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-short"
-    ],
-    "wheres": [
-     "section.close section.close \"Put your business behind Beyond \""
-    ]
-   },
-   {
-    "check": "screen-height",
-    "where": "section.close section.close \"Put your business behind Beyond \"",
-    "msg": "673px, 0.80 screens; a section is exactly one or two (--h)",
-    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-height"
-    ],
-    "wheres": [
-     "section.close section.close \"Put your business behind Beyond \""
-    ]
-   },
-   {
-    "check": "neighbour",
-    "where": "section.close section.close \"Put your business behind Beyond \"",
-    "msg": "framed, 163px of the footer shows",
-    "fix": "keep the next section's heading and picture out of this screen",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "neighbour"
-    ],
-    "wheres": [
-     "section.close section.close \"Put your business behind Beyond \""
-    ]
-   },
-   {
-    "check": "hero-fold",
-    "where": "section.hero section.hero \"Beyond Borders BelieveA student \"",
-    "msg": "starts at y 76, not under the nav",
-    "fix": "the hero fills the first screen alone, its button inside it",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "hero-fold"
-    ],
-    "wheres": [
-     "section.hero section.hero \"Beyond Borders BelieveA student \""
+     "#sponsor a.spot.card \"Spotlight$10,000or moreThree fea\""
     ]
    },
    {
     "check": "edge-right",
-    "where": "nav actions",
-    "msg": "end at x 363, the page's right line is 370",
+    "where": "footer.footer.closing span.footer__badge",
+    "msg": "ends at x 192; the right line is 1340",
     "fix": "end it on the .wrap right line",
     "widths": [
+     1440,
      390
     ],
     "from": "layout",
@@ -881,20 +514,100 @@
      "edge-right"
     ],
     "wheres": [
-     "nav actions"
+     "footer.footer.closing span.footer__badge"
     ]
    },
    {
-    "check": "screen-short",
+    "check": "edge-left",
+    "where": "footer.footer.closing div \"HomeInfoCausesSponsorsResultsA B\"",
+    "msg": "starts at x 256; the lines are 100 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.footer.closing div \"HomeInfoCausesSponsorsResultsA B\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.footer.closing a.footer__social \"@beyond.borders\"",
+    "msg": "starts at x 1172.3; the lines are 100 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.footer.closing a.footer__social \"@beyond.borders\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#causes section.section.section--screen \"Three Guelph causesThe money rai\"",
+    "msg": "900px, 1.08 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#causes section.section.section--screen \"Three Guelph causesThe money rai\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#night section.section.section--deep \"Gala night at the River Run Cent\"",
+    "msg": "900px, 1.08 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#night section.section.section--deep \"Gala night at the River Run Cent\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#program section.section.section--deep \"Who's behind the galaSince 2012,\"",
+    "msg": "900px, 1.08 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#program section.section.section--deep \"Who's behind the galaSince 2012,\""
+    ]
+   },
+   {
+    "check": "hero-fold",
     "where": "section.hero section.hero \"Beyond Borders BelieveA student \"",
-    "msg": "716px tall; one screen under the nav is 788px",
-    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "msg": "ends at y 788, above the fold (844)",
+    "fix": "the hero fills the first screen alone, its button inside it",
     "widths": [
      390
     ],
     "from": "layout",
     "ids": [
-     "screen-short"
+     "hero-fold"
     ],
     "wheres": [
      "section.hero section.hero \"Beyond Borders BelieveA student \""
@@ -905,7 +618,7 @@
    {
     "check": "assets",
     "where": "(the page)",
-    "msg": "the data file info/__next.info.__PAGE__.txt?_rsc=U85NM6DeU0atX2r2 did not load (404)",
+    "msg": "the data file causes/__next.causes.__PAGE__.txt?_rsc=6wLfUaBXx8zPXZXA did not load (404)",
     "fix": "fix the path, or remove the reference",
     "widths": [
      1440
@@ -916,6 +629,17 @@
     "check": "scroll-reveal",
     "where": "section#program > div.wrap > p.mo-wh__text \"Since 2012, 770+ Grade 12 students have \"",
     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.statement__more > p:nth-of-type(2) > a.link \"See fundraising results\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440,
@@ -955,13 +679,33 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#causes / section#night",
-    "msg": "uneven space at the edge of a band: 172px outside its edge, 99px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "heading-scale",
+    "where": "section#night > div.wrap > p.night__date > time \"Saturday, January 16, 2027\"",
+    "msg": "1 line of plain text set larger than the section headings (108.2px against h2 51.4px)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
     "widths": [
      1440,
      390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main > section.hero / section#causes",
+    "msg": "185px between these sections, -31% against the median 267px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#night / section#sponsor",
+    "msg": "355px between these sections, +33% against the median 267px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
     ],
     "from": "consistency"
    },
@@ -997,43 +741,12 @@
     "from": "consistency"
    },
    {
-    "check": "one-screen",
-    "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Put your business behind Beyond Borders \" is 673px of the 836px under the nav, and \"Home Info Causes Sponsors Resu\" shows below it",
-    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-height",
-    "where": "main#main",
-    "msg": "the page is 6.2 screens long (5617px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
-    "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "row-lines",
     "where": "section#program > div.wrap > div.statement__more \"Beyond Borders is a one-semester experie\"",
-    "msg": "a row of 2 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1092px, the container's right line at 1412px (2px either way) (it is in a scroll scene: told as a WARN) (SR-7)",
+    "msg": "a row of 2 items: its last item ends at 1092px, the container's right line at 1340px (2px either way) (it is in a scroll scene: told as a WARN) (SR-7)",
     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "tap-size",
-    "where": "section#causes > div.wrap > div.section__head.section__head--row > a.link \"About the causes\"",
-    "msg": "a 350x27px tap target: under the 44px a phone needs",
-    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
-    "widths": [
-     390,
-     320
     ],
     "from": "consistency"
    },
@@ -1060,8 +773,8 @@
    },
    {
     "check": "no-visual",
-    "where": "section#sponsor \"Sponsorship tiers\"",
-    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "where": "section#sponsor \"Ways to sponsor the gala\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
@@ -1069,20 +782,20 @@
     "from": "consistency"
    },
    {
-    "check": "heading-scale",
-    "where": "h2#night-title \"Saturday, January 16, 2027\"",
-    "msg": "h2 headings in 3 sizes, 32px (\"Three Guelph causes\") to 41px (x1.28)",
-    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "check": "section-gaps",
+    "where": "section#causes / section#night",
+    "msg": "uneven space at the edge of a band: 56px outside its edge, 89px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "main#main > section.hero / section#causes",
-    "msg": "96px between these sections, -30% against the median 138px",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "section-tile",
+    "where": "main#main > section.hero \"Beyond Borders Believe A student charity\"",
+    "msg": "the first section is 788px tall (0.93 screens at 390x844), shorter than the screen: the first screen shows 788px of it and only 56px of the next section's ground (\"Three Guelph causes\"), none of its content",
+    "fix": "make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold",
     "widths": [
      390
     ],
@@ -1091,31 +804,62 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 109,
-   "layout": 14
+   "consistency": 91,
+   "layout": 15
   }
  },
  "open": [
   {
-   "check": "no-visual",
-   "where": "section#causes \"Three Guelph causes\"",
-   "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "check": "scroll-reveal",
+   "where": "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\"",
+   "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
    "widths": [
-    1440,
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "no-visual"
+    "scroll-reveal"
    ],
    "wheres": [
-    "section#causes \"Three Guelph causes\""
+    "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#sponsor > div.wrap > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\"",
+   "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#sponsor > div.wrap > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "footer.footer.closing > div.wrap.close__inner > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\"",
+   "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "footer.footer.closing > div.wrap.close__inner > div.btn-row.btn-row--stack > a.btn.btn--primary \"Become a sponsor\""
    ]
   },
   {
    "check": "no-visual",
-   "where": "section#night \"Saturday, January 16, 2027\"",
+   "where": "section#causes \"Three Guelph causes\"",
    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
    "widths": [
@@ -1127,12 +871,29 @@
     "no-visual"
    ],
    "wheres": [
-    "section#night \"Saturday, January 16, 2027\""
+    "section#causes \"Three Guelph causes\""
    ]
   },
   {
    "check": "no-visual",
-   "where": "section#sponsor \"Sponsorship tiers\"",
+   "where": "section#night \"Gala night at the River Run Centre\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#night \"Gala night at the River Run Centre\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#sponsor \"Ways to sponsor the gala\"",
    "msg": "pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)",
    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
    "widths": [
@@ -1143,47 +904,14 @@
     "no-visual"
    ],
    "wheres": [
-    "section#sponsor \"Sponsorship tiers\""
-   ]
-  },
-  {
-   "check": "text-only",
-   "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
-   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "text-only"
-   ],
-   "wheres": [
-    "main#main > section.close \"Put your business behind Beyond Borders \""
-   ]
-  },
-  {
-   "check": "copy-headings",
-   "where": "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\"",
-   "msg": "\"Nash Dunlop Community Fund\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Sponsorship tiers\")",
-   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "copy-headings"
-   ],
-   "wheres": [
-    "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\""
+    "section#sponsor \"Ways to sponsor the gala\""
    ]
   },
   {
    "check": "heading-scale",
-   "where": "h2#night-title \"Saturday, January 16, 2027\"",
-   "msg": "an h2 at 108.2px, as large as the h1 (76px) or larger",
-   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "where": "h2#night-title \"Gala night at the River Run Centre\"",
+   "msg": "the text under this h2 reads larger: its letters are 50.0px tall (x-height, 108.16px) against the heading's 24.0px (x-height, 51.36px)",
+   "fix": "set the heading larger than the text under it, or that text smaller: the heading reads first",
    "widths": [
     1440,
     390
@@ -1193,14 +921,14 @@
     "heading-scale"
    ],
    "wheres": [
-    "h2#night-title \"Saturday, January 16, 2027\""
+    "h2#night-title \"Gala night at the River Run Centre\""
    ]
   },
   {
    "check": "heading-scale",
-   "where": "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\"",
-   "msg": "an h3 at 50.9px, as large as the smallest h2 (51.4px) or larger (and 2 more like it: \"Children's Foundation of\", \"Guelph Wish Fund\")",
-   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "where": "div.wrap > p.night__date > time > span \"January 16, 2027\"",
+   "msg": "the figure \"January 16, 2027\" is set at 108.2px, larger than the h1 (76px)",
+   "fix": "set figures below the h1: a stat reads as data, not as the headline",
    "widths": [
     1440,
     390
@@ -1210,158 +938,14 @@
     "heading-scale"
    ],
    "wheres": [
-    "li#nash-dunlop > a.cause__link > h3.cause__name \"Nash Dunlop Community Fund\""
-   ]
-  },
-  {
-   "check": "off-grid",
-   "where": "section#causes > div.wrap > div.section__head.section__head--row > a.link \"About the causes\"",
-   "msg": "left edge at 1208.5px, 16.5px off a common edge of its section at 1225px (3 elements, like span.cause__go)",
-   "fix": "move it onto the page margin, or the column edge its section uses",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "off-grid"
-   ],
-   "wheres": [
-    "section#causes > div.wrap > div.section__head.section__head--row > a.link \"About the causes\""
-   ]
-  },
-  {
-   "check": "photo-upscale",
-   "where": "section.hero > div.hero__media > picture > img \"img: A large group of Beyond Borders stu\"",
-   "msg": "hero-1200.avif: 864x385 shown at 864x538, blown up 1.40x",
-   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "photo-upscale"
-   ],
-   "wheres": [
-    "section.hero > div.hero__media > picture > img \"img: A large group of Beyond Borders stu\""
-   ]
-  },
-  {
-   "check": "motion-layer",
-   "where": "html[data-motion]",
-   "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
-   "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "motion-layer"
-   ],
-   "wheres": [
-    "html[data-motion]"
-   ]
-  },
-  {
-   "check": "section-tile",
-   "where": "section#causes \"Three Guelph causes\"",
-   "msg": "the section is 1053px tall (1.17 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1846px) shows 152px of it and 705px of the next section, its heading \"Saturday, January 16, 2027\" on screen",
-   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-tile"
-   ],
-   "wheres": [
-    "section#causes \"Three Guelph causes\""
-   ]
-  },
-  {
-   "check": "section-tile",
-   "where": "section#sponsor \"Sponsorship tiers\"",
-   "msg": "the section is 956px tall (1.06 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 3603px) shows 55px of it and 826px of the next section, its heading \"Who's behind the gala\" on screen",
-   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-tile"
-   ],
-   "wheres": [
-    "section#sponsor \"Sponsorship tiers\""
-   ]
-  },
-  {
-   "check": "empty-area",
-   "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-   "msg": "63% of the section is empty: 16px under its last (a.btn.btn--primary), 61% beside content that covers under half the container, in its 457px of rows (WARN over 35%, FAIL over 50%)",
-   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-area"
-   ],
-   "wheres": [
-    "main#main > section.close \"Put your business behind Beyond Borders \""
-   ]
-  },
-  {
-   "check": "map-link",
-   "where": "dl.facts > div:nth-of-type(1) > dd:nth-of-type(3) > a.link \"Get directions\"",
-   "msg": "\"Get directions\" promises directions but its search (\"River Run Centre Guelph\") holds no street: a map of a district or a town shows nobody the door",
-   "fix": "with a street from the brief, \"Get directions\" to its search; a district only: \"See the area\"; a town only: no map link",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "map-link"
-   ],
-   "wheres": [
-    "dl.facts > div:nth-of-type(1) > dd:nth-of-type(3) > a.link \"Get directions\""
-   ]
-  },
-  {
-   "check": "run-on",
-   "where": "h2#close-title \"Put your business behind Beyond Borders \"",
-   "msg": "\"Put your business behind | Beyond Borders Believe\": the heading runs its first sentence into the grey second one with no stop",
-   "fix": "end the heading's first sentence with a full stop before its grey second one (\"Rooms and prices. Breakfast included.\")",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "run-on"
-   ],
-   "wheres": [
-    "h2#close-title \"Put your business behind Beyond Borders \""
-   ]
-  },
-  {
-   "check": "hero-screen",
-   "where": "main#main > section.hero \"Beyond Borders BelieveA student charity \"",
-   "msg": "the hero ends at 946px on a 900px screen, 46px below the fold: it ends at the fold, 1px either way (SR-1)",
-   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "hero-screen"
-   ],
-   "wheres": [
-    "main#main > section.hero \"Beyond Borders BelieveA student charity \""
+    "div.wrap > p.night__date > time > span \"January 16, 2027\""
    ]
   },
   {
    "check": "section-height",
-   "where": "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\"",
-   "msg": "the section is 459px tall (0.5 screens), 441px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
-   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "where": "footer.footer.closing \"Sponsor Beyond Borders BelieveSponsorshi\"",
+   "msg": "the section's content does not fit it: its content is 108px taller than the section (scrollHeight 1007, clientHeight 899); its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
    "widths": [
     1440
    ],
@@ -1370,31 +954,14 @@
     "section-height"
    ],
    "wheres": [
-    "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\""
+    "footer.footer.closing \"Sponsor Beyond Borders BelieveSponsorshi\""
    ]
   },
   {
    "check": "section-height",
-   "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-   "msg": "the section is 673px tall (0.7 screens), 227px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
-   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-height"
-   ],
-   "wheres": [
-    "main#main > section.close \"Put your business behind Beyond Borders \"",
-    "main#main > section.hero \"Beyond Borders BelieveA student charity \""
-   ]
-  },
-  {
-   "check": "section-height",
-   "where": "section#night \"Saturday, January 16, 2027WhereRiver Run\"",
-   "msg": "the section is 705px tall (0.8 screens), 195px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Three Guelph causesThe m\", \"Who's behind the galaSin\", \"Sponsorship tiersFour wa\") (SR-2)",
-   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "where": "section#sponsor \"Ways to sponsor the galaFour ways for a \"",
+   "msg": "the section's content does not fit it: its lowest content ends 836px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
    "widths": [
     1440,
     390
@@ -1402,50 +969,49 @@
    "from": "consistency",
    "ids": [
     "section-height",
-    "screen-short",
     "screen-height"
    ],
    "wheres": [
-    "section#night \"Saturday, January 16, 2027WhereRiver Run\"",
-    "#night section.section.section--deep \"Saturday, January 16, 2027WhereR\""
+    "section#sponsor \"Ways to sponsor the galaFour ways for a \"",
+    "#sponsor section.section.section--screen \"Ways to sponsor the galaFour way\""
    ]
   },
   {
-   "check": "one-section",
-   "where": "main#main > section.close \"Put your business behind Beyond Borders \"",
-   "msg": "the screen at scroll 4717px (the top of section 7) shows 441px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "check": "section-air",
+   "where": "section#causes > div.wrap > ul.causes \"Nash Dunlop Community FundVisit their si\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "one-section"
+    "section-air"
    ],
    "wheres": [
-    "main#main > section.close \"Put your business behind Beyond Borders \""
+    "section#causes > div.wrap > ul.causes \"Nash Dunlop Community FundVisit their si\""
    ]
   },
   {
-   "check": "one-section",
-   "where": "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\"",
-   "msg": "the screen at scroll 4500px (stride 5) shows 242px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "check": "section-air",
+   "where": "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "one-section"
+    "section-air"
    ],
    "wheres": [
-    "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\""
+    "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\""
    ]
   },
   {
    "check": "one-heading",
-   "where": "h2#tiers-title \"Sponsorship tiers\"",
-   "msg": "headings of two sections show whole on one screen at 6 of 95 scroll positions (6.3%; at scroll 2000, 2050, 2100, 3950px), here with \"Saturday, January 16, 2027\": at most 3% on a desktop (SR-5)",
+   "where": "h2#night-title \"Gala night at the River Run Centre\"",
+   "msg": "headings of two sections show whole on one screen at 14 of 91 scroll positions (15.4%; at scroll 1100, 1150, 1200, 1250px), here with \"Nash Dunlop Community Fund\": at most 3% on a desktop (SR-5)",
    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
    "widths": [
     1440
@@ -1455,29 +1021,13 @@
     "one-heading"
    ],
    "wheres": [
-    "h2#tiers-title \"Sponsorship tiers\""
-   ]
-  },
-  {
-   "check": "container-edges",
-   "where": "header.nav \"Beyond Borders BelieveHomeInfoCausesSpon\"",
-   "msg": "the nav's content runs 123px from the left and 109px from the right (read from its outermost blocks: no .wrap): the page's container starts at 28px; 123 and 109px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
-   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "container-edges"
-   ],
-   "wheres": [
-    "header.nav \"Beyond Borders BelieveHomeInfoCausesSpon\""
+    "h2#night-title \"Gala night at the River Run Centre\""
    ]
   },
   {
    "check": "container-edges",
    "where": "main#main > section.hero \"Beyond Borders BelieveA student charity \"",
-   "msg": "the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the page's container starts at 28px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 6 more like it: \"Three Guelph causesThe m\", \"Saturday, January 16, 20\", \"Sponsorship tiersFour wa\") (SR-6)",
+   "msg": "the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the page's container starts at 100px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
    "widths": [
     1440
@@ -1508,9 +1058,9 @@
   },
   {
    "check": "container-edges",
-   "where": "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\"",
-   "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 4 more like it: \"Beyond Borders BelieveA \", main#main > section.hero > div.hero__media, \"HomeInfoCausesSponsorsRe\") (SR-6)",
-   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "where": "header.nav > div.nav__pill \"Beyond Borders BelieveHomeInfoCausesSpon\"",
+   "msg": "a box runs 78-1348px, outside the container lines of the nav at 100-1340px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
    "widths": [
     1440
    ],
@@ -1519,29 +1069,13 @@
     "container-edges"
    ],
    "wheres": [
-    "footer.footer \"HomeInfoCausesSponsorsResultsA Beyond Bo\""
-   ]
-  },
-  {
-   "check": "container-edges",
-   "where": "footer.footer > span.footer__word \"BELIEVE\"",
-   "msg": "1 text block starts on a left line at x 152, 124px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (SR-6)",
-   "fix": "start the text on the container's left, or on the one split line every split shares",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "container-edges"
-   ],
-   "wheres": [
-    "footer.footer > span.footer__word \"BELIEVE\""
+    "header.nav > div.nav__pill \"Beyond Borders BelieveHomeInfoCausesSpon\""
    ]
   },
   {
    "check": "container-edges",
    "where": "h1#hero-title \"Beyond Borders BelieveA student charity \"",
-   "msg": "8 text blocks start on a left line at x 128, 100px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (also \"Beyond Borders Believe\", \"A student charity gala in Guelph\", \"One evening, planned and run by \") (and 7 more like it: \"Beyond Borders BelieveA \", x 100, \"Three Guelph causes\") (SR-6)",
+   "msg": "8 text blocks start on a left line at x 172, 72px from the container's left: text starts on the container's left, or on one split line (x 627, 732, 837) (also \"Beyond Borders Believe\", \"A student charity gala in Guelph\", \"One evening, planned and run by \") (SR-6)",
    "fix": "start the text on the container's left, or on the one split line every split shares",
    "widths": [
     1440
@@ -1556,8 +1090,24 @@
   },
   {
    "check": "container-edges",
+   "where": "footer.footer.closing > span.footer__word \"BELIEVE\"",
+   "msg": "\"BELIEVE\" is set centred across 1440px, over half the 1240px container: text that wide is set left (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.footer.closing > span.footer__word \"BELIEVE\""
+   ]
+  },
+  {
+   "check": "container-edges",
    "where": "section.hero > div.hero__media > picture > img \"A large group of Beyond Borders students\"",
-   "msg": "a <img> over half the container wide runs 576-1440px, not on the container's lines at 0-1440px (and 3 more like it: \"Nash Dunlop Community Fu\", \"WhereRiver Run CentreWoo\", \"Beyond Borders is a one-\") (SR-6)",
+   "msg": "a <img> over half the container wide runs 576-1440px, not on the container's lines at 0-1440px (and 1 more like it: \"Beyond Borders is a one-\") (SR-6)",
    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
    "widths": [
     1440
@@ -1571,89 +1121,105 @@
    ]
   },
   {
-   "check": "row-lines",
-   "where": "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\"",
-   "msg": "a row of 3 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1340px, the container's right line at 1412px (2px either way) (SR-7)",
-   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "check": "spill",
+   "where": "section.hero h1.hero__title \"Beyond Borders BelieveA student \"",
+   "msg": "x 72 to 552, the page runs 100 to 1340",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
    "widths": [
     1440
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "row-lines"
+    "spill"
    ],
    "wheres": [
-    "section#night > div.wrap > dl.facts \"WhereRiver Run CentreWoolwich Street, do\""
+    "section.hero h1.hero__title \"Beyond Borders BelieveA student \""
    ]
   },
   {
-   "check": "row-lines",
-   "where": "section#sponsor > div.wrap > div.tiers \"Bronze$1,000Social media recognitionPlaq\"",
-   "msg": "a row of 4 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1340px, the container's right line at 1412px (2px either way) (SR-7)",
-   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "check": "spill",
+   "where": "section.hero p.hero__sub \"One evening, planned and run by \"",
+   "msg": "x 72 to 552, the page runs 100 to 1340",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
    "widths": [
     1440
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "row-lines"
+    "spill"
    ],
    "wheres": [
-    "section#sponsor > div.wrap > div.tiers \"Bronze$1,000Social media recognitionPlaq\""
+    "section.hero p.hero__sub \"One evening, planned and run by \""
    ]
   },
   {
-   "check": "scroll-reveal",
-   "where": "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\"",
-   "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "check": "spill",
+   "where": "section.hero p.hero__when \"Saturday, January 16, 2027River \"",
+   "msg": "x 72 to 552, the page runs 100 to 1340",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
    "widths": [
-    390
+    1440
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "scroll-reveal"
+    "spill"
    ],
    "wheres": [
-    "dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link \"See event info\""
+    "section.hero p.hero__when \"Saturday, January 16, 2027River \""
    ]
   },
   {
-   "check": "off-grid",
-   "where": "nav.footer__nav > ul > li:nth-of-type(5) > a \"Results\"",
-   "msg": "left edge at 30px, 10px off the page margin at 20px (44 elements, like p.footer__credit)",
-   "fix": "move it onto the page margin, or the column edge its section uses",
+   "check": "spill",
+   "where": "section.hero p.progress__goal \"Our goal: $300,000\"",
+   "msg": "x 72 to 217.3, the page runs 100 to 1340",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
    "widths": [
-    390
+    1440
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "off-grid"
+    "spill"
    ],
    "wheres": [
-    "nav.footer__nav > ul > li:nth-of-type(5) > a \"Results\""
+    "section.hero p.progress__goal \"Our goal: $300,000\""
    ]
   },
   {
-   "check": "hero-fill",
-   "where": "section#causes \"Three Guelph causes\"",
-   "msg": "the next section shows on the first screen: it starts at 967px on a 1024px screen (the hero ends at 904px)",
-   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "check": "spill",
+   "where": "section.hero p.progress__note \"Last year's gala, Evolve, raised\"",
+   "msg": "x 72 to 552, the page runs 100 to 1340",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
    "widths": [
-    768
+    1440
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "hero-fill"
+    "spill"
    ],
    "wheres": [
-    "section#causes \"Three Guelph causes\""
+    "section.hero p.progress__note \"Last year's gala, Evolve, raised\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "section.hero div.btn-row.btn-row--stack \"Become a sponsorSee the causes\"",
+   "msg": "x 72 to 552, the page runs 100 to 1340",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "section.hero div.btn-row.btn-row--stack \"Become a sponsorSee the causes\""
    ]
   },
   {
    "check": "edge-left",
-   "where": "#sponsor h3.tier__name \"Bronze\"",
-   "msg": "starts at x 131; the lines are 100 and the column starts",
+   "where": "#sponsor a.spot.card \"Silver$2,500Social media recogni\"",
+   "msg": "starts at x 385.7; the lines are 100 and the column starts",
    "fix": "start it on the .wrap left line",
    "widths": [
     1440
@@ -1663,13 +1229,13 @@
     "edge-left"
    ],
    "wheres": [
-    "#sponsor h3.tier__name \"Bronze\""
+    "#sponsor a.spot.card \"Silver$2,500Social media recogni\""
    ]
   },
   {
    "check": "edge-left",
-   "where": "#sponsor p.tier__amount.money \"$1,000\"",
-   "msg": "starts at x 131; the lines are 100 and the column starts",
+   "where": "#sponsor a.spot.card \"Gold$5,000Featured social media \"",
+   "msg": "starts at x 687.5; the lines are 100 and the column starts",
    "fix": "start it on the .wrap left line",
    "widths": [
     1440
@@ -1679,13 +1245,13 @@
     "edge-left"
    ],
    "wheres": [
-    "#sponsor p.tier__amount.money \"$1,000\""
+    "#sponsor a.spot.card \"Gold$5,000Featured social media \""
    ]
   },
   {
    "check": "edge-left",
-   "where": "#sponsor ul.tier__list \"Social media recognitionPlaque o\"",
-   "msg": "starts at x 131; the lines are 100 and the column starts",
+   "where": "#sponsor a.spot.card \"Spotlight$10,000or moreThree fea\"",
+   "msg": "starts at x 1005.6; the lines are 100 and the column starts",
    "fix": "start it on the .wrap left line",
    "widths": [
     1440
@@ -1695,165 +1261,100 @@
     "edge-left"
    ],
    "wheres": [
-    "#sponsor ul.tier__list \"Social media recognitionPlaque o\""
+    "#sponsor a.spot.card \"Spotlight$10,000or moreThree fea\""
    ]
   },
   {
-   "check": "edge-left",
-   "where": "#sponsor h3.tier__name \"Gold\"",
-   "msg": "starts at x 718.5; the lines are 100 and the column starts",
-   "fix": "start it on the .wrap left line",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-left"
-   ],
-   "wheres": [
-    "#sponsor h3.tier__name \"Gold\""
-   ]
-  },
-  {
-   "check": "edge-left",
-   "where": "#sponsor p.tier__amount.money \"$5,000\"",
-   "msg": "starts at x 718.5; the lines are 100 and the column starts",
-   "fix": "start it on the .wrap left line",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-left"
-   ],
-   "wheres": [
-    "#sponsor p.tier__amount.money \"$5,000\""
-   ]
-  },
-  {
-   "check": "edge-left",
-   "where": "#sponsor ul.tier__list \"Featured social media placementH\"",
-   "msg": "starts at x 718.5; the lines are 100 and the column starts",
-   "fix": "start it on the .wrap left line",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-left"
-   ],
-   "wheres": [
-    "#sponsor ul.tier__list \"Featured social media placementH\""
-   ]
-  },
-  {
-   "check": "edge-left",
-   "where": "#sponsor h3.tier__name \"Spotlight\"",
-   "msg": "starts at x 1036.6; the lines are 100 and the column starts",
-   "fix": "start it on the .wrap left line",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-left"
-   ],
-   "wheres": [
-    "#sponsor h3.tier__name \"Spotlight\""
-   ]
-  },
-  {
-   "check": "edge-left",
-   "where": "#sponsor p.tier__amount.money \"$10,000or more\"",
-   "msg": "starts at x 1036.6; the lines are 100 and the column starts",
-   "fix": "start it on the .wrap left line",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-left"
-   ],
-   "wheres": [
-    "#sponsor p.tier__amount.money \"$10,000or more\""
-   ]
-  },
-  {
-   "check": "edge-left",
-   "where": "#sponsor ul.tier__list \"Three featured social posts60-se\"",
-   "msg": "starts at x 1036.6; the lines are 100 and the column starts",
-   "fix": "start it on the .wrap left line",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-left"
-   ],
-   "wheres": [
-    "#sponsor ul.tier__list \"Three featured social posts60-se\""
-   ]
-  },
-  {
-   "check": "screen-height",
-   "where": "#causes section.section \"Three Guelph causesThe money rai\"",
-   "msg": "1053px, 1.26 screens; a section is exactly one or two (--h)",
-   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "screen-height"
-   ],
-   "wheres": [
-    "#causes section.section \"Three Guelph causesThe money rai\""
-   ]
-  },
-  {
-   "check": "neighbour",
-   "where": "#night section.section.section--deep \"Saturday, January 16, 2027WhereR\"",
-   "msg": "framed, 2px of #sponsor section.section \"Sponsorship tiersFour ways for a\" shows",
-   "fix": "keep the next section's heading and picture out of this screen",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "neighbour"
-   ],
-   "wheres": [
-    "#night section.section.section--deep \"Saturday, January 16, 2027WhereR\""
-   ]
-  },
-  {
-   "check": "screen-height",
-   "where": "#sponsor section.section \"Sponsorship tiersFour ways for a\"",
-   "msg": "956px, 1.14 screens; a section is exactly one or two (--h)",
-   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "check": "edge-right",
+   "where": "footer.footer.closing span.footer__badge",
+   "msg": "ends at x 192; the right line is 1340",
+   "fix": "end it on the .wrap right line",
    "widths": [
     1440,
     390
    ],
    "from": "layout",
    "ids": [
-    "screen-height"
+    "edge-right"
    ],
    "wheres": [
-    "#sponsor section.section \"Sponsorship tiersFour ways for a\""
+    "footer.footer.closing span.footer__badge"
    ]
   },
   {
-   "check": "screen-short",
-   "where": "#program section.section.section--deep \"Who's behind the galaSince 2012,\"",
-   "msg": "826px tall; one screen under the nav is 836px",
-   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "check": "edge-left",
+   "where": "footer.footer.closing div \"HomeInfoCausesSponsorsResultsA B\"",
+   "msg": "starts at x 256; the lines are 100 and the column starts",
+   "fix": "start it on the .wrap left line",
    "widths": [
     1440
    ],
    "from": "layout",
    "ids": [
-    "screen-short",
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.footer.closing div \"HomeInfoCausesSponsorsResultsA B\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.footer.closing a.footer__social \"@beyond.borders\"",
+   "msg": "starts at x 1172.3; the lines are 100 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.footer.closing a.footer__social \"@beyond.borders\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#causes section.section.section--screen \"Three Guelph causesThe money rai\"",
+   "msg": "900px, 1.08 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#causes section.section.section--screen \"Three Guelph causesThe money rai\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#night section.section.section--deep \"Gala night at the River Run Cent\"",
+   "msg": "900px, 1.08 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#night section.section.section--deep \"Gala night at the River Run Cent\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#program section.section.section--deep \"Who's behind the galaSince 2012,\"",
+   "msg": "900px, 1.08 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
     "screen-height"
    ],
    "wheres": [
@@ -1861,63 +1362,11 @@
    ]
   },
   {
-   "check": "screen-short",
-   "where": "section.close section.close \"Put your business behind Beyond \"",
-   "msg": "673px tall; one screen under the nav is 836px",
-   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "screen-short"
-   ],
-   "wheres": [
-    "section.close section.close \"Put your business behind Beyond \""
-   ]
-  },
-  {
-   "check": "screen-height",
-   "where": "section.close section.close \"Put your business behind Beyond \"",
-   "msg": "673px, 0.80 screens; a section is exactly one or two (--h)",
-   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "screen-height"
-   ],
-   "wheres": [
-    "section.close section.close \"Put your business behind Beyond \""
-   ]
-  },
-  {
-   "check": "neighbour",
-   "where": "section.close section.close \"Put your business behind Beyond \"",
-   "msg": "framed, 163px of the footer shows",
-   "fix": "keep the next section's heading and picture out of this screen",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "neighbour"
-   ],
-   "wheres": [
-    "section.close section.close \"Put your business behind Beyond \""
-   ]
-  },
-  {
    "check": "hero-fold",
    "where": "section.hero section.hero \"Beyond Borders BelieveA student \"",
-   "msg": "starts at y 76, not under the nav",
+   "msg": "ends at y 788, above the fold (844)",
    "fix": "the hero fills the first screen alone, its button inside it",
    "widths": [
-    1440,
     390
    ],
    "from": "layout",
@@ -1927,41 +1376,9 @@
    "wheres": [
     "section.hero section.hero \"Beyond Borders BelieveA student \""
    ]
-  },
-  {
-   "check": "edge-right",
-   "where": "nav actions",
-   "msg": "end at x 363, the page's right line is 370",
-   "fix": "end it on the .wrap right line",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "edge-right"
-   ],
-   "wheres": [
-    "nav actions"
-   ]
-  },
-  {
-   "check": "screen-short",
-   "where": "section.hero section.hero \"Beyond Borders BelieveA student \"",
-   "msg": "716px tall; one screen under the nav is 788px",
-   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "screen-short"
-   ],
-   "wheres": [
-    "section.hero section.hero \"Beyond Borders BelieveA student \""
-   ]
   }
  ],
  "waived": [],
  "warnCount": 18,
- "at": "2026-12-01T05:24:29.828Z"
+ "at": "2026-12-01T05:30:22.661Z"
 }
