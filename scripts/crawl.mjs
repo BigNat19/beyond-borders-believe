@@ -8,12 +8,15 @@ const pages = [start.href];
 const external = new Set();
 const from = new Map(); // url -> first page that linked to it
 
-const attr = /(?:href|src|srcset|content)=["']([^"']+)["']/gi;
+const attr = /\s(href|src|srcset|content)=["']([^"']+)["']/gi;
 const cssUrl = /url\(\s*["']?([^"')]+)["']?\s*\)/gi;
 
-function resolve(raw, base) {
+function resolve(raw, base, kind = "href") {
   const out = [];
-  for (const part of raw.split(",")) {
+  // only srcset lists several URLs; a meta content value counts only when it is a URL
+  if (kind === "content" && !/^(https?:)?\/\S*$/.test(raw.trim())) return out;
+  const parts = kind === "srcset" ? raw.split(/,\s+/) : [raw];
+  for (const part of parts) {
     const u = part.trim().split(/\s+/)[0];
     if (!u || u.startsWith("#") || /^(mailto:|tel:|data:|javascript:)/.test(u)) continue;
     try { out.push(new URL(u, base)); } catch { /* not a URL */ }
@@ -31,7 +34,10 @@ async function check(url) {
     const body = type.includes("text/html") || type.includes("text/css") ? await res.text() : (await res.arrayBuffer(), "");
     seen.set(url, status);
     if (status === 200 && body) {
-      const found = [...body.matchAll(attr), ...body.matchAll(cssUrl)].flatMap((m) => resolve(m[1].replace(/&amp;/g, "&"), url));
+      const found = [
+        ...[...body.matchAll(attr)].map((m) => resolve(m[2].replace(/&amp;/g, "&"), url, m[1].toLowerCase())),
+        ...[...body.matchAll(cssUrl)].map((m) => resolve(m[1], url)),
+      ].flat();
       for (const u of found) {
         u.hash = "";
         const href = u.href;
