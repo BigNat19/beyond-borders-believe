@@ -38,7 +38,7 @@ export default function Info() {
                 <span className="sub">{event.venueArea}</span>
                 {event.directionsUrl && (
                   <span className="sub">
-                    <a className="link" href={event.directionsUrl} rel="noopener">
+                    <a className="link link--tap" href={event.directionsUrl} rel="noopener">
                       Get directions
                     </a>
                   </span>

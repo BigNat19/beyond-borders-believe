@@ -82,7 +82,7 @@ export default function Home() {
               <dd className="muted">{event.venueArea}</dd>
               {event.directionsUrl && (
                 <dd>
-                  <a className="link" href={event.directionsUrl} rel="noopener">
+                  <a className="link link--tap" href={event.directionsUrl} rel="noopener">
                     Get directions
                   </a>
                 </dd>
@@ -106,7 +106,7 @@ export default function Home() {
                 <dd className="muted">A night produced by Grade 12 students. The program will be posted once it is confirmed.</dd>
               )}
               <dd>
-                <Link className="link" href="/info/">
+                <Link className="link link--tap" href="/info/">
                   See event info
                 </Link>
               </dd>

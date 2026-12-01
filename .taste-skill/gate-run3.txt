@@ -1,0 +1,90 @@
+gate: checking out/index.html (place); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 27 FAIL open
+  FAIL cut-text         footer.footer.closing > div.wrap:nth-of-type(3) > span.footer__word "BELIEVE"  [1440, 390]
+       cut 70px at the bottom by the overflow of footer.footer.closing
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL scroll-reveal    dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link "See event info"  [1440]
+       starts "text-decoration-color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL heading-scale    h2#night-title "Saturday, January 16, 2027"  [1440, 390]
+       h2 headings in 2 sizes, 51.4px ("Three Guelph causes") to 71px (x1.38)
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL section-gaps     section#night / section#sponsor  [1440]
+       424px between these sections, +114% against the median 198px of gaps at a change of ground
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL empty-area       section#night "Saturday, January 16, 2027"  [1440]
+       61% of the section is empty: 16px of empty rows between its content, 272px under its last (a.link), 20% beside content that covers under half the container, in its 702px of rows (WARN over 35%, FAIL over 50%)
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL section-height   section#causes "Three Guelph causesThe money raised on t"  [1440]
+       the section is 836px tall (0.9 screens), 64px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#night "Saturday, January 16, 2027Gala night at "  [1440]
+       the section is 836px tall (0.9 screens), 64px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#sponsor "Ways to sponsor the galaFour ways for a "  [1440]
+       the section is 836px tall (0.9 screens), 64px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 2 more like it: "Who's behind the galaSin", "Sponsor Beyond Borders B") (S
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   footer.footer.closing "Sponsor Beyond Borders BelieveSponsorshi"  [1440]
+       the section starts at 4244px, 256px above the screen grid (5 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height   section#program "Who's behind the galaSince 2012, 770+ Gr"  [1440]
+       the section starts at 3408px, 192px above the screen grid (4 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section      h2#close-title "Sponsor Beyond Borders Believe"  [1440]
+       the screen at scroll 3600px (stride 4) shows 256px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WA
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      section#sponsor "Ways to sponsor the galaFour ways for a "  [1440]
+       the screen at scroll 1800px (stride 2) shows 128px of section 4 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      section#night "Saturday, January 16, 2027Gala night at "  [1440]
+       the screen at scroll 900px (stride 1) shows 64px of section 3 beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (and 4 more like it: scroll 1736px, scroll 3408px, scroll 2700px) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading      h2#night-title "Saturday, January 16, 2027"  [1440]
+       headings of two sections show whole on one screen at 13 of 84 scroll positions (15.5%; at scroll 1100, 1150, 1200, 1250px), here with "Nash Dunlop Community Fund": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  header.nav "Skip to contentBeyond Borders BelieveHom"  [1440]
+       the nav's content runs 16px from the left and 109px from the right (read from its outermost blocks: no .wrap): the page's container starts at 100px; 16 and 109px are not one margin; the margin is 64-120px at 1440px (one 
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  main#main > section.hero > div.hero__media  [1440]
+       a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; does not span the screen from 0 to 1440px; z-index auto, not 0 (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  main#main > section.hero > div.wrap.hero__inner "Beyond Borders BelieveA student charity "  [1440]
+       the hero's .wrap holds 1 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  footer.footer.closing "Sponsor Beyond Borders BelieveSponsorshi"  [1440]
+       the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 3 .wrap) (and 1 more like it: "Sponsor Beyond Borders B") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section.hero > div.hero__media > picture > img "A large group of Beyond Borders students"  [1440]
+       "A large group of Beyond Borders " runs 576-1440px, outside the container lines of section 1 at 100-1340px: full width is for background layers and grounds only (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  header.nav > a.skip-link "Skip to content"  [1440]
+       a box runs 16-168px, outside the container lines of the nav at 100-1340px: full width is for background layers and grounds only (and 2 more like it: "Skip to content", "BELIEVE") (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  footer.footer.closing > div.wrap:nth-of-type(3) > span.footer__word "BELIEVE"  [1440]
+       1 text block starts on a left line at x 91, -9px from the container's left: text starts on the container's left, or on one split line (x 627, 732, 837) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines        section.hero > div.hero__media > picture > img "A large group of Beyond Borders students"  [1440]
+       "A large group of Beyond Borders " ends at 1440px, past the container's right line at 1340px (SR-7)
+       fix: end it at the container's right line
+  FAIL tap-size         dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link "See event info"  [320]
+       a 120x25px tap target: 0px from the next one ("Believe"), so a thumb lands on the wrong one
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid pa
+  FAIL edge-right       footer.footer.closing span.footer__badge  [1440, 390]
+       ends at x 192; the right line is 1340
+       fix: end it on the .wrap right line
+  FAIL edge-left        footer.footer.closing a.footer__social "@beyond.borders"  [1440]
+       starts at x 1172.3; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-right       nav actions  [390]
+       end at x 364, the page's right line is 370
+       fix: end it on the .wrap right line
+  FAIL neighbour-ground #sponsor section.section.section--screen "Ways to sponsor the galaFour way"  [390]
+       framed, 30px of #program section.section.section--deep "Who's behind the galaSince 2012,"'s ground shows
+       fix: end the ground with the section
+  WAIVED no-visual section#causes "Three Guelph causes": The brief allows only the one cleared hero photo (archive photos show minors, permission unconfirmed) and asks for a type-led causes list; no other licensed picture exists for these charities.
+  WAIVED no-visual section#night "Saturday, January 16, 2027": The brief limits photographs to the cleared hero placeholder; this section is deliberately type-led (the date set large) until the team supplies event photos.
+  WAIVED no-visual section#sponsor "Ways to sponsor the gala": The brief limits photographs to the cleared hero placeholder; the sponsor tiers are the visual here (Spotlight Card component), and no sponsor logos exist yet.
+  waiver ignored (target matches 2 findings; name one (more of its where)): container-edges "section.hero > div.hero__media"
+  18 WARN (not blocking), first: assets (the page); scroll-reveal div.wrap > div.statement__more > p:nth-o; scroll-reveal section#program > div.wrap > p.mo-wh__te; card-visual section#sponsor > div.wrap > div.tiers "; copy-headline h1#hero-title "Beyond Borders Believe A 
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 27 (rounds used up)
