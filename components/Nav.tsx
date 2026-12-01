@@ -93,7 +93,7 @@ export function Nav({ items, brandPrefix, brandWord, pillLabel, sponsorAction, i
             <span className="nav__brand-prefix">{brandPrefix}&nbsp;</span>
             <span className="nav__brand-word">{brandWord}</span>
           </Link>
-          <nav aria-label="Main">
+          <nav className="nav__center" aria-label="Main">
             <ul className="nav__links">
               <li>
                 <Link className="nav__link" href="/" aria-current={homeCurrent ? "page" : undefined}>

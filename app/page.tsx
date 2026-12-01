@@ -87,11 +87,8 @@ export default function Home() {
               )}
             </div>
             <div>
-              <dt>When</dt>
-              <dd>
-                <time dateTime={event.date}>{date}</time>
-              </dd>
-              <dd className="muted">{times ?? "Times announced soon"}</dd>
+              <dt>Time</dt>
+              <dd>{times ?? "Times announced soon"}</dd>
             </div>
             <div>
               <dt>The evening</dt>
