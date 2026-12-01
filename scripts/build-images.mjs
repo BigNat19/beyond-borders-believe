@@ -1,7 +1,7 @@
 // Runs before every build (prebuild), locally and in CI. It reads hero.image from
 // content/site.json, so a team member can upload any photo (even a 5 MB phone shot) on
 // github.com and the build makes the web versions from it:
-//   public/images/generated/hero-<width>.{avif,webp,jpg}   at most 1600 px wide, never wider than the source
+//   public/images/generated/hero-<width>.{avif,webp,jpg}   at most 2400 px wide, never wider than the source
 //   public/og.jpg                                         the 1200x630 share image
 //   public/favicon.png, public/apple-touch-icon.png        from the Beyond Borders logo
 //   lib/generated/hero.json                               sizes the <img> tag needs (explicit width/height)
@@ -21,7 +21,8 @@ if (!existsSync(src)) {
   process.exit(1);
 }
 
-const MAX = 1600;
+// The hero is full-bleed, so a 2400 px source keeps it sharp on large and high-density screens.
+const MAX = 2400;
 const outDir = join(root, "public/images/generated");
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
@@ -41,14 +42,14 @@ const cropped = await base.toBuffer();
 
 const srcWidth = Math.min(W, MAX);
 // skip a step that is within 100 px of the source width (it would be a near-duplicate file)
-const widths = [...new Set([480, 800, 1200].filter((w) => w < srcWidth - 100).concat(srcWidth))].sort((a, b) => a - b);
+const widths = [...new Set([480, 800, 1200, 1600, 2000].filter((w) => w < srcWidth - 100).concat(srcWidth))].sort((a, b) => a - b);
 
 for (const w of widths) {
   const img = sharp(cropped).resize({ width: w, withoutEnlargement: true });
   await Promise.all([
-    img.clone().avif({ quality: 52, effort: 4 }).toFile(join(outDir, `hero-${w}.avif`)),
-    img.clone().webp({ quality: 72 }).toFile(join(outDir, `hero-${w}.webp`)),
-    img.clone().jpeg({ quality: 78, mozjpeg: true, progressive: true }).toFile(join(outDir, `hero-${w}.jpg`)),
+    img.clone().avif({ quality: 60, effort: 4 }).toFile(join(outDir, `hero-${w}.avif`)),
+    img.clone().webp({ quality: 80 }).toFile(join(outDir, `hero-${w}.webp`)),
+    img.clone().jpeg({ quality: 84, mozjpeg: true, progressive: true }).toFile(join(outDir, `hero-${w}.jpg`)),
   ]);
 }
 
