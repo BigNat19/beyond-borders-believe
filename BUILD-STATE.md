@@ -2,17 +2,25 @@
 
 Pick-up notes for whoever (or whichever session) continues this build. Keep it current.
 
+Live: https://bignat19.github.io/beyond-borders-believe/ · Repo: https://github.com/BigNat19/beyond-borders-believe
+
 ## Done
-- Project scaffold: Next.js 16 (App Router, static export), TypeScript, Tailwind v4.
-- Content model: `content/site.json` + zod schema (`lib/content-schema.ts`), one `getContent()` (`lib/content.ts`).
-- Image pipeline (`scripts/build-images.mjs`, prebuild): hero AVIF/WebP/JPG, share image, favicons.
-- Hidden pages: `scripts/postbuild.mjs` removes `out/entertainment*` and `out/team*` while their flags are false.
+- Next.js 16 static export (App Router, TypeScript, Tailwind v4) on GitHub Pages via Actions; base path from `actions/configure-pages`.
+- Content model: `content/site.json`, zod schema `lib/content-schema.ts`, one accessor `getContent()` in `lib/content.ts`. ADR: `docs/adr/001-content-model.md`.
+- `CONTENT-GUIDE.md` for non-coders.
+- Image pipeline (`scripts/build-images.mjs`, prebuild): hero AVIF/WebP/JPG (≤1600 px, never wider than source), share image, favicons.
+- Hidden pages: `scripts/postbuild.mjs` removes `out/entertainment*`, `out/team*` while flags are false; also writes the prefetch payload names Next 16's client requests.
 - Pages: Home, Results, Info, Sponsors, Causes, Entertainment (hidden), Team (hidden), 404, sitemap, robots.
-- Deploy workflow: `.github/workflows/deploy.yml`.
+- Tests: `npm test` (15 content tests, in CI). Live crawler: `npm run crawl -- <url>`. Plan: `docs/TESTING.md`. Deploy: `docs/DEPLOY-CHECKLIST.md`.
+- Section 10 checks: 1 (broken content fails readably) ✓, 5 (5 widths, all pages) ✓, 6 (flags) ✓, 7 (raised 150000) ✓, 8 (Lighthouse ≥ 90) ✓, 9 (live crawl, 0 broken) ✓.
+- Design gate: GATE: OPEN 27 after 3 rounds (most remaining items conflict with the brief or contradict each other).
+- impeccable detect run and fixed; motion review (emil) applied.
 
 ## Next
-- Repo + Pages live, then section 10 checks.
+- impeccable critique fixes, then tag `launch-ready`.
+- Team to supply: final hero photo, times, program lines, sponsorship email, approved cause text (Nash Dunlop first), sponsors, performers, team.
 
 ## Open decisions
-- 21st.dev Spotlight Card CLI install was blocked by the session's permission check; the card is hand-built
-  from the component's documented behaviour (`components/SpotlightCard.tsx`). To try the real one: `npx @21st-dev/cli add jahed/spotlight-card`.
+- 21st.dev Spotlight Card CLI install was blocked by this session's permission check; the card is hand-built from the component's documented behaviour (`components/SpotlightCard.tsx`). To try the real one: `npx @21st-dev/cli add jahed/spotlight-card`.
+- Who issues tax receipts (Bronze/Silver tiers promise one).
+- Guelph Wish Fund's site now brands itself "Kids Wish Fund"; the site uses "Guelph Wish Fund" per the brief.

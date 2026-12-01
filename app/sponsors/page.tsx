@@ -28,10 +28,10 @@ export default function Sponsors() {
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Sponsorship tiers">
         <div className="wrap">
           <TierLadder headingLevel={2} />
-          <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-7)" }}>
+          <SponsorComingSoon />
+          <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-6)" }}>
             <SponsorButton />
           </div>
-          <SponsorComingSoon />
         </div>
       </section>
 

@@ -36,9 +36,9 @@ export default function Home() {
             {c.hero.subline}
           </p>
           <p className="hero__when" data-rise style={{ ["--d" as string]: "110ms" }}>
-            <time dateTime={event.date}>{date}</time>
+            <time dateTime={event.date} className="nowrap">{date}</time>
             <span className="hero__when-dot" aria-hidden="true" />
-            <span>{event.venue}</span>
+            <span className="nowrap">{event.venue}</span>
           </p>
           <div data-rise style={{ ["--d" as string]: "170ms" }}>
             <ProgressBar animate />
@@ -123,18 +123,20 @@ export default function Home() {
             <p className="lead">
               Four ways for a Guelph business to back the night, from <span className="money">{money(lowest)}</span> to{" "}
               <span className="money">{money(top.amount)}</span>
-              {top.orMore ? " or more" : ""}.
+              {top.orMore ? " or more" : ""}. Last year&apos;s gala raised <span className="money">{money(program.lastYear.raised)}</span>, and
+              Beyond Borders has raised <span className="money">{money(program.totalRaised)}</span> since {program.founded}.
             </p>
           </div>
           <TierLadder linked />
           <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-6)" }}>
             <SponsorButton />
+            {!c.sponsorship.contactEmail.trim() && <p className="btn-row__note">Sponsorship contact details are coming soon.</p>}
           </div>
         </div>
       </section>
 
       {/* ------------------------------------------------------------ who's behind it (dealt moment: word-highlight) */}
-      <section className="section section--deep section--screen statement" id="program" data-moment="word-highlight" aria-labelledby="program-title">
+      <section className="section section--deep section--screen statement" id="program" data-moment="word-highlight" data-moment-opts='{"from":0.95,"to":0.6}' aria-labelledby="program-title">
         <div className="wrap">
           <h2 id="program-title" className="section__head" style={{ fontSize: "var(--t-h3)", marginBottom: "var(--s-6)" }}>
             Who&apos;s behind the gala
