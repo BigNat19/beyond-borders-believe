@@ -1,0 +1,164 @@
+gate: checking out/index.html (place); this takes a few minutes on a CPU Chrome
+gate: 53 FAIL open
+  FAIL no-visual        section#causes "Three Guelph causes"  [1440, 390]
+       pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#night "Saturday, January 16, 2027"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#sponsor "Sponsorship tiers"  [1440]
+       pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only        main#main > section.close "Put your business behind Beyond Borders "  [1440, 390]
+       the closing section is only text: no picture, icon, mock or effect in it
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL copy-headings    li#nash-dunlop > a.cause__link > h3.cause__name "Nash Dunlop Community Fund"  [1440]
+       "Nash Dunlop Community Fund" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: "Sponsorship tiers")
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL heading-scale    h2#night-title "Saturday, January 16, 2027"  [1440, 390]
+       an h2 at 108.2px, as large as the h1 (76px) or larger
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale    li#nash-dunlop > a.cause__link > h3.cause__name "Nash Dunlop Community Fund"  [1440, 390]
+       an h3 at 50.9px, as large as the smallest h2 (51.4px) or larger (and 2 more like it: "Children's Foundation of", "Guelph Wish Fund")
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid         section#causes > div.wrap > div.section__head.section__head--row > a.link "About the cause  [1440]
+       left edge at 1208.5px, 16.5px off a common edge of its section at 1225px (3 elements, like span.cause__go)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL photo-upscale    section.hero > div.hero__media > picture > img "img: A large group of Beyond Borders stu"  [1440]
+       hero-1200.avif: 864x385 shown at 864x538, blown up 1.40x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL motion-layer     html[data-motion]  [1440]
+       the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover
+       fix: link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)
+  FAIL section-tile     section#causes "Three Guelph causes"  [1440]
+       the section is 1053px tall (1.17 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1846px) shows 152px of it and 705px of the next section, its heading "Saturday, January 16, 2027
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-tile     section#sponsor "Sponsorship tiers"  [1440]
+       the section is 956px tall (1.06 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 3603px) shows 55px of it and 826px of the next section, its heading "Who's behind the gala" on sc
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL empty-area       main#main > section.close "Put your business behind Beyond Borders "  [1440]
+       63% of the section is empty: 16px under its last (a.btn.btn--primary), 61% beside content that covers under half the container, in its 457px of rows (WARN over 35%, FAIL over 50%)
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL map-link         dl.facts > div:nth-of-type(1) > dd:nth-of-type(3) > a.link "Get directions"  [1440]
+       "Get directions" promises directions but its search ("River Run Centre Guelph") holds no street: a map of a district or a town shows nobody the door
+       fix: with a street from the brief, "Get directions" to its search; a district only: "See the area"; a town only: no map link
+  FAIL run-on           h2#close-title "Put your business behind Beyond Borders "  [1440]
+       "Put your business behind | Beyond Borders Believe": the heading runs its first sentence into the grey second one with no stop
+       fix: end the heading's first sentence with a full stop before its grey second one ("Rooms and prices. Breakfast included.")
+  FAIL hero-screen      main#main > section.hero "Beyond Borders BelieveA student charity "  [1440]
+       the hero ends at 946px on a 900px screen, 46px below the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL section-height   footer.footer "HomeInfoCausesSponsorsResultsA Beyond Bo"  [1440]
+       the section is 459px tall (0.5 screens), 441px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   main#main > section.close "Put your business behind Beyond Borders "  [1440]
+       the section is 673px tall (0.7 screens), 227px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height (screen-short, screen-height) section#night "Saturday, January 16, 2027WhereRiver Run"  [1440, 390]
+       the section is 705px tall (0.8 screens), 195px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: "Three Guelph causesThe m", "Who's behind the galaSin", "
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL one-section      main#main > section.close "Put your business behind Beyond Borders "  [1440]
+       the screen at scroll 4717px (the top of section 7) shows 441px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      footer.footer "HomeInfoCausesSponsorsResultsA Beyond Bo"  [1440]
+       the screen at scroll 4500px (stride 5) shows 242px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading      h2#tiers-title "Sponsorship tiers"  [1440]
+       headings of two sections show whole on one screen at 6 of 95 scroll positions (6.3%; at scroll 2000, 2050, 2100, 3950px), here with "Saturday, January 16, 2027": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  header.nav "Beyond Borders BelieveHomeInfoCausesSpon"  [1440]
+       the nav's content runs 123px from the left and 109px from the right (read from its outermost blocks: no .wrap): the page's container starts at 28px; 123 and 109px are not one margin; the margin is 64-120px at 1440px (one
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  main#main > section.hero "Beyond Borders BelieveA student charity "  [1440]
+       the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the page's container starts at 28px; the margin is 64-120px at 1440px (one container, equal margins, 2px 
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  a.skip-link "Skip to content"  [1440]
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  footer.footer "HomeInfoCausesSponsorsResultsA Beyond Bo"  [1440]
+       a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 4 more like it: "Beyond Borders BelieveA ", main#main > section.hero > div.hero__media, "HomeInfoCausesSponsorsRe") (SR-6
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  footer.footer > span.footer__word "BELIEVE"  [1440]
+       1 text block starts on a left line at x 152, 124px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  h1#hero-title "Beyond Borders BelieveA student charity "  [1440]
+       8 text blocks start on a left line at x 128, 100px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (also "Beyond Borders Believe", "A student charity gala in Guelph"
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  section.hero > div.hero__media > picture > img "A large group of Beyond Borders students"  [1440]
+       a <img> over half the container wide runs 576-1440px, not on the container's lines at 0-1440px (and 3 more like it: "Nash Dunlop Community Fu", "WhereRiver Run CentreWoo", "Beyond Borders is a one-") (SR-6)
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL row-lines        section#night > div.wrap > dl.facts "WhereRiver Run CentreWoolwich Street, do"  [1440]
+       a row of 3 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1340px, the container's right line at 1412px (2px either way) (SR-7)
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL row-lines        section#sponsor > div.wrap > div.tiers "Bronze$1,000Social media recognitionPlaq"  [1440]
+       a row of 4 items: its first item starts at 100px, the container's left line at 28px; its last item ends at 1340px, the container's right line at 1412px (2px either way) (SR-7)
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL scroll-reveal    dl.facts > div:nth-of-type(3) > dd:nth-of-type(2) > a.link "See event info"  [390]
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver)
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL off-grid         nav.footer__nav > ul > li:nth-of-type(5) > a "Results"  [390]
+       left edge at 30px, 10px off the page margin at 20px (44 elements, like p.footer__credit)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL hero-fill        section#causes "Three Guelph causes"  [768]
+       the next section shows on the first screen: it starts at 967px on a 1024px screen (the hero ends at 904px)
+       fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  FAIL edge-left        #sponsor h3.tier__name "Bronze"  [1440]
+       starts at x 131; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor p.tier__amount.money "$1,000"  [1440]
+       starts at x 131; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor ul.tier__list "Social media recognitionPlaque o"  [1440]
+       starts at x 131; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor h3.tier__name "Gold"  [1440]
+       starts at x 718.5; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor p.tier__amount.money "$5,000"  [1440]
+       starts at x 718.5; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor ul.tier__list "Featured social media placementH"  [1440]
+       starts at x 718.5; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor h3.tier__name "Spotlight"  [1440]
+       starts at x 1036.6; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor p.tier__amount.money "$10,000or more"  [1440]
+       starts at x 1036.6; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #sponsor ul.tier__list "Three featured social posts60-se"  [1440]
+       starts at x 1036.6; the lines are 100 and the column starts
+       fix: start it on the .wrap left line
+  FAIL screen-height    #causes section.section "Three Guelph causesThe money rai"  [1440]
+       1053px, 1.26 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL neighbour        #night section.section.section--deep "Saturday, January 16, 2027WhereR"  [1440]
+       framed, 2px of #sponsor section.section "Sponsorship tiersFour ways for a" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL screen-height    #sponsor section.section "Sponsorship tiersFour ways for a"  [1440, 390]
+       956px, 1.14 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-short (screen-height) #program section.section.section--deep "Who's behind the galaSince 2012,"  [1440]
+       826px tall; one screen under the nav is 836px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  FAIL screen-short     section.close section.close "Put your business behind Beyond "  [1440, 390]
+       673px tall; one screen under the nav is 836px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  FAIL screen-height    section.close section.close "Put your business behind Beyond "  [1440, 390]
+       673px, 0.80 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL neighbour        section.close section.close "Put your business behind Beyond "  [1440, 390]
+       framed, 163px of the footer shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL hero-fold        section.hero section.hero "Beyond Borders BelieveA student "  [1440, 390]
+       starts at y 76, not under the nav
+       fix: the hero fills the first screen alone, its button inside it
+  FAIL edge-right       nav actions  [390]
+       end at x 363, the page's right line is 370
+       fix: end it on the .wrap right line
+  FAIL screen-short     section.hero section.hero "Beyond Borders BelieveA student "  [390]
+       716px tall; one screen under the nav is 788px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  18 WARN (not blocking), first: assets (the page); scroll-reveal section#program > div.wrap > p.mo-wh__te; card-visual section#sponsor > div.wrap > div.tiers "; copy-headline h1#hero-title "Beyond Borders Believe A ; copy-buttons header.nav > div.nav__pill > div.nav__en
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 53 (round 1 of 3)

@@ -66,7 +66,7 @@ export function SpotlightCard({ step, href, className = "", children, label }: P
     };
   }, []);
 
-  const cls = `spot ${className}`.trim();
+  const cls = `spot card ${className}`.trim();
   if (href) {
     return (
       <Link ref={ref as React.Ref<HTMLAnchorElement>} href={href} className={cls} data-step={step} aria-label={label}>

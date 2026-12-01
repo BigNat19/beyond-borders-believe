@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const word = c.event.word;
   const prefix = c.event.name.endsWith(word) ? c.event.name.slice(0, -word.length).trim() : c.event.name;
   return (
-    <html lang="en-CA" data-type="place" data-motion="" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang="en-CA" data-type="place" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: enterScript }} />
       </head>

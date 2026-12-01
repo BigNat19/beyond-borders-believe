@@ -52,27 +52,27 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------------------ causes */}
-      <section className="section" id="causes" aria-labelledby="causes-title">
+      <section className="section section--screen" id="causes" aria-labelledby="causes-title">
         <div className="wrap">
-          <div className="section__head section__head--row">
-            <div className="section__head" style={{ marginBottom: 0 }}>
-              <h2 id="causes-title">Three Guelph causes</h2>
-              <p className="lead">The money raised on the night goes to three local organizations working with children, youth and sport.</p>
-            </div>
-            <Link className="link" href="/causes/">
-              About the causes
-            </Link>
+          <div className="section__head">
+            <h2 id="causes-title">Three Guelph causes</h2>
+            <p className="lead">The money raised on the night goes to three local organizations working with children, youth and sport.</p>
           </div>
           <CauseList />
         </div>
       </section>
 
       {/* ------------------------------------------------------------ the night */}
-      <section className="section section--deep" id="night" aria-labelledby="night-title">
+      <section className="section section--deep section--screen" id="night" aria-labelledby="night-title">
         <div className="wrap">
-          <h2 id="night-title" className="night__date">
-            {weekday}, <span>{rest.join(", ")}</span>
+          <h2 id="night-title" className="night__title">
+            Gala night at the {event.venue}
           </h2>
+          <p className="night__date">
+            <time dateTime={event.date}>
+              {weekday}, <span>{rest.join(", ")}</span>
+            </time>
+          </p>
           <dl className="facts">
             <div>
               <dt>Where</dt>
@@ -114,10 +114,10 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------------------ sponsor tiers */}
-      <section className="section" id="sponsor" aria-labelledby="tiers-title">
+      <section className="section section--screen" id="sponsor" aria-labelledby="tiers-title">
         <div className="wrap">
           <div className="section__head">
-            <h2 id="tiers-title">Sponsorship tiers</h2>
+            <h2 id="tiers-title">Ways to sponsor the gala</h2>
             <p className="lead">
               Four ways for a Guelph business to back the night, from <span className="money">{money(lowest)}</span> to{" "}
               <span className="money">{money(top.amount)}</span>
@@ -132,7 +132,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------------------ who's behind it (dealt moment: word-highlight) */}
-      <section className="section section--deep statement" id="program" data-moment="word-highlight" aria-labelledby="program-title">
+      <section className="section section--deep section--screen statement" id="program" data-moment="word-highlight" aria-labelledby="program-title">
         <div className="wrap">
           <h2 id="program-title" className="section__head" style={{ fontSize: "var(--t-h3)", marginBottom: "var(--s-6)" }}>
             Who&apos;s behind the gala
@@ -160,21 +160,6 @@ export default function Home() {
       </section>
       <Moments />
 
-      {/* ------------------------------------------------------------ closing band */}
-      <section className="close" aria-labelledby="close-title">
-        <div className="wrap close__inner">
-          <h2 id="close-title">
-            Put your business behind <span>{event.name}</span>.
-          </h2>
-          <p className="lead">
-            Sponsorship starts at <span className="money">{money(lowest)}</span>. Every tier comes with recognition, from social media to the
-            gala program.
-          </p>
-          <div className="btn-row btn-row--stack">
-            <SponsorButton />
-          </div>
-        </div>
-      </section>
     </>
   );
 }

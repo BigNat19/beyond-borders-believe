@@ -3,9 +3,9 @@ import { ArrowOut } from "./icons";
 
 /** The causes as a type-led list: each name set large with its own link. A description shows
  *  only once its needsReview is false; until then the cause shows its name and link only. */
-export function CauseList({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+export function CauseList({ headingLevel }: { headingLevel?: 2 | 3 }) {
   const { causes } = getContent();
-  const H = headingLevel === 2 ? "h2" : "h3";
+  const H = headingLevel === 2 ? "h2" : headingLevel === 3 ? "h3" : "p";
   return (
     <ul className="causes">
       {causes.map((cause) => {

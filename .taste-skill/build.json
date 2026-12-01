@@ -1,0 +1,11 @@
+{
+ "page": "out/index.html",
+ "url": null,
+ "root": "out",
+ "kind": "place",
+ "category": "a student charity gala",
+ "primary": "Become a sponsor",
+ "rounds": 3,
+ "start": "2026-12-01T05:22:15.136Z",
+ "by": "gate.mjs --start"
+}
