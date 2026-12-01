@@ -139,7 +139,7 @@ export default function Home() {
           <h2 id="program-title" className="section__head" style={{ fontSize: "var(--t-h3)", marginBottom: "var(--s-6)" }}>
             Who&apos;s behind the gala
           </h2>
-          <p className="mo-wh__text">
+          <p className="mo-wh__text" role="group">
             Since {program.founded}, {program.alumni} Grade 12 students have come through Beyond Borders, and together they have raised{" "}
             <strong className="money">{money(program.totalRaised)}</strong> for the Guelph community.
           </p>

@@ -25,7 +25,7 @@ export function CauseList({ headingLevel }: { headingLevel?: 2 | 3 }) {
         return (
           <li key={cause.id} id={cause.id} className={cause.url ? "cause" : "cause cause--plain"}>
             {cause.url ? (
-              <a className="cause__link" href={cause.url} rel="noopener" aria-label={`${cause.name} (opens their website)`}>
+              <a className="cause__link" href={cause.url} rel="noopener">
                 {inner}
               </a>
             ) : (

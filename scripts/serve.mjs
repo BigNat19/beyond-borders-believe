@@ -4,6 +4,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const root = join(fileURLToPath(new URL("..", import.meta.url)), "out");
@@ -25,6 +26,14 @@ createServer(async (req, res) => {
     res.writeHead(404, { "content-type": types[".html"] });
     return res.end(await readFile(join(root, "404.html")).catch(() => "Not found"));
   }
-  res.writeHead(200, { "content-type": types[extname(found)] || "application/octet-stream", "cache-control": "no-cache" });
-  res.end(await readFile(found));
+  // gzip text files, as GitHub Pages does, so local Lighthouse runs see realistic transfer sizes
+  const type = types[extname(found)] || "application/octet-stream";
+  let body = await readFile(found);
+  const headers = { "content-type": type, "cache-control": "no-cache" };
+  if (/text|javascript|json|xml|svg/.test(type) && /gzip/.test(req.headers["accept-encoding"] || "")) {
+    body = gzipSync(body);
+    headers["content-encoding"] = "gzip";
+  }
+  res.writeHead(200, headers);
+  res.end(body);
 }).listen(port, "127.0.0.1", () => console.log(`Serving out/ at http://127.0.0.1:${port}/`));

@@ -40,7 +40,8 @@ const base = sharp(upright.data).extract({ left: 0, top, width: W, height });
 const cropped = await base.toBuffer();
 
 const srcWidth = Math.min(W, MAX);
-const widths = [...new Set([480, 800, 1200, srcWidth].filter((w) => w <= srcWidth))].sort((a, b) => a - b);
+// skip a step that is within 100 px of the source width (it would be a near-duplicate file)
+const widths = [...new Set([480, 800, 1200].filter((w) => w < srcWidth - 100).concat(srcWidth))].sort((a, b) => a - b);
 
 for (const w of widths) {
   const img = sharp(cropped).resize({ width: w, withoutEnlargement: true });
