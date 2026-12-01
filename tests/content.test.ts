@@ -67,6 +67,13 @@ test("an invalid email fails; empty is allowed", () => {
   assert.deepEqual(problems(c), []);
 });
 
+test("the sales phone is checked and becomes a tel: link", () => {
+  const c = clone();
+  c.sponsorship.contactPhone = "call us";
+  assert.match(problems(c).join("\n"), /sponsorship\.contactPhone: must be a phone number/);
+  assert.equal(telHref("519-731-5239"), "tel:+15197315239");
+});
+
 test("flags must be booleans, not strings", () => {
   const c = clone();
   c.team.visible = "true";
@@ -76,7 +83,7 @@ test("flags must be booleans, not strings", () => {
 // ------------------------------------------------------------ derived state (lib/content.ts)
 // lib/content.ts imports site.json through the @/ alias, so these helpers are checked here
 // against copies of the parsed content rather than through getContent().
-import { money, pillLabel, progress, sponsorHref, causeDescription, navItems, timeLine } from "../lib/content";
+import { money, pillLabel, progress, sponsorHref, causeDescription, navItems, timeLine, telHref } from "../lib/content";
 
 const parsed = (c: any): SiteContent => {
   const r = parseContent(c);
@@ -99,6 +106,7 @@ test("the nav pill reads Goal at $0 and $X raised after", () => {
 
 test("Become a sponsor goes to /sponsors until an email is set", () => {
   const c = clone();
+  c.sponsorship.contactEmail = "";
   assert.deepEqual(sponsorHref(parsed(c)), { href: "/sponsors/", external: false });
   c.sponsorship.contactEmail = "sponsors@example.ca";
   const h = sponsorHref(parsed(c));
@@ -123,7 +131,7 @@ test("hidden pages are left out of the nav", () => {
   assert.ok(hrefs.includes("/team/") && hrefs.includes("/entertainment/"));
 });
 
-test("a missing time reads as null (shown as 'Times announced soon')", () => {
+test("a missing time reads as null (shown as 'Announced soon')", () => {
   const c = clone();
   assert.equal(timeLine(parsed(c)), null);
   c.event.startTime = "18:00";

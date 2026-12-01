@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getContent, longDate, timeLine } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Event info",
+  title: "Event Info",
   description: "Date, time, venue and directions for the Beyond Borders Believe charity gala at the River Run Centre in Guelph.",
 };
 
@@ -13,7 +13,7 @@ export default function Info() {
   return (
     <>
       <section className="wrap page-head" aria-labelledby="info-title">
-        <h1 id="info-title">Event info</h1>
+        <h1 id="info-title">Event Info</h1>
         <p className="lead">
           {event.fullTitle} takes place on <time dateTime={event.date}>{longDate(event.date)}</time> at the {event.venue} in downtown Guelph.
         </p>
@@ -29,7 +29,7 @@ export default function Info() {
             </div>
             <div className="row">
               <dt>Time</dt>
-              <dd>{times ?? "Times announced soon"}</dd>
+              <dd>{times ?? "Announced soon"}</dd>
             </div>
             <div className="row">
               <dt>Venue</dt>

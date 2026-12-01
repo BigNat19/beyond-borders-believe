@@ -78,7 +78,9 @@ Find `sponsorship` and put the address in `contactEmail`:
   "emailSubject": "Sponsoring Beyond Borders Believe",
 ```
 
-Every "Become a sponsor" button on the site now opens an email to that address with the subject filled in, and the "contact details are coming soon" note disappears. To undo it, set it back to `""`.
+Every "Become a sponsor" button on the site now opens an email to that address with the subject filled in, and the Sponsors page shows a "Talk to the sales team" box with the email and phone. To undo it, set it back to `""`.
+
+The sales phone lives beside it in `contactPhone` (for example `"519-731-5239"`); it shows in that box and under the tiers on the home page, and tapping it on a phone starts a call. Set it to `""` to hide it.
 
 ### Show the Team page
 
@@ -150,7 +152,7 @@ Also update `sponsorship.emailSubject` if it mentions the old name.
 "programLines": ["Student speeches", "Silent auction", "Live music"],
 ```
 
-While `startTime` is `null`, the site says "Times announced soon".
+While `startTime` is `null`, the site says "Announced soon".
 
 ---
 

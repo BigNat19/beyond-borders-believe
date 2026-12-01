@@ -1,4 +1,4 @@
-import { getContent, sponsorHref } from "@/lib/content";
+import { getContent, sponsorHref, telHref } from "@/lib/content";
 import { ArrowRight } from "./icons";
 import { SponsorLink } from "./SponsorLink";
 
@@ -24,9 +24,28 @@ export function SponsorButton({ className = "btn btn--primary" }: { className?: 
   );
 }
 
-export function SponsorComingSoon() {
+/** The sales team's email and phone on /sponsors; while there is no email yet, a "coming soon" note. */
+export function SponsorContact() {
   const c = getContent();
-  if (c.sponsorship.contactEmail.trim()) return null;
+  const email = c.sponsorship.contactEmail.trim();
+  const phone = c.sponsorship.contactPhone.trim();
+  if (email) {
+    return (
+      <div className="note sales" id="sponsor-contact">
+        <h2 className="sales__title">Talk to the sales team</h2>
+        <p className="sales__lines">
+          <a className="link link--tap" href={sponsorHref(c).href}>
+            {email}
+          </a>
+          {phone && (
+            <a className="link link--tap" href={telHref(phone)}>
+              {phone}
+            </a>
+          )}
+        </p>
+      </div>
+    );
+  }
   return (
     <p className="note" id="sponsor-contact">
       Sponsorship contact details are coming soon. Follow{" "}

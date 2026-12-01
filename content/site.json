@@ -53,7 +53,8 @@
     }
   ],
   "sponsorship": {
-    "contactEmail": "",
+    "contactEmail": "beyondbordersales@gmail.com",
+    "contactPhone": "519-731-5239",
     "emailSubject": "Sponsoring Beyond Borders Believe",
     "tiers": [
       {
@@ -62,24 +63,25 @@
         "amount": 1000,
         "orMore": false,
         "benefits": [
-          "Social media recognition",
+          "Tax receipt",
           "Plaque of appreciation",
-          "Tax receipt"
+          "Social media recognition"
         ],
-        "needsReview": true
+        "needsReview": false
       },
       {
         "id": "silver",
         "name": "Silver",
-        "amount": 2500,
+        "amount": 3000,
         "orMore": false,
         "benefits": [
-          "Social media recognition",
-          "Slideshow placement",
+          "Plaque of appreciation",
+          "Tax receipt",
+          "Virtual slideshow placements",
           "Individual sponsor banner",
-          "Plaque and tax receipt"
+          "Social media recognition"
         ],
-        "needsReview": true
+        "needsReview": false
       },
       {
         "id": "gold",
@@ -87,27 +89,35 @@
         "amount": 5000,
         "orMore": false,
         "benefits": [
-          "Featured social media placement",
+          "Featured social media placement and recognition",
+          "Tax receipt",
           "Half-page program highlight",
           "Exhibit table",
           "Sponsored performance",
-          "Main hall banner"
+          "Main hall banner",
+          "Plaque of appreciation",
+          "Virtual slideshow placement"
         ],
-        "needsReview": true
+        "needsReview": false
       },
       {
         "id": "spotlight",
         "name": "Spotlight",
         "amount": 10000,
-        "orMore": true,
+        "orMore": false,
         "benefits": [
-          "Three featured social posts",
-          "60-second commercial",
-          "Full-page program highlight",
+          "Logo featured in videos",
           "Showroom banner",
-          "Custom activation options"
+          "Full-page program highlight",
+          "Tax receipt",
+          "Social media recognition",
+          "3 featured social media posts",
+          "Exhibit table",
+          "Main hall banner",
+          "Sponsored performance",
+          "Plaque of appreciation"
         ],
-        "needsReview": true
+        "needsReview": false
       }
     ]
   },
@@ -137,7 +147,7 @@
     }
   },
   "footer": {
-    "instagram": "https://www.instagram.com/beyond.borders/",
-    "instagramHandle": "@beyond.borders"
+    "instagram": "https://www.instagram.com/beyondbordersbelieve2027/",
+    "instagramHandle": "@beyondbordersbelieve2027"
   }
 }

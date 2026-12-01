@@ -129,6 +129,11 @@ h1, h2, h3 {
 p, dd, li { text-wrap: pretty; }
 p { margin: 0; }
 .nowrap { white-space: nowrap; }
+.sales { display: grid; gap: var(--s-3); }
+.sales__title { font-size: var(--t-h3); }
+.sales__lines { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); font-size: var(--t-lead); }
+.sales__lines a { overflow-wrap: anywhere; }
+@media (max-width: 400px) { .sales.note { padding: var(--s-5); } .sales__lines { font-size: 1rem; } }
 .btn-row__note { flex-basis: 100%; color: var(--ivory-muted); font-size: var(--t-small); }
 
 a { color: inherit; }

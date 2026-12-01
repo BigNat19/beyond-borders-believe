@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SponsorButton, SponsorComingSoon } from "@/components/SponsorButton";
+import { SponsorButton, SponsorContact } from "@/components/SponsorButton";
 import { TierLadder } from "@/components/TierLadder";
 import { asset } from "@/lib/asset";
 import { getContent, money } from "@/lib/content";
@@ -28,7 +28,7 @@ export default function Sponsors() {
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Sponsorship tiers">
         <div className="wrap">
           <TierLadder headingLevel={2} />
-          <SponsorComingSoon />
+          <SponsorContact />
           <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-6)" }}>
             <SponsorButton />
           </div>

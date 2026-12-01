@@ -92,6 +92,10 @@ export const siteSchema = z.strictObject({
     contactEmail: z
       .string(e("must be an email address in quotes, or \"\" while there isn't one"))
       .refine((s) => s === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s), "must be a full email address, like \"sponsors@example.ca\", or \"\""),
+    contactPhone: z
+      .string(e("must be a phone number in quotes, like \"519-555-0123\", or \"\""))
+      .refine((s) => s === "" || /^\+?[0-9][0-9 ().-]{6,}$/.test(s), "must be a phone number like \"519-555-0123\", or \"\"")
+      .default(""),
     emailSubject: text("Sponsoring Beyond Borders Believe").min(1, "can't be empty"),
     tiers: z
       .array(

@@ -44,7 +44,7 @@ export function clock(t: string): string {
   return m === 0 ? `${h12} ${suffix}` : `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-/** The time line, or null when no time is confirmed yet (callers show "Times announced soon"). */
+/** The time line, or null when no time is confirmed yet (callers show "Announced soon"). */
 export function timeLine(c: SiteContent): string | null {
   const { startTime, endTime } = c.event;
   if (!startTime) return null;
@@ -52,6 +52,12 @@ export function timeLine(c: SiteContent): string | null {
 }
 
 // ---------------------------------------------------------------- derived state
+
+/** "519-731-5239" -> "tel:+15197315239" (a 10-digit number is read as North American). */
+export function telHref(phone: string): string {
+  const digits = phone.replace(/[^0-9+]/g, "");
+  return `tel:${digits.startsWith("+") ? digits : digits.length === 10 ? "+1" + digits : digits}`;
+}
 
 /** Where every "Become a sponsor" button goes: a prefilled email once one is set, else /sponsors. */
 export function sponsorHref(c: SiteContent): { href: string; external: boolean } {

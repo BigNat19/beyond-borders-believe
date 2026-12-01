@@ -6,7 +6,7 @@ import { Moments } from "@/components/Moments";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SponsorButton } from "@/components/SponsorButton";
 import { TierLadder } from "@/components/TierLadder";
-import { getContent, longDate, money, timeLine } from "@/lib/content";
+import { getContent, longDate, money, timeLine, telHref } from "@/lib/content";
 
 export default function Home() {
   const c = getContent();
@@ -94,7 +94,7 @@ export default function Home() {
             </div>
             <div>
               <dt>Time</dt>
-              <dd>{times ?? "Times announced soon"}</dd>
+              <dd>{times ?? "Announced soon"}</dd>
             </div>
             <div>
               <dt>The evening</dt>
@@ -135,6 +135,15 @@ export default function Home() {
           <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-6)" }}>
             <SponsorButton />
             {!c.sponsorship.contactEmail.trim() && <p className="btn-row__note">Sponsorship contact details are coming soon.</p>}
+            {c.sponsorship.contactPhone.trim() && (
+              <p className="btn-row__note">
+                Or call the sales team at{" "}
+                <a className="link" href={telHref(c.sponsorship.contactPhone)}>
+                  {c.sponsorship.contactPhone}
+                </a>
+                .
+              </p>
+            )}
           </div>
         </div>
       </section>
