@@ -10,9 +10,9 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 
-type Props = { step: number; href?: string; className?: string; children: ReactNode; label?: string };
+type Props = { step: number; href?: string; external?: boolean; className?: string; children: ReactNode; label?: string };
 
-export function SpotlightCard({ step, href, className = "", children, label }: Props) {
+export function SpotlightCard({ step, href, external = false, className = "", children, label }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -75,6 +75,13 @@ export function SpotlightCard({ step, href, className = "", children, label }: P
   }, []);
 
   const cls = `spot card ${className}`.trim();
+  if (href && external) {
+    return (
+      <a ref={ref as React.Ref<HTMLAnchorElement>} href={href} rel="noopener" className={cls} data-step={step} aria-label={label}>
+        {children}
+      </a>
+    );
+  }
   if (href) {
     return (
       <Link ref={ref as React.Ref<HTMLAnchorElement>} href={href} className={cls} data-step={step} aria-label={label}>

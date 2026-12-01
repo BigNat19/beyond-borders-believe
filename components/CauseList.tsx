@@ -1,36 +1,35 @@
 import { causeDescription, getContent } from "@/lib/content";
 import { ArrowOut } from "./icons";
+import { SpotlightCard } from "./SpotlightCard";
 
-/** The causes as a type-led list: each name set large with its own link. A description shows
- *  only once its needsReview is false; until then the cause shows its name and link only. */
-export function CauseList({ headingLevel }: { headingLevel?: 2 | 3 }) {
+/** The causes as boxes in the same family as the sponsor tiers (one even glow, no ladder).
+ *  A description shows only once its needsReview is false; until then the box shows the
+ *  cause's name, its web address and its link. */
+export function CauseList({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const { causes } = getContent();
-  const H = headingLevel === 2 ? "h2" : headingLevel === 3 ? "h3" : "p";
+  const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className="causes">
+    <ul className="cause-cards">
       {causes.map((cause) => {
         const desc = causeDescription(cause);
-        const inner = (
-          <>
-            <H className="cause__name">{cause.name}</H>
+        const host = cause.url ? new URL(cause.url).hostname.replace(/^www\./, "") : "";
+        const body = (
+          <div className="cause-card">
+            <H className="cause-card__name">{cause.name}</H>
+            {desc ? <p className="cause-card__desc">{desc}</p> : host && <p className="cause-card__host">{host}</p>}
             {cause.url && (
-              <span className="cause__go">
+              <span className="cause-card__go">
                 Visit their site
                 <ArrowOut />
               </span>
             )}
-            {desc && <p className="cause__desc">{desc}</p>}
-          </>
+          </div>
         );
         return (
-          <li key={cause.id} id={cause.id} className={cause.url ? "cause" : "cause cause--plain"}>
-            {cause.url ? (
-              <a className="cause__link" href={cause.url} rel="noopener">
-                {inner}
-              </a>
-            ) : (
-              <div className="cause__link">{inner}</div>
-            )}
+          <li key={cause.id} id={cause.id}>
+            <SpotlightCard step={1} href={cause.url || undefined} external>
+              {body}
+            </SpotlightCard>
           </li>
         );
       })}

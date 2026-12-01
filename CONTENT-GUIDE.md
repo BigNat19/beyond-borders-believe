@@ -125,7 +125,7 @@ A cause shows only its **name and link** until its description is approved. To a
   "alt": "Beyond Borders students on the River Run Centre stage.",
 ```
 
-- `crop` trims the photo before it's used, in percent: `"bottom": 30` cuts the bottom 30% (the placeholder uses this to cut the painted pavement). Start with `0` and `0` for a new photo.
+- `crop` trims the photo before it's used, in percent: `"bottom": 30` cuts the bottom 30% (the placeholder uses 8 to trim the painted pavement; the bottom of the hero also fades into navy). Start with `0` and `0` for a new photo.
 - `objectPosition` decides which part stays in view when the frame crops the sides or top: the first number is across (0% left, 100% right), the second is down (0% top, 100% bottom).
 - The share image (what shows when the link is posted on social media) is remade from the hero automatically.
 

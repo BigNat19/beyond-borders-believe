@@ -42,7 +42,6 @@ export function TierLadder({ linked = false, headingLevel = 3 }: { linked?: bool
             key={tier.id}
             step={step}
             href={linked ? `/sponsors/#tier-${tier.id}` : undefined}
-            label={linked ? `${tier.name}, ${money(tier.amount)}${tier.orMore ? " or more" : ""}: see what it includes` : undefined}
           >
             {body}
           </SpotlightCard>

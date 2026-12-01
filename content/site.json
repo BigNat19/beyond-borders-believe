@@ -20,7 +20,7 @@
   "hero": {
     "image": "/images/hero.jpg",
     "objectPosition": "50% 40%",
-    "crop": { "top": 0, "bottom": 30 },
+    "crop": { "top": 0, "bottom": 8 },
     "alt": "A large group of Beyond Borders students at night, sitting and standing in front of the lit OTTAWA letters.",
     "headline": "A student charity gala in Guelph",
     "subline": "One evening, planned and run by Grade 12 students in the Beyond Borders program, raising money for three Guelph causes.",

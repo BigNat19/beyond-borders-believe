@@ -60,7 +60,7 @@ export default function Home() {
             <h2 id="causes-title">Three Guelph causes</h2>
             <p className="lead">The money raised on the night goes to three local organizations working with children, youth and sport.</p>
           </div>
-          <CauseList />
+          <CauseList headingLevel={3} />
         </div>
       </section>
 

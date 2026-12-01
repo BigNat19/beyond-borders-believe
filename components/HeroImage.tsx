@@ -3,17 +3,17 @@ import { asset } from "@/lib/asset";
 import { getContent } from "@/lib/content";
 
 /** The hero photo in AVIF, WebP and JPG, made by scripts/build-images.mjs from hero.image.
- *  It is never shown wider or taller than its source (--src-w / --src-h cap the frame). */
+ *  It fills the whole hero behind the words (a navy shade keeps them readable). */
 export function HeroImage() {
   const { hero } = getContent();
   const { widths, width, height, version } = heroMeta;
   const set = (ext: string) => widths.map((w) => `${asset(`/images/generated/hero-${w}.${ext}`)}?v=${version} ${w}w`).join(", ");
-  // The frame is capped at the source height on desktop, so cover renders the image at its
-  // full source width there; on phones the 16:9 frame renders it at 56.25vw tall.
+  // Desktop: the photo spans the viewport. Phones: it fills the top 46% of the screen, so cover
+  // renders it at that height times its aspect ratio.
   const ratio = width / height;
-  const sizes = `(min-width: 960px) ${width}px, ${Math.ceil(56.25 * ratio)}vw`;
+  const sizes = `(min-width: 960px) 100vw, ${Math.ceil(46 * ratio)}vh`;
   return (
-    <div className="hero__media" style={{ ["--src-w" as string]: `${width}px`, ["--src-h" as string]: `${height}px` }}>
+    <div className="hero__media">
       <picture>
         <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
         <source type="image/webp" srcSet={set("webp")} sizes={sizes} />

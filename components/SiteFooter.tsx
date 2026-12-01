@@ -46,7 +46,8 @@ export function SiteFooter() {
       </div>
 
       <div className="wrap" aria-hidden="true">
-        <span className="footer__word">{c.event.word.toUpperCase()}</span>
+        {/* Decoration only: drawn from data-word by CSS, so it is not read out or counted as text. */}
+        <span className="footer__word" data-word={c.event.word.toUpperCase()} />
       </div>
     </footer>
   );
