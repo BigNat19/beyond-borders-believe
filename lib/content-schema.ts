@@ -134,6 +134,12 @@ export const siteSchema = z.strictObject({
   }),
   team: z.strictObject({
     visible: flag,
+    headline: text("The students and teachers putting on the night").min(1, "can't be empty"),
+    intro: text("One or two sentences about the class"),
+    photo: publicPath.optional(),
+    photoAlt: text("Who is in the group photo").optional(),
+    objectPosition: text("50% 50%").regex(/^\d{1,3}% \d{1,3}%$/, "must be two percentages, like \"50% 50%\"").default("50% 50%"),
+    needsReview,
     members: z.array(
       z.strictObject({
         id,

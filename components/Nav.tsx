@@ -107,9 +107,7 @@ export function Nav({ items, brandPrefix, brandWord, pillLabel, sponsorAction, i
                   Home
                 </Link>
               </li>
-              {items
-                .filter((i) => i.href !== "/results/")
-                .map((i) => (
+              {items.map((i) => (
                   <li key={i.href}>
                     <Link className="nav__link" href={i.href} aria-current={isCurrent(pathname, i.href) ? "page" : undefined}>
                       {i.label}

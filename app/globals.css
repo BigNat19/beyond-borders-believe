@@ -252,8 +252,15 @@ a { color: inherit; }
   padding: 0 var(--pill-r) 0 var(--pill-l);
   border-radius: var(--r-pill);
   background: var(--navy-deep);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 32px -18px rgb(0 0 0 / 0.7);
+  border: 1px solid rgb(244 239 228 / 0.16);
+  box-shadow: 0 12px 32px -18px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(244 239 228 / 0.06);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav__pill {
+    background: rgb(7 17 31 / 0.58);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
 }
 .nav__brand {
   justify-self: start;
@@ -355,6 +362,7 @@ a { color: inherit; }
   .nav__center { display: none; }
   .nav__toggle { display: inline-flex; }
 }
+@media (min-width: 960px) and (max-width: 1199px) { .nav__brand-text { display: none; } .nav__link { padding: 0 11px; } }
 @media (max-width: 519px) {
   .nav__brand-text { display: none; }
   .nav__pill { gap: var(--s-2); }
@@ -785,6 +793,18 @@ a.spot:active { transform: scale(0.985); }
   font: var(--display-weight) clamp(3rem, 1.6rem + 6vw, 7.5rem)/0.95 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--gold-light);
+}
+
+/* --------------------------------------------------------------- team page */
+
+.team-hero { padding-top: calc(var(--nav-h) + var(--nav-top) * 2 + clamp(40px, 5vw, 80px)); padding-bottom: var(--section-y); }
+.team-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+.team-hero__copy { display: grid; gap: var(--s-5); }
+.team-hero__copy h1 { font-size: clamp(2.6rem, 1.4rem + 3.4vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; }
+.team-hero__photo { display: block; border-radius: var(--r-md); overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+.team-hero__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 959px) {
+  .team-hero__grid { grid-template-columns: 1fr; }
 }
 
 /* --------------------------------------------------------------- people + sponsor wall */

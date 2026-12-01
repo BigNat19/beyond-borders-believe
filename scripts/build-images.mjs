@@ -123,4 +123,33 @@ await sharp(cropped)
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile(join(root, "public/og.jpg"));
 
+// ---------------------------------------------------------------- team photo
+// Same treatment as the hero: AVIF/WebP/JPG at up to the source width (never enlarged).
+if (site.team.photo) {
+  const teamSrc = join(root, "public", site.team.photo);
+  if (!existsSync(teamSrc)) {
+    console.error(`team.photo is "${site.team.photo}", but there is no file at public${site.team.photo}. Upload the photo to public/images/ and check the name (capitals matter).`);
+    process.exit(1);
+  }
+  const tBuf = await sharp(readFileSync(teamSrc)).rotate().toBuffer({ resolveWithObject: true });
+  const tW = Math.min(tBuf.info.width, MAX);
+  const tWidths = [...new Set([480, 800, 1200, 1600, 2000].filter((w) => w < tW - 100).concat(tW))].sort((a, b) => a - b);
+  for (const w of tWidths) {
+    const img = sharp(tBuf.data).resize({ width: w, withoutEnlargement: true });
+    await Promise.all([
+      img.clone().avif({ quality: 62, effort: 4 }).toFile(join(outDir, `team-${w}.avif`)),
+      img.clone().webp({ quality: 82 }).toFile(join(outDir, `team-${w}.webp`)),
+      img.clone().jpeg({ quality: 86, mozjpeg: true, progressive: true }).toFile(join(outDir, `team-${w}.jpg`)),
+    ]);
+  }
+  const tVersion = createHash("sha1").update(tBuf.data).digest("hex").slice(0, 8);
+  writeFileSync(
+    join(root, "lib/generated/team.json"),
+    JSON.stringify({ version: tVersion, widths: tWidths, width: tW, height: Math.round((tBuf.info.height * tW) / tBuf.info.width) }, null, 2) + "\n",
+  );
+  console.log(`Team photo made from ${site.team.photo}: ${tWidths.join(", ")} px wide (source ${tBuf.info.width}x${tBuf.info.height}).`);
+} else {
+  writeFileSync(join(root, "lib/generated/team.json"), JSON.stringify({ version: "", widths: [], width: 0, height: 0 }, null, 2) + "\n");
+}
+
 console.log(`Hero images made from ${hero.image}: ${widths.join(", ")} px wide (source ${W}x${H}, cropped to ${W}x${height}).`);

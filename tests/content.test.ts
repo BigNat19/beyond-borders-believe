@@ -124,6 +124,8 @@ test("a cause description shows only once approved", () => {
 
 test("hidden pages are left out of the nav", () => {
   const c = clone();
+  c.team.visible = false;
+  c.entertainment.visible = false;
   assert.ok(!navItems(parsed(c)).some((i) => i.href === "/team/" || i.href === "/entertainment/"));
   c.team.visible = true;
   c.entertainment.visible = true;

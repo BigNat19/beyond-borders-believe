@@ -82,13 +82,19 @@ Every "Become a sponsor" button on the site now opens an email to that address w
 
 The sales phone lives beside it in `contactPhone` (for example `"519-731-5239"`); it shows in that box and under the tiers on the home page, and tapping it on a phone starts a call. Set it to `""` to hide it.
 
-### Show the Team page
+### Edit the Our Team page
 
-Add the team in `team.members`, then set `visible` to `true`. `group` is `"student"` or `"teacher"`. A headshot is optional.
+The Our Team page is on (`"visible": true`). Its top section is a headline, an intro line and the group photo; under it, a card appears for each person you add to `members`. `group` is `"student"` or `"teacher"`, and a headshot is optional.
 
 ```json
 "team": {
   "visible": true,
+  "headline": "The students and teachers putting on the night.",
+  "intro": "Beyond Borders Believe is planned and run by this year's Beyond Borders class at Centennial CVI, with the teachers who lead the program.",
+  "photo": "/images/team.jpg",
+  "photoAlt": "Who is in the group photo, in one sentence.",
+  "objectPosition": "50% 45%",
+  "needsReview": true,
   "members": [
     { "id": "first-last", "name": "First Last", "role": "Gala co-chair", "group": "student" },
     { "id": "mr-example", "name": "Mr. Example", "role": "Teacher", "group": "teacher", "headshot": "/team/mr-example.jpg" }
@@ -96,7 +102,7 @@ Add the team in `team.members`, then set `visible` to `true`. `group` is `"stude
 },
 ```
 
-The Team page, its menu link, its footer link and its sitemap entry all appear together. Set `visible` back to `false` to hide all of them. The **Entertainment** page works the same way (`entertainment.visible` and `entertainment.performers`, each with `id`, `name`, `line` and an optional `photo` and `photoAlt`).
+To swap the group photo, upload the new one to `public/images/` (a big original is best; the build makes the web versions) and point `photo` at it. Set `visible` to `false` to hide the page, its menu link, its footer link and its sitemap entry together. The **Entertainment** page works the same way (`entertainment.visible` and `entertainment.performers`, each with `id`, `name`, `line` and an optional `photo` and `photoAlt`).
 
 ### Approve a cause description
 

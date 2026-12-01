@@ -75,11 +75,11 @@
         "amount": 3000,
         "orMore": false,
         "benefits": [
-          "Plaque of appreciation",
           "Tax receipt",
-          "Virtual slideshow placements",
-          "Individual sponsor banner",
-          "Social media recognition"
+          "Plaque of appreciation",
+          "Social media recognition",
+          "Virtual slideshow placement",
+          "Individual sponsor banner"
         ],
         "needsReview": false
       },
@@ -89,14 +89,14 @@
         "amount": 5000,
         "orMore": false,
         "benefits": [
-          "Featured social media placement and recognition",
           "Tax receipt",
-          "Half-page program highlight",
+          "Plaque of appreciation",
+          "Featured social media placement and recognition",
+          "Virtual slideshow placement",
+          "Main hall banner",
           "Exhibit table",
           "Sponsored performance",
-          "Main hall banner",
-          "Plaque of appreciation",
-          "Virtual slideshow placement"
+          "Half-page program highlight"
         ],
         "needsReview": false
       },
@@ -106,16 +106,16 @@
         "amount": 10000,
         "orMore": false,
         "benefits": [
-          "Logo featured in videos",
-          "Showroom banner",
-          "Full-page program highlight",
           "Tax receipt",
+          "Plaque of appreciation",
           "Social media recognition",
           "3 featured social media posts",
-          "Exhibit table",
           "Main hall banner",
+          "Showroom banner",
+          "Exhibit table",
           "Sponsored performance",
-          "Plaque of appreciation"
+          "Full-page program highlight",
+          "Logo featured in videos"
         ],
         "needsReview": false
       }
@@ -128,7 +128,13 @@
     "performers": []
   },
   "team": {
-    "visible": false,
+    "visible": true,
+    "headline": "The students and teachers putting on the night.",
+    "intro": "Beyond Borders Believe is planned and run by this year's Beyond Borders class at Centennial CVI, with the teachers who lead the program.",
+    "photo": "/images/team.jpg",
+    "photoAlt": "A large group of Beyond Borders students with adults, gathered for a photo in a stone-walled hall with tall arched windows.",
+    "objectPosition": "50% 45%",
+    "needsReview": true,
     "members": []
   },
   "gallery": [],
