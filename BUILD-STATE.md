@@ -15,6 +15,7 @@ Live: https://bignat19.github.io/beyond-borders-believe/ · Repo: https://github
 - Section 10 checks: 1 (broken content fails readably) ✓, 5 (5 widths, all pages) ✓, 6 (flags) ✓, 7 (raised 150000) ✓, 8 (Lighthouse ≥ 90) ✓, 9 (live crawl, 0 broken) ✓.
 - Design gate: GATE: OPEN 27 after 3 rounds (most remaining items conflict with the brief or contradict each other).
 - impeccable detect run and fixed; motion review (emil) applied.
+- Client changes (Dec 1): hero photo is now full-bleed behind the text (navy shade keeps it readable; phones show it across the top), causes are spotlight boxes like the tiers, footer BELIEVE is centred and faded. The placeholder is 1206 px wide, so it shows slightly soft at full width; the final photo should be at least 1600 px wide.
 
 ## Next
 - Done: impeccable critique (22/32, material fixes applied), DESIGN.md, tag `launch-ready` (f45a6d4). Next: hidden Entertainment and Team pages fill in as content arrives; polish.
