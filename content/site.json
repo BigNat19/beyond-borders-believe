@@ -1,0 +1,119 @@
+{
+  "event": {
+    "word": "Believe",
+    "name": "Beyond Borders Believe",
+    "fullTitle": "Beyond Borders Believe Charity Gala 2027",
+    "date": "2027-01-16",
+    "startTime": null,
+    "endTime": null,
+    "venue": "River Run Centre",
+    "venueArea": "Woolwich Street, downtown Guelph",
+    "directionsUrl": "https://maps.google.com/?q=River+Run+Centre+Guelph",
+    "programLines": [],
+    "isComplete": false
+  },
+  "fundraising": {
+    "raised": 0,
+    "goal": 300000,
+    "updatedAt": "2026-12-01"
+  },
+  "hero": {
+    "image": "/images/hero.jpg",
+    "objectPosition": "50% 40%",
+    "crop": { "top": 0, "bottom": 30 },
+    "alt": "A large group of Beyond Borders students at night, sitting and standing in front of the lit OTTAWA letters.",
+    "headline": "A student charity gala in Guelph",
+    "subline": "One evening, planned and run by Grade 12 students in the Beyond Borders program, raising money for three Guelph causes.",
+    "needsReview": true
+  },
+  "causes": [
+    {
+      "id": "nash-dunlop",
+      "name": "Nash Dunlop Community Fund",
+      "description": "Held at the Guelph Community Foundation and created in memory of Nash Dunlop, the fund supports community building through sport, school spirit through high-school athletics, inclusive boys' and girls' youth basketball, and the recognition of student athletes.",
+      "url": "https://guelphcf.ca/nash-dunlop-community-fund/",
+      "needsReview": true
+    },
+    {
+      "id": "childrens-foundation",
+      "name": "Children's Foundation of Guelph and Wellington",
+      "description": "Connects children and youth with experiences and supports that build a sense of belonging and help them reach their full potential.",
+      "url": "https://www.childrensfoundation.org/",
+      "needsReview": false
+    },
+    {
+      "id": "guelph-wish-fund",
+      "name": "Guelph Wish Fund",
+      "description": "Grants wishes and support to children under 19 in Guelph and Wellington County who are living with a significant illness, a life-altering injury or a rare and debilitating syndrome.",
+      "url": "https://www.kidswishfund.com/",
+      "needsReview": false
+    }
+  ],
+  "sponsorship": {
+    "contactEmail": "",
+    "emailSubject": "Sponsoring Beyond Borders Believe",
+    "tiers": [
+      {
+        "id": "bronze",
+        "name": "Bronze",
+        "amount": 1000,
+        "orMore": false,
+        "benefits": ["Social media recognition", "Plaque of appreciation", "Tax receipt"],
+        "needsReview": true
+      },
+      {
+        "id": "silver",
+        "name": "Silver",
+        "amount": 2500,
+        "orMore": false,
+        "benefits": ["Social media recognition", "Slideshow placement", "Individual sponsor banner", "Plaque and tax receipt"],
+        "needsReview": true
+      },
+      {
+        "id": "gold",
+        "name": "Gold",
+        "amount": 5000,
+        "orMore": false,
+        "benefits": ["Featured social media placement", "Half-page program highlight", "Exhibit table", "Sponsored performance", "Main hall banner"],
+        "needsReview": true
+      },
+      {
+        "id": "spotlight",
+        "name": "Spotlight",
+        "amount": 10000,
+        "orMore": true,
+        "benefits": ["Three featured social posts", "60-second commercial", "Full-page program highlight", "Showroom banner", "Custom activation options"],
+        "needsReview": true
+      }
+    ]
+  },
+  "sponsors": [],
+  "pastSupporters": [],
+  "entertainment": {
+    "visible": false,
+    "performers": []
+  },
+  "team": {
+    "visible": false,
+    "members": []
+  },
+  "gallery": [],
+  "program": {
+    "founded": 2012,
+    "founder": "Mike Parsons",
+    "school": "Centennial CVI",
+    "board": "Upper Grand District School Board",
+    "alumni": "770+",
+    "totalRaised": 1199052,
+    "lastYear": {
+      "name": "Evolve",
+      "date": "2026-01-17",
+      "venue": "River Run Centre",
+      "raised": 255000
+    }
+  },
+  "footer": {
+    "instagram": "https://www.instagram.com/beyond.borders/",
+    "instagramHandle": "@beyond.borders"
+  }
+}

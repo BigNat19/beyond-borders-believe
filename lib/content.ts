@@ -1,0 +1,96 @@
+// The one door to the site's content. Every component reads through getContent(); when the
+// admin site replaces content/site.json with a database, only this file changes.
+import raw from "@/content/site.json";
+import { formatProblems, parseContent, type SiteContent } from "./content-schema";
+
+export type { SiteContent } from "./content-schema";
+
+let cached: SiteContent | null = null;
+
+export function getContent(): SiteContent {
+  if (cached) return cached;
+  const result = parseContent(raw);
+  if (!result.ok) throw new Error(formatProblems(result.problems));
+  cached = result.content;
+  return cached;
+}
+
+// ---------------------------------------------------------------- formatting
+
+const cad = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
+
+/** Whole dollars as Canadian currency: 300000 -> "$300,000". */
+export function money(n: number): string {
+  return cad.format(n);
+}
+
+/** "2027-01-16" -> "Saturday, January 16, 2027" (read as a calendar date, never shifted by time zone). */
+export function longDate(iso: string): string {
+  const d = new Date(iso + "T12:00:00Z");
+  return d.toLocaleDateString("en-CA", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+/** "2026-12-01" -> "December 1, 2026". */
+export function shortDate(iso: string): string {
+  const d = new Date(iso + "T12:00:00Z");
+  return d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+/** "18:30" -> "6:30 p.m." (Canadian style). */
+export function clock(t: string): string {
+  const [h, m] = t.split(":").map(Number);
+  const suffix = h < 12 ? "a.m." : "p.m.";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return m === 0 ? `${h12} ${suffix}` : `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/** The time line, or null when no time is confirmed yet (callers show "Times announced soon"). */
+export function timeLine(c: SiteContent): string | null {
+  const { startTime, endTime } = c.event;
+  if (!startTime) return null;
+  return endTime ? `${clock(startTime)} to ${clock(endTime)}` : `From ${clock(startTime)}`;
+}
+
+// ---------------------------------------------------------------- derived state
+
+/** Where every "Become a sponsor" button goes: a prefilled email once one is set, else /sponsors. */
+export function sponsorHref(c: SiteContent): { href: string; external: boolean } {
+  const email = c.sponsorship.contactEmail.trim();
+  if (email) {
+    return { href: `mailto:${email}?subject=${encodeURIComponent(c.sponsorship.emailSubject)}`, external: true };
+  }
+  return { href: "/sponsors/", external: false };
+}
+
+export function progress(c: SiteContent) {
+  const { raised, goal } = c.fundraising;
+  const ratio = Math.min(1, Math.max(0, raised / goal));
+  return { raised, goal, ratio, percent: Math.round(ratio * 100), started: raised > 0 };
+}
+
+/** The gold pill at the right of the nav. */
+export function pillLabel(c: SiteContent): string {
+  const { raised, goal } = c.fundraising;
+  if (c.event.isComplete) return `${money(raised)} raised`;
+  return raised > 0 ? `${money(raised)} raised` : `Goal ${money(goal)}`;
+}
+
+/** Causes whose description has been approved; the others show name and link only. */
+export function causeDescription(cause: SiteContent["causes"][number]): string | null {
+  return !cause.needsReview && cause.description.trim() ? cause.description.trim() : null;
+}
+
+export type NavItem = { href: string; label: string };
+
+/** Nav, footer and sitemap share this list, so a hidden page vanishes from all three at once. */
+export function navItems(c: SiteContent): NavItem[] {
+  const items: (NavItem | false)[] = [
+    { href: "/info/", label: "Info" },
+    { href: "/causes/", label: "Causes" },
+    { href: "/sponsors/", label: "Sponsors" },
+    c.entertainment.visible && { href: "/entertainment/", label: "Entertainment" },
+    c.team.visible && { href: "/team/", label: "Team" },
+    { href: "/results/", label: "Results" },
+  ];
+  return items.filter((i): i is NavItem => Boolean(i));
+}

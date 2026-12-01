@@ -1,0 +1,226 @@
+// The shape of content/site.json. Every field the site shows is declared here, so a typo in a
+// field name, a missing field or a wrong type stops the build with a plain-English message
+// instead of publishing a broken page. Objects are strict: an unknown (misspelled) key fails.
+//
+// Collections are arrays of objects with a stable `id`, so each maps 1:1 onto a database
+// table when the admin site replaces this file. Keep this file free of Next.js imports: the
+// validate script and the build both use it.
+import { z } from "zod";
+
+// An error message that says "missing" when the field is absent, else the given hint.
+const e = (hint: string) => ({
+  error: (issue: { input?: unknown }) =>
+    issue.input === undefined ? "this field is missing. Add it back (CONTENT-GUIDE.md shows the shape)." : hint,
+});
+
+const id = z
+  .string(e("must be text, like \"bronze\""))
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be lowercase letters, numbers and dashes, like \"nash-dunlop\"");
+
+const dollars = z
+  .number(e("must be a number of whole dollars with no $ sign or commas, like 300000"))
+  .int("must be whole dollars, with no cents")
+  .nonnegative("can't be negative");
+
+const isoDate = z
+  .string(e("must be a date in quotes, like \"2027-01-16\""))
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "must be a date written YEAR-MONTH-DAY, like \"2027-01-16\"")
+  .refine((s) => !Number.isNaN(Date.parse(s + "T12:00:00Z")), "is not a real calendar date");
+
+const time = z
+  .string(e("must be a time in quotes, like \"18:00\", or null"))
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "must be a 24-hour time, like \"18:00\" for 6 pm")
+  .nullable();
+
+const webUrl = z
+  .string(e("must be a web address in quotes"))
+  .refine((s) => s === "" || /^https?:\/\/\S+$/.test(s), "must start with https:// (or be \"\" to leave it empty)");
+
+const publicPath = z
+  .string(e("must be a file path in quotes, like \"/images/hero.jpg\""))
+  .regex(/^\/[A-Za-z0-9._\-/]+$/, "must start with / and point to a file in the public folder, like \"/images/hero.jpg\"");
+
+const flag = z.boolean(e("must be true or false, with no quotes"));
+const text = (example: string) => z.string(e(`must be text in quotes, like "${example}"`));
+const needsReview = flag.default(true);
+
+export const siteSchema = z.strictObject({
+  event: z.strictObject({
+    word: text("Believe").min(1, "can't be empty"),
+    name: text("Beyond Borders Believe").min(1, "can't be empty"),
+    fullTitle: text("Beyond Borders Believe Charity Gala 2027").min(1, "can't be empty"),
+    date: isoDate,
+    startTime: time,
+    endTime: time,
+    venue: text("River Run Centre").min(1, "can't be empty"),
+    venueArea: text("Woolwich Street, downtown Guelph").min(1, "can't be empty"),
+    directionsUrl: webUrl,
+    programLines: z.array(text("Silent auction").min(1, "can't be an empty line"), e("must be a list in square brackets, like [\"Student speeches\", \"Silent auction\"]")),
+    isComplete: flag,
+  }),
+  fundraising: z.strictObject({
+    raised: dollars,
+    goal: dollars.refine((n) => n > 0, "must be more than 0"),
+    updatedAt: isoDate,
+  }),
+  hero: z.strictObject({
+    image: publicPath,
+    objectPosition: text("50% 40%").regex(/^\d{1,3}% \d{1,3}%$/, "must be two percentages, like \"50% 40%\" (across, then down)"),
+    crop: z
+      .strictObject({
+        top: z.number(e("must be a number from 0 to 45")).min(0).max(45),
+        bottom: z.number(e("must be a number from 0 to 45")).min(0).max(45),
+      })
+      .default({ top: 0, bottom: 0 }),
+    alt: text("Students in front of the OTTAWA sign at night").min(10, "must describe who is in the photo"),
+    headline: text("A student charity gala in Guelph").min(1, "can't be empty"),
+    subline: text("One evening…").min(1, "can't be empty"),
+    needsReview,
+  }),
+  causes: z
+    .array(
+      z.strictObject({
+        id,
+        name: text("Guelph Wish Fund").min(1, "can't be empty"),
+        description: text("One factual line from the charity's own site"),
+        url: webUrl,
+        needsReview,
+      }),
+    )
+    .min(1, "needs at least one cause"),
+  sponsorship: z.strictObject({
+    contactEmail: z
+      .string(e("must be an email address in quotes, or \"\" while there isn't one"))
+      .refine((s) => s === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s), "must be a full email address, like \"sponsors@example.ca\", or \"\""),
+    emailSubject: text("Sponsoring Beyond Borders Believe").min(1, "can't be empty"),
+    tiers: z
+      .array(
+        z.strictObject({
+          id,
+          name: text("Gold").min(1, "can't be empty"),
+          amount: dollars,
+          orMore: flag,
+          benefits: z.array(text("Exhibit table").min(1)).min(1, "needs at least one benefit"),
+          needsReview,
+        }),
+      )
+      .min(1, "needs at least one tier"),
+  }),
+  sponsors: z.array(
+    z.strictObject({
+      id,
+      name: text("Example Bakery").min(1, "can't be empty"),
+      tierId: id,
+      logo: publicPath.optional(),
+      url: webUrl.optional(),
+    }),
+  ),
+  pastSupporters: z.array(z.strictObject({ id, name: text("Example Bakery").min(1, "can't be empty") })),
+  entertainment: z.strictObject({
+    visible: flag,
+    performers: z.array(
+      z.strictObject({
+        id,
+        name: text("Performer name").min(1, "can't be empty"),
+        line: text("One line about the act"),
+        photo: publicPath.optional(),
+        photoAlt: text("Who is in the photo").optional(),
+      }),
+    ),
+  }),
+  team: z.strictObject({
+    visible: flag,
+    members: z.array(
+      z.strictObject({
+        id,
+        name: text("First Last").min(1, "can't be empty"),
+        role: text("Gala co-chair").min(1, "can't be empty"),
+        group: z.enum(["student", "teacher"], e("must be \"student\" or \"teacher\"")).default("student"),
+        headshot: publicPath.optional(),
+      }),
+    ),
+  }),
+  gallery: z.array(z.strictObject({ id, src: publicPath, alt: text("What the photo shows").min(1) })),
+  program: z.strictObject({
+    founded: z.number().int().min(1990).max(2100),
+    founder: text("Mike Parsons"),
+    school: text("Centennial CVI"),
+    board: text("Upper Grand District School Board"),
+    alumni: text("770+"),
+    totalRaised: dollars,
+    lastYear: z.strictObject({
+      name: text("Evolve"),
+      date: isoDate,
+      venue: text("River Run Centre"),
+      raised: dollars,
+    }),
+  }),
+  footer: z.strictObject({
+    instagram: webUrl,
+    instagramHandle: text("@beyond.borders"),
+  }),
+});
+
+export type SiteContent = z.infer<typeof siteSchema>;
+
+/** Checks that ids are unique and references point at something that exists. */
+function crossChecks(c: SiteContent): string[] {
+  const out: string[] = [];
+  const dupes = (name: string, items: { id: string }[]) => {
+    const seen = new Set<string>();
+    items.forEach((it, i) => {
+      if (seen.has(it.id)) out.push(`${name}[${i}].id: "${it.id}" is used twice; every id in ${name} must be different`);
+      seen.add(it.id);
+    });
+  };
+  dupes("causes", c.causes);
+  dupes("sponsorship.tiers", c.sponsorship.tiers);
+  dupes("sponsors", c.sponsors);
+  dupes("pastSupporters", c.pastSupporters);
+  dupes("entertainment.performers", c.entertainment.performers);
+  dupes("team.members", c.team.members);
+  dupes("gallery", c.gallery);
+  const tierIds = new Set(c.sponsorship.tiers.map((t) => t.id));
+  c.sponsors.forEach((s, i) => {
+    if (!tierIds.has(s.tierId))
+      out.push(`sponsors[${i}].tierId: "${s.tierId}" isn't a tier; use one of ${[...tierIds].map((t) => `"${t}"`).join(", ")}`);
+  });
+  if (c.event.endTime && !c.event.startTime) out.push("event.endTime: set event.startTime too, or set both to null");
+  return out;
+}
+
+function where(path: PropertyKey[]): string {
+  return path.reduce<string>((acc, p) => (typeof p === "number" ? `${acc}[${p}]` : acc ? `${acc}.${String(p)}` : String(p)), "") || "(the whole file)";
+}
+
+/** Plain-English list of every problem in the content, or [] when it is valid. */
+export function explain(error: z.ZodError): string[] {
+  return error.issues.map((issue) => {
+    const at = where(issue.path);
+    if (issue.code === "unrecognized_keys") {
+      const keys = issue.keys.map((k) => `"${k}"`).join(", ");
+      return `${at}: ${keys} isn't a field the site knows. Check the spelling against CONTENT-GUIDE.md.`;
+    }
+    return `${at}: ${issue.message}`;
+  });
+}
+
+export type ParseResult = { ok: true; content: SiteContent } | { ok: false; problems: string[] };
+
+export function parseContent(raw: unknown): ParseResult {
+  const result = siteSchema.safeParse(raw);
+  if (!result.success) return { ok: false, problems: explain(result.error) };
+  const problems = crossChecks(result.data);
+  if (problems.length) return { ok: false, problems };
+  return { ok: true, content: result.data };
+}
+
+export function formatProblems(problems: string[]): string {
+  return [
+    "content/site.json has a problem, so the site was not rebuilt. The live site still shows the last good version.",
+    "",
+    ...problems.map((p) => `  - ${p}`),
+    "",
+    "Fix the field named above in content/site.json and commit again. CONTENT-GUIDE.md has an example of every field.",
+  ].join("\n");
+}
