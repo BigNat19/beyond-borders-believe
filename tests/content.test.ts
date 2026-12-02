@@ -83,7 +83,7 @@ test("flags must be booleans, not strings", () => {
 // ------------------------------------------------------------ derived state (lib/content.ts)
 // lib/content.ts imports site.json through the @/ alias, so these helpers are checked here
 // against copies of the parsed content rather than through getContent().
-import { money, pillLabel, progress, sponsorHref, causeDescription, navItems, timeLine, telHref } from "../lib/content";
+import { money, pillLabel, progress, sponsorHref, causeDescription, navItems, timeLine, telHref, formEndpoint } from "../lib/content";
 
 const parsed = (c: any): SiteContent => {
   const r = parseContent(c);
@@ -104,14 +104,28 @@ test("the nav pill reads Goal at $0 and $X raised after", () => {
   assert.equal(progress(parsed(c)).percent, 50);
 });
 
-test("Become a sponsor goes to /sponsors until an email is set", () => {
+test("Become a sponsor goes to the sponsor form", () => {
+  assert.deepEqual(sponsorHref(parsed(clone())), { href: "/sponsors/#sponsor-form", external: false });
+});
+
+test("the form posts to FormSubmit for formEmail", () => {
   const c = clone();
-  c.sponsorship.contactEmail = "";
-  assert.deepEqual(sponsorHref(parsed(c)), { href: "/sponsors/", external: false });
-  c.sponsorship.contactEmail = "sponsors@example.ca";
-  const h = sponsorHref(parsed(c));
-  assert.equal(h.external, true);
-  assert.match(h.href, /^mailto:sponsors@example\.ca\?subject=Sponsoring%20Beyond%20Borders%20Believe$/);
+  c.sponsorship.formEmail = "sales@example.ca";
+  assert.equal(formEndpoint(parsed(c)), "https://formsubmit.co/ajax/sales%40example.ca");
+  c.sponsorship.formEmail = "";
+  assert.equal(formEndpoint(parsed(c)), null);
+});
+
+test("a tier pointing at a perk that doesn't exist fails", () => {
+  const c = clone();
+  c.sponsorship.tiers[0].perks.push("free-car");
+  assert.match(problems(c).join("\n"), /sponsorship\.tiers\[0\]\.perks\[3\]: "free-car" isn't in sponsorship\.perks/);
+});
+
+test("a perk on an unknown map spot fails", () => {
+  const c = clone();
+  c.sponsorship.perks[0].spot = "roof";
+  assert.match(problems(c).join("\n"), /sponsorship\.perks\[0\]\.spot: must be one of the map spots/);
 });
 
 test("a cause description shows only once approved", () => {

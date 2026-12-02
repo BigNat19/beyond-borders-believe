@@ -40,6 +40,12 @@ const publicPath = z
   .string(e("must be a file path in quotes, like \"/images/hero.jpg\""))
   .regex(/^\/[A-Za-z0-9._\-/]+$/, "must start with / and point to a file in the public folder, like \"/images/hero.jpg\"");
 
+/** Every place a perk can show up on the venue map (components/VenueMap.tsx draws them). */
+export const SPOTS = [
+  "hall-banner", "slideshow", "stage", "seats", "showroom-banner", "program", "entrance-banner",
+  "online-social", "online-featured", "online-posts", "online-videos", "after-plaque", "after-tax",
+] as const;
+
 const flag = z.boolean(e("must be true or false, with no quotes"));
 const text = (example: string) => z.string(e(`must be text in quotes, like "${example}"`));
 const needsReview = flag.default(true);
@@ -96,7 +102,21 @@ export const siteSchema = z.strictObject({
       .string(e("must be a phone number in quotes, like \"519-555-0123\", or \"\""))
       .refine((s) => s === "" || /^\+?[0-9][0-9 ().-]{6,}$/.test(s), "must be a phone number like \"519-555-0123\", or \"\"")
       .default(""),
+    formEmail: z
+      .string(e("must be the email address the sponsor form sends to, in quotes"))
+      .refine((s) => s === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || /^[a-f0-9]{20,}$/i.test(s), "must be a full email address (or the form alias FormSubmit gives you), or \"\"")
+      .default(""),
     emailSubject: text("Sponsoring Beyond Borders Believe").min(1, "can't be empty"),
+    perks: z
+      .array(
+        z.strictObject({
+          id,
+          label: text("Main hall banner").min(1, "can't be empty"),
+          spot: z.enum(SPOTS, e(`must be one of the map spots: ${SPOTS.join(", ")}`)),
+          replaces: z.array(id).optional(),
+        }),
+      )
+      .min(1, "needs at least one perk"),
     tiers: z
       .array(
         z.strictObject({
@@ -104,7 +124,7 @@ export const siteSchema = z.strictObject({
           name: text("Gold").min(1, "can't be empty"),
           amount: dollars,
           orMore: flag,
-          benefits: z.array(text("Exhibit table").min(1)).min(1, "needs at least one benefit"),
+          perks: z.array(id).min(1, "needs at least one perk id from sponsorship.perks"),
           needsReview,
         }),
       )
@@ -190,6 +210,18 @@ function crossChecks(c: SiteContent): string[] {
   dupes("entertainment.performers", c.entertainment.performers);
   dupes("team.members", c.team.members);
   dupes("gallery", c.gallery);
+  dupes("sponsorship.perks", c.sponsorship.perks);
+  const perkIds = new Set(c.sponsorship.perks.map((p) => p.id));
+  c.sponsorship.tiers.forEach((t, i) =>
+    t.perks.forEach((p, j) => {
+      if (!perkIds.has(p)) out.push(`sponsorship.tiers[${i}].perks[${j}]: "${p}" isn't in sponsorship.perks; add it there first or check the spelling`);
+    }),
+  );
+  c.sponsorship.perks.forEach((p, i) =>
+    (p.replaces || []).forEach((r) => {
+      if (!perkIds.has(r)) out.push(`sponsorship.perks[${i}].replaces: "${r}" isn't a perk id`);
+    }),
+  );
   const tierIds = new Set(c.sponsorship.tiers.map((t) => t.id));
   c.sponsors.forEach((s, i) => {
     if (!tierIds.has(s.tierId))

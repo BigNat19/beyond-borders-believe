@@ -68,19 +68,38 @@ The sponsor wall on the Sponsors page appears as soon as there's at least one sp
 
 **With a logo:** upload the logo first (see "Upload a file" below) into `public/sponsors/`, then add `"logo": "/sponsors/example-bakery.png"` to that sponsor.
 
-### Add the sponsorship email
+### Change where sponsor inquiries go
 
-Find `sponsorship` and put the address in `contactEmail`:
+Every "Become a sponsor" button leads to the form at the bottom of the Sponsors page. Each inquiry is emailed to the address in `formEmail`:
 
 ```json
 "sponsorship": {
-  "contactEmail": "sponsors@example.ca",
-  "emailSubject": "Sponsoring Beyond Borders Believe",
+  "contactEmail": "beyondbordersales@gmail.com",
+  "contactPhone": "519-731-5239",
+  "formEmail": "beyondbordersales@gmail.com",
 ```
 
-Every "Become a sponsor" button on the site now opens an email to that address with the subject filled in, and the Sponsors page shows a "Talk to the sales team" box with the email and phone. To undo it, set it back to `""`.
+- **The first time** a new address receives an inquiry, it gets an email from FormSubmit with an **Activate Form** button. Click it once; every inquiry after that arrives as a normal email (subject "Sponsor inquiry: <business> (<tier>)", with the name, business, email, phone, tier and message in a table). Replying to it replies to the sponsor.
+- To keep the address out of the page's code, FormSubmit's activation email also gives a random alias (a long string of letters and numbers). You can put that alias in `formEmail` instead of the address.
+- `contactPhone` shows beside the form ("Call the sales team at …") and under the tiers on the home page. Tapping it on a phone starts a call. Set it to `""` to hide it.
 
-The sales phone lives beside it in `contactPhone` (for example `"519-731-5239"`); it shows in that box and under the tiers on the home page, and tapping it on a phone starts a call. Set it to `""` to hide it.
+### Change the sponsor tiers and perks
+
+Perks are listed once, in `sponsorship.perks`; each tier lists the perk ids it includes, in the order they should show:
+
+```json
+"perks": [
+  { "id": "tax-receipt", "label": "Tax receipt", "spot": "after-tax" },
+  { "id": "main-hall-banner", "label": "Main hall banner", "spot": "hall-banner" }
+],
+"tiers": [
+  { "id": "gold", "name": "Gold", "amount": 5000, "orMore": false, "perks": ["tax-receipt", "main-hall-banner"], "needsReview": false }
+]
+```
+
+- `label` is the wording on the site. `spot` is where the perk lights up on the venue map: `hall-banner`, `slideshow`, `stage`, `seats`, `showroom-banner`, `program`, `entrance-banner`, `online-social`, `online-featured`, `online-posts`, `online-videos`, `after-plaque` or `after-tax`.
+- To add a perk to a tier, add its id to that tier's `perks` list. To add a brand-new perk, add it to `perks` first.
+- `"replaces": ["half-program"]` on a perk means it is the bigger version of another one (the full-page program replaces the half-page), so the map draws it larger and it isn't counted twice.
 
 ### Edit the Our Team page
 

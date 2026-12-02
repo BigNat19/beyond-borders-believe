@@ -8,10 +8,11 @@ import type { ReactNode } from "react";
 
 export function SponsorLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   const path = (usePathname() || "/").replace(/\/+$/, "") || "/";
-  const target = href.replace(/\/+$/, "") || "/";
+  const [base, hash] = href.split("#");
+  const target = base.replace(/\/+$/, "") || "/";
   if (path === target) {
     return (
-      <a className={className} href="#sponsor-contact">
+      <a className={className} href={`#${hash || "sponsor-form"}`}>
         {children}
       </a>
     );

@@ -59,13 +59,24 @@ export function telHref(phone: string): string {
   return `tel:${digits.startsWith("+") ? digits : digits.length === 10 ? "+1" + digits : digits}`;
 }
 
-/** Where every "Become a sponsor" button goes: a prefilled email once one is set, else /sponsors. */
-export function sponsorHref(c: SiteContent): { href: string; external: boolean } {
-  const email = c.sponsorship.contactEmail.trim();
-  if (email) {
-    return { href: `mailto:${email}?subject=${encodeURIComponent(c.sponsorship.emailSubject)}`, external: true };
-  }
-  return { href: "/sponsors/", external: false };
+/** Where every "Become a sponsor" button goes: the sponsor form on /sponsors. */
+export function sponsorHref(_c?: SiteContent): { href: string; external: boolean } {
+  return { href: "/sponsors/#sponsor-form", external: false };
+}
+
+/** The address the sponsor form posts to (FormSubmit relays it to formEmail), or null when unset. */
+export function formEndpoint(c: SiteContent): string | null {
+  const to = c.sponsorship.formEmail.trim();
+  return to ? `https://formsubmit.co/ajax/${encodeURIComponent(to)}` : null;
+}
+
+export type Perk = SiteContent["sponsorship"]["perks"][number];
+export type Tier = SiteContent["sponsorship"]["tiers"][number];
+
+/** A tier's perks as objects, in the order the tier lists them. */
+export function perksOf(c: SiteContent, tier: Tier): Perk[] {
+  const byId = new Map(c.sponsorship.perks.map((p) => [p.id, p]));
+  return tier.perks.map((id) => byId.get(id)).filter((p): p is Perk => Boolean(p));
 }
 
 export function progress(c: SiteContent) {

@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
-import { SponsorButton, SponsorContact } from "@/components/SponsorButton";
-import { TierLadder } from "@/components/TierLadder";
+import { SponsorForm } from "@/components/SponsorForm";
+import { SponsorTiers, type TierView } from "@/components/SponsorTiers";
+import type { SpotId } from "@/components/VenueMap";
 import { asset } from "@/lib/asset";
-import { getContent, money } from "@/lib/content";
+import { formEndpoint, getContent, money, perksOf, telHref } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Sponsors",
-  description: "Sponsorship tiers for the Beyond Borders Believe charity gala in Guelph, from $1,000 to $10,000 or more, and what each one includes.",
+  description: "Sponsorship tiers for the Beyond Borders Believe charity gala in Guelph, from $1,000 to $10,000, what each one includes and where it shows up at the venue.",
 };
 
 export default function Sponsors() {
   const c = getContent();
   const { sponsorship, sponsors, pastSupporters, program } = c;
   const tiersDesc = [...sponsorship.tiers].sort((a, b) => b.amount - a.amount);
+  const sorted = [...sponsorship.tiers].sort((a, b) => a.amount - b.amount);
+  const steps = sorted.length - 1 || 1;
+  const views: TierView[] = sorted.map((t, i) => ({
+    id: t.id,
+    name: t.name,
+    price: money(t.amount) + (t.orMore ? " or more" : ""),
+    step: Math.round((i / steps) * 3),
+    perks: perksOf(c, t).map((p) => ({ id: p.id, label: p.label, spot: p.spot as SpotId, replaces: p.replaces })),
+  }));
+  const endpoint = formEndpoint(c);
+  const phone = sponsorship.contactPhone.trim();
   const byTier = tiersDesc.map((t) => ({ tier: t, list: sponsors.filter((s) => s.tierId === t.id) })).filter((g) => g.list.length);
 
   return (
@@ -27,11 +39,29 @@ export default function Sponsors() {
 
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Sponsorship tiers">
         <div className="wrap">
-          <TierLadder headingLevel={2} />
-          <SponsorContact />
-          <div className="btn-row btn-row--stack" style={{ marginTop: "var(--s-6)" }}>
-            <SponsorButton />
+          <SponsorTiers tiers={views} />
+        </div>
+      </section>
+
+      <section className="section sponsor-form" id="sponsor-form" aria-labelledby="form-title">
+        <div className="wrap sponsor-form__grid">
+          <div className="sponsor-form__intro">
+            <h2 id="form-title">Become a sponsor</h2>
+            <p className="lead">Tell us about your business and the tier you have in mind. The Beyond Borders sales team will get back to you.</p>
+            {phone && (
+              <div className="sponsor-form__call">
+                <p>Prefer to talk it through?</p>
+                <a className="link link--tap sponsor-form__phone" href={telHref(phone)}>
+                  Call the sales team at {phone}
+                </a>
+              </div>
+            )}
           </div>
+          {endpoint ? (
+            <SponsorForm endpoint={endpoint} tiers={sorted.map((t) => ({ id: t.id, name: t.name }))} subject="Sponsor inquiry" />
+          ) : (
+            <p className="note">The sponsor form isn&apos;t connected yet.{phone ? " Please call the sales team." : ""}</p>
+          )}
         </div>
       </section>
 

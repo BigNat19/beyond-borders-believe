@@ -48,7 +48,7 @@ export default function Home() {
             <ProgressBar animate />
           </div>
           <div className="btn-row btn-row--stack" data-rise style={{ ["--d" as string]: "245ms" }}>
-            <SponsorButton />
+            <SponsorButton href="/sponsors/" />
             <Link className="btn btn--secondary" href="/causes/">
               See the causes
             </Link>

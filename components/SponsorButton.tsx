@@ -4,9 +4,11 @@ import { SponsorLink } from "./SponsorLink";
 
 /** Every "Become a sponsor" button. While sponsorship.contactEmail is empty it goes to /sponsors;
  *  once an email is set it becomes a prefilled email, with no code change. */
-export function SponsorButton({ className = "btn btn--primary" }: { className?: string }) {
+export function SponsorButton({ className = "btn btn--primary", href: to }: { className?: string; href?: string }) {
   const c = getContent();
-  const { href, external } = sponsorHref(c);
+  const fallback = sponsorHref(c);
+  const href = to ?? fallback.href;
+  const external = to ? false : fallback.external;
   const label = (
     <>
       Become a sponsor

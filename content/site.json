@@ -55,17 +55,96 @@
   "sponsorship": {
     "contactEmail": "beyondbordersales@gmail.com",
     "contactPhone": "519-731-5239",
+    "formEmail": "dawnluke6@gmail.com",
     "emailSubject": "Sponsoring Beyond Borders Believe",
+    "perks": [
+      {
+        "id": "tax-receipt",
+        "label": "Tax receipt",
+        "spot": "after-tax"
+      },
+      {
+        "id": "plaque",
+        "label": "Plaque of appreciation",
+        "spot": "after-plaque"
+      },
+      {
+        "id": "social",
+        "label": "Social media recognition",
+        "spot": "online-social"
+      },
+      {
+        "id": "featured-social",
+        "label": "Featured social media placement and recognition",
+        "spot": "online-featured",
+        "replaces": [
+          "social"
+        ]
+      },
+      {
+        "id": "featured-posts",
+        "label": "3 featured social media posts",
+        "spot": "online-posts"
+      },
+      {
+        "id": "slideshow",
+        "label": "Virtual slideshow placement",
+        "spot": "slideshow"
+      },
+      {
+        "id": "sponsor-banner",
+        "label": "Individual sponsor banner",
+        "spot": "entrance-banner"
+      },
+      {
+        "id": "main-hall-banner",
+        "label": "Main hall banner",
+        "spot": "hall-banner"
+      },
+      {
+        "id": "showroom-banner",
+        "label": "Showroom banner",
+        "spot": "showroom-banner"
+      },
+      {
+        "id": "performance",
+        "label": "Sponsored performance",
+        "spot": "stage"
+      },
+      {
+        "id": "box-tickets",
+        "label": "Free box tickets",
+        "spot": "seats"
+      },
+      {
+        "id": "half-program",
+        "label": "Half-page program highlight",
+        "spot": "program"
+      },
+      {
+        "id": "full-program",
+        "label": "Full-page program highlight",
+        "spot": "program",
+        "replaces": [
+          "half-program"
+        ]
+      },
+      {
+        "id": "logo-videos",
+        "label": "Logo featured in videos",
+        "spot": "online-videos"
+      }
+    ],
     "tiers": [
       {
         "id": "bronze",
         "name": "Bronze",
         "amount": 1000,
         "orMore": false,
-        "benefits": [
-          "Tax receipt",
-          "Plaque of appreciation",
-          "Social media recognition"
+        "perks": [
+          "tax-receipt",
+          "plaque",
+          "social"
         ],
         "needsReview": false
       },
@@ -74,12 +153,12 @@
         "name": "Silver",
         "amount": 3000,
         "orMore": false,
-        "benefits": [
-          "Tax receipt",
-          "Plaque of appreciation",
-          "Social media recognition",
-          "Virtual slideshow placement",
-          "Individual sponsor banner"
+        "perks": [
+          "tax-receipt",
+          "plaque",
+          "social",
+          "slideshow",
+          "sponsor-banner"
         ],
         "needsReview": false
       },
@@ -88,15 +167,14 @@
         "name": "Gold",
         "amount": 5000,
         "orMore": false,
-        "benefits": [
-          "Tax receipt",
-          "Plaque of appreciation",
-          "Featured social media placement and recognition",
-          "Virtual slideshow placement",
-          "Main hall banner",
-          "Exhibit table",
-          "Sponsored performance",
-          "Half-page program highlight"
+        "perks": [
+          "tax-receipt",
+          "plaque",
+          "featured-social",
+          "slideshow",
+          "main-hall-banner",
+          "performance",
+          "half-program"
         ],
         "needsReview": false
       },
@@ -105,17 +183,19 @@
         "name": "Spotlight",
         "amount": 10000,
         "orMore": false,
-        "benefits": [
-          "Tax receipt",
-          "Plaque of appreciation",
-          "Social media recognition",
-          "3 featured social media posts",
-          "Main hall banner",
-          "Showroom banner",
-          "Exhibit table",
-          "Sponsored performance",
-          "Full-page program highlight",
-          "Logo featured in videos"
+        "perks": [
+          "tax-receipt",
+          "plaque",
+          "social",
+          "featured-posts",
+          "slideshow",
+          "sponsor-banner",
+          "main-hall-banner",
+          "showroom-banner",
+          "performance",
+          "box-tickets",
+          "full-program",
+          "logo-videos"
         ],
         "needsReview": false
       }
@@ -130,7 +210,7 @@
   "team": {
     "visible": true,
     "headline": "The students and teachers putting on the night.",
-    "intro": "Beyond Borders Believe is planned and run by this year's Beyond Borders class at Centennial CVI, with the teachers who lead the program.",
+    "intro": "When you sponsor Beyond Borders Believe, you back this year's Grade 12 Beyond Borders class: the students planning and running every part of the night, and the teachers who lead the program.",
     "photo": "/images/team.jpg",
     "photoAlt": "A large group of Beyond Borders students with adults, gathered for a photo in a stone-walled hall with tall arched windows.",
     "objectPosition": "50% 45%",
