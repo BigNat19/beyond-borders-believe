@@ -122,6 +122,13 @@ test("a tier pointing at a perk that doesn't exist fails", () => {
   assert.match(problems(c).join("\n"), /sponsorship\.tiers\[0\]\.perks\[3\]: "free-car" isn't in sponsorship\.perks/);
 });
 
+test("a tier missing a perk from the tier below fails", () => {
+  const c = clone();
+  const gold = c.sponsorship.tiers.find((x: { id: string }) => x.id === "gold");
+  gold.perks = gold.perks.filter((p: string) => p !== "slideshow");
+  assert.match(problems(c).join("\n"), /tiers "gold": every tier includes everything in the tier below, but it is missing "slideshow" from "silver"/);
+});
+
 test("a perk on an unknown map spot fails", () => {
   const c = clone();
   c.sponsorship.perks[0].spot = "roof";

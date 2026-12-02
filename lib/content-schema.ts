@@ -222,6 +222,17 @@ function crossChecks(c: SiteContent): string[] {
       if (!perkIds.has(r)) out.push(`sponsorship.perks[${i}].replaces: "${r}" isn't a perk id`);
     }),
   );
+  // tiers stack: each tier includes every perk of the tier below (or a bigger version that replaces it)
+  const perkById = new Map(c.sponsorship.perks.map((p) => [p.id, p]));
+  const ladder = [...c.sponsorship.tiers].sort((x, y) => x.amount - y.amount);
+  ladder.forEach((t, k) => {
+    if (k === 0) return;
+    const below = ladder[k - 1];
+    const covered = new Set(t.perks.flatMap((p) => [p, ...(perkById.get(p)?.replaces ?? [])]));
+    const missing = below.perks.filter((p) => !covered.has(p));
+    if (missing.length)
+      out.push(`sponsorship.tiers "${t.id}": every tier includes everything in the tier below, but it is missing ${missing.map((m) => `"${m}"`).join(", ")} from "${below.id}"`);
+  });
   const tierIds = new Set(c.sponsorship.tiers.map((t) => t.id));
   c.sponsors.forEach((s, i) => {
     if (!tierIds.has(s.tierId))
