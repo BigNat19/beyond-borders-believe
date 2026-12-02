@@ -156,7 +156,15 @@ function OpenTier({
     ? `${SPOT_PHRASE[active]} · ${lit.has(active) ? "included" : unlocks[active] ? `unlocks at ${unlocks[active]}` : "not part of this tier"}`
     : `Your business shows up in ${lit.size} of ${total} places. Point at a perk to find it.`;
 
-  const sub = below ? `${tier.perks.length} perks · ${newCount} new at this tier` : `${tier.perks.length} perks`;
+  // "Everything in Silver, plus more" only when it is true: every perk of the tier below is here,
+  // or replaced by a bigger version of it; otherwise the honest count.
+  const covers = new Set(tier.perks.flatMap((p) => [p.id, ...(p.replaces ?? [])]));
+  const stacks = Boolean(below) && below!.perks.every((p) => covers.has(p.id));
+  const sub = !below
+    ? `${tier.perks.length} perks`
+    : stacks
+      ? `Everything in ${below.name}, plus more`
+      : `${tier.perks.length} perks · ${newCount} new at this tier`;
 
   return (
     <section id={PANEL_ID} className="tierpanel" data-step={tier.step} aria-labelledby="tierpanel-title" key={tier.id}>
