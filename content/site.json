@@ -76,10 +76,7 @@
       {
         "id": "featured-social",
         "label": "Featured social media placement and recognition",
-        "spot": "online-featured",
-        "replaces": [
-          "social"
-        ]
+        "spot": "online-featured"
       },
       {
         "id": "featured-posts",
@@ -170,6 +167,7 @@
         "perks": [
           "tax-receipt",
           "plaque",
+          "social",
           "featured-social",
           "slideshow",
           "sponsor-banner",
@@ -187,6 +185,7 @@
         "perks": [
           "tax-receipt",
           "plaque",
+          "social",
           "featured-social",
           "featured-posts",
           "slideshow",
