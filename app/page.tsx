@@ -3,6 +3,7 @@ import { CauseList } from "@/components/CauseList";
 import { HeroImage } from "@/components/HeroImage";
 import { LogoPair } from "@/components/LogoPair";
 import { Moments } from "@/components/Moments";
+import { SemesterGallery } from "@/components/SemesterGallery";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SponsorButton } from "@/components/SponsorButton";
 import { TierLadder } from "@/components/TierLadder";
@@ -175,6 +176,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------------------ this semester so far (photo carousel) */}
+      <SemesterGallery />
       <Moments />
 
     </>

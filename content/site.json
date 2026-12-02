@@ -55,7 +55,7 @@
   "sponsorship": {
     "contactEmail": "beyondbordersales@gmail.com",
     "contactPhone": "519-731-5239",
-    "formEmail": "dawnluke6@gmail.com",
+    "formEmail": "beyondbordersales@gmail.com",
     "emailSubject": "Sponsoring Beyond Borders Believe",
     "perks": [
       {
@@ -217,7 +217,58 @@
     "needsReview": true,
     "members": []
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "id": "lake-group",
+      "src": "/images/semester/lake-group.jpg",
+      "alt": "A large group of Beyond Borders students in red, yellow, blue and black hoodies on a sandy beach beside a lake, with autumn trees behind."
+    },
+    {
+      "id": "ottawa-sign",
+      "src": "/images/semester/ottawa-sign.jpg",
+      "alt": "The class gathered at night around the large lit-up OTTAWA letters in a downtown square."
+    },
+    {
+      "id": "ballpark",
+      "src": "/images/semester/ballpark.jpg",
+      "alt": "Students in dress clothes standing on the field of a domed ballpark, with the scoreboard and empty stands behind them."
+    },
+    {
+      "id": "stone-hall",
+      "src": "/images/semester/stone-hall.jpg",
+      "alt": "The class crowded together for a group photo with guests in a stone-walled hall with tall arched windows."
+    },
+    {
+      "id": "boardroom",
+      "src": "/images/semester/boardroom.jpg",
+      "alt": "Students seated around a long table in a glass-walled boardroom, smiling at the camera."
+    },
+    {
+      "id": "street-tour",
+      "src": "/images/semester/street-tour.jpg",
+      "alt": "Students gathered on a sidewalk outside red-brick shops, listening to a guide pointing up at the buildings."
+    },
+    {
+      "id": "house-teams",
+      "src": "/images/semester/house-teams.jpg",
+      "alt": "The class on a grassy field in four colour teams, red, yellow, blue and green, holding up their team banners."
+    },
+    {
+      "id": "teachers",
+      "src": "/images/semester/teachers.jpg",
+      "alt": "Three Beyond Borders teachers in program hoodies at a lookout above a lake surrounded by autumn colours."
+    },
+    {
+      "id": "journals",
+      "src": "/images/semester/journals.jpg",
+      "alt": "A long row of students in colour-team hoodies sitting along a beach wall, writing in journals, with yellow canoes behind them."
+    },
+    {
+      "id": "building-steps",
+      "src": "/images/semester/building-steps.jpg",
+      "alt": "The class in business clothes posed on the front steps of a large red-brick building."
+    }
+  ],
   "program": {
     "founded": 2012,
     "founder": "Mike Parsons",

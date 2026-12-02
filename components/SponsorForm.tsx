@@ -4,8 +4,17 @@
 // sponsorship.formEmail in content/site.json; no server of our own is needed on GitHub Pages.
 // The first inquiry sends an "Activate form" email to that address: open it and click the link
 // once, then every inquiry after that arrives as a normal email. Errors show under their fields
-// on submit; a failure keeps everything typed; the "sent" line shows only after a real send.
+// on submit.
+//
+// Speed: FormSubmit's server often takes 15-30 seconds to answer. So the form
+//  - opens the connection to formsubmit.co as soon as the page loads (preconnect),
+//  - sends a "simple" form-encoded request, which skips the browser's extra CORS preflight
+//    round trip that a JSON request needs (that alone saved one 15-30 s wait),
+//  - shows the thank-you straight away and finishes sending in the background (keepalive, so
+//    it completes even if the visitor leaves the page). If the send fails, the thank-you is
+//    replaced by the error and everything the visitor typed is put back.
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
+import { preconnect } from "react-dom";
 
 type Fields = { name: string; company: string; email: string; phone: string; tier: string; message: string };
 const EMPTY: Fields = { name: "", company: "", email: "", phone: "", tier: "", message: "" };
@@ -13,10 +22,11 @@ const EMPTY: Fields = { name: "", company: "", email: "", phone: "", tier: "", m
 export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; tiers: { id: string; name: string }[]; subject: string }) {
   const [f, setF] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "sent" | "failed">("idle");
   const [note, setNote] = useState("");
   const [honey, setHoney] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  preconnect(new URL(endpoint).origin, { crossOrigin: "anonymous" });
 
   // "Become a Gold sponsor" (venue map) and ?tier=gold links preselect the tier
   useEffect(() => {
@@ -55,38 +65,39 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
       setStatus("sent"); // a bot filled the hidden field: pretend, send nothing
       return;
     }
-    setStatus("sending");
-    setNote("Sending…");
-    const tierName = tiers.find((t) => t.id === f.tier)?.name ?? "Not sure yet";
+    const sent = f;
+    const firstName = sent.name.trim().split(" ")[0];
+    const tierName = tiers.find((t) => t.id === sent.tier)?.name ?? "Not sure yet";
+    const body = new URLSearchParams({
+      Name: sent.name.trim(),
+      Company: sent.company.trim(),
+      email: sent.email.trim(),
+      Phone: sent.phone.trim() || "Not given",
+      "Tier of interest": tierName,
+      Message: sent.message.trim() || "No message",
+      _subject: `${subject}: ${sent.company.trim()} (${tierName})`,
+      _template: "table",
+      _captcha: "false",
+    });
+    // thank-you first; the send finishes in the background
+    setStatus("sent");
+    setNote(`Thanks, ${firstName}. Your sponsor inquiry is on its way to the sales team, and they will be in touch.`);
+    setF(EMPTY);
+    setErrors({});
+    const fail = (why: string) => {
+      setStatus("failed");
+      setNote(why);
+      setF(sent); // put back everything they typed
+    };
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          Name: f.name.trim(),
-          Company: f.company.trim(),
-          email: f.email.trim(),
-          Phone: f.phone.trim() || "Not given",
-          "Tier of interest": tierName,
-          Message: f.message.trim() || "No message",
-          _subject: `${subject}: ${f.company.trim()} (${tierName})`,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
+      // form-encoded with only safelisted headers = no CORS preflight
+      const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true });
       const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-      if (res.ok && String(data.success) === "true") {
-        setStatus("sent");
-        setNote(`Thanks, ${f.name.trim().split(" ")[0]}. Your sponsor inquiry is in, and the sales team will be in touch.`);
-        setF(EMPTY);
-        setErrors({});
-      } else {
-        setStatus("failed");
-        setNote(data.message ? `Your inquiry didn't go through: ${data.message}` : "Your inquiry didn't go through. Please try again, or call the sales team.");
+      if (!(res.ok && String(data.success) === "true")) {
+        fail(data.message ? `Your inquiry didn't go through: ${data.message}` : "Your inquiry didn't go through. Please try again, or call the sales team.");
       }
     } catch {
-      setStatus("failed");
-      setNote("Your inquiry didn't go through (no connection). Please try again, or call the sales team.");
+      fail("Your inquiry didn't go through (no connection). Please try again, or call the sales team.");
     }
   }
 
@@ -134,8 +145,8 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
         <input id="sf-honey" type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
       </div>
       <div className="sform__foot">
-        <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send sponsor inquiry"}
+        <button type="submit" className="btn btn--primary">
+          Send sponsor inquiry
         </button>
         <p className={`form__status${status === "sent" ? " is-sent" : status === "failed" ? " is-failed" : ""}`} role="status">
           {note}

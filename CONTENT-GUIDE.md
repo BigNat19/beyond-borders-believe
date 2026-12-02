@@ -156,6 +156,20 @@ A cause shows only its **name and link** until its description is approved. To a
 - `objectPosition` decides which part stays in view when the frame crops the sides or top: the first number is across (0% left, 100% right), the second is down (0% top, 100% bottom).
 - The share image (what shows when the link is posted on social media) is remade from the hero automatically.
 
+### Add or remove semester photos (home page carousel)
+
+The "This semester so far" carousel on the home page shows the photos in `gallery`, in order:
+
+```json
+"gallery": [
+  { "id": "lake-group", "src": "/images/semester/lake-group.jpg", "alt": "A large group of students on a beach beside a lake." }
+]
+```
+
+- To add one, upload the photo to `public/images/semester/` (see "Upload a file"), then add a line like the one above. `id` is a short name with no spaces, used once. `alt` says what the photo shows, for people who can't see it.
+- To reorder, move the lines. To remove one, delete its line (and the photo file, if you like).
+- Any size of photo works: the build makes web-sized copies. If the list is empty, the section is hidden.
+
 ### Rename the event
 
 Change the four name fields in `event`, and the site updates the title, menu, hero, footer wordmark and share tags everywhere:

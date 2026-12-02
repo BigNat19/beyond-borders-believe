@@ -5,6 +5,7 @@
 //   public/og.jpg                                         the 1200x630 share image
 //   public/brand/*-badge-<size>.{png,webp}                both logos cut to their circles (never redrawn)
 //   public/favicon.png, public/apple-touch-icon.png        from the Believe event logo
+//   public/images/generated/gallery-<id>-<width>.*       the semester photos on the home page
 //   lib/generated/hero.json                               sizes the <img> tag needs (explicit width/height)
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -151,5 +152,35 @@ if (site.team.photo) {
 } else {
   writeFileSync(join(root, "lib/generated/team.json"), JSON.stringify({ version: "", widths: [], width: 0, height: 0 }, null, 2) + "\n");
 }
+
+// ---------------------------------------------------------------- semester photos (home carousel)
+// Each gallery photo at up to 1600 px wide (never enlarged), in AVIF/WebP/JPG.
+const gallery = {};
+for (const g of site.gallery ?? []) {
+  const gSrc = join(root, "public", g.src);
+  if (!existsSync(gSrc)) {
+    console.error(`gallery "${g.id}" points at "${g.src}", but there is no file at public${g.src}. Upload the photo to public/images/ and check the name (capitals matter).`);
+    process.exit(1);
+  }
+  const gBuf = await sharp(readFileSync(gSrc)).rotate().toBuffer({ resolveWithObject: true });
+  const gW = Math.min(gBuf.info.width, 1600);
+  const gWidths = [...new Set([640, 1000].filter((w) => w < gW - 100).concat(gW))].sort((a, b) => a - b);
+  for (const w of gWidths) {
+    const img = sharp(gBuf.data).resize({ width: w, withoutEnlargement: true });
+    await Promise.all([
+      img.clone().avif({ quality: 60, effort: 4 }).toFile(join(outDir, `gallery-${g.id}-${w}.avif`)),
+      img.clone().webp({ quality: 80 }).toFile(join(outDir, `gallery-${g.id}-${w}.webp`)),
+      img.clone().jpeg({ quality: 84, mozjpeg: true, progressive: true }).toFile(join(outDir, `gallery-${g.id}-${w}.jpg`)),
+    ]);
+  }
+  gallery[g.id] = {
+    version: createHash("sha1").update(gBuf.data).digest("hex").slice(0, 8),
+    widths: gWidths,
+    width: gW,
+    height: Math.round((gBuf.info.height * gW) / gBuf.info.width),
+  };
+}
+writeFileSync(join(root, "lib/generated/gallery.json"), JSON.stringify(gallery, null, 2) + "\n");
+if (site.gallery?.length) console.log(`Semester photos made: ${site.gallery.length}.`);
 
 console.log(`Hero images made from ${hero.image}: ${widths.join(", ")} px wide (source ${W}x${H}, cropped to ${W}x${height}).`);
