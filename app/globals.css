@@ -1148,13 +1148,34 @@ a.spot:active { transform: scale(0.985); }
 .carousel__btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
 /* Main Stage seating plan (components/StageSeating.tsx) */
-.vm__title { margin: var(--s-3) 0 0; font-size: var(--t-small); color: var(--ivory); font-weight: 600; }
 .vm__note { margin: 0; font-size: 0.8125rem; color: var(--ivory-muted); }
 .ss-row { fill: none; stroke: rgb(244 239 228 / 0.2); stroke-width: 5; stroke-linecap: round; }
 .ss-row--access { stroke: rgb(188 196 212 / 0.38); }
-.ss-box-letter { fill: var(--ivory-muted); font-size: 12px; font-weight: 600; pointer-events: none; }
+.ss-label { fill: rgb(188 196 212 / 0.7); font-size: 24px; }
+.ss .ss-stage { font-size: 26px; }
+.ss-box-letter { fill: var(--ivory-muted); font-size: 16px; font-weight: 600; pointer-events: none; }
 .vm-spot.is-lit .ss-box-letter { fill: var(--navy); }
 .ss .vm-spot path { fill: none; stroke: #6f7f9a; stroke-width: 1.4; stroke-dasharray: 4 3; pointer-events: all; transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out); }
 .ss .vm-spot.is-lit path { fill: var(--gold); stroke: var(--gold); stroke-dasharray: none; }
 .ss .vm-spot.is-active path { stroke: #ffffff; stroke-width: 2.4; stroke-dasharray: none; }
-@media (max-width: 600px) { .ss-box-letter { font-size: 14px; } }
+@media (max-width: 600px) { .ss-label { font-size: 28px; } .ss .ss-stage { font-size: 30px; } }
+
+/* Sponsor form send button: on submit the label fades and a checkmark draws in its place
+   (circle, then tick), held for 2 s before the thank-you shows. */
+.sform__send { position: relative; }
+.sform__send-label { transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.sform__check {
+  position: absolute; inset: 0; margin: auto; width: 26px; height: 26px;
+  fill: none; stroke: var(--navy); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0; pointer-events: none;
+}
+.sform__check circle, .sform__check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sform__send.is-checking { cursor: default; }
+.sform__send.is-checking:disabled { opacity: 1; }
+.sform__send.is-checking .sform__send-label { opacity: 0; transform: scale(0.96); }
+.sform__send.is-checking .sform__check { opacity: 1; transition: opacity 120ms var(--ease-out) 120ms; }
+.sform__send.is-checking .sform__check circle { stroke-dashoffset: 0; transition: stroke-dashoffset 520ms var(--ease-in-out) 150ms; }
+.sform__send.is-checking .sform__check path { stroke-dashoffset: 0; transition: stroke-dashoffset 340ms var(--ease-out) 620ms; }
+@media (prefers-reduced-motion: reduce) {
+  .sform__send.is-checking .sform__check circle, .sform__send.is-checking .sform__check path { transition: none; }
+}

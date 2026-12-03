@@ -14,6 +14,8 @@ type Props = {
   active: SpotId | null;
   boxes: BoxId[];
   onSpot: (spot: SpotId | null) => void;
+  /** where to draw it inside the venue floor plan (its own 440 x 520 drawing, scaled) */
+  at: { x: number; y: number; scale: number };
 };
 
 // box geometry: [x, y] of each box's top-left; boxes are 20 x 34
@@ -36,7 +38,7 @@ function band(x1: number, x2: number, y: number, sag: number) {
   return `M${x1} ${y}Q${(x1 + x2) / 2} ${y + sag} ${x2} ${y}`;
 }
 
-export function StageSeating({ lit, active, boxes, onSpot }: Props) {
+export function StageSeating({ lit, active, boxes, onSpot, at }: Props) {
   const decided = boxes.length > 0;
   const sponsorBox = (id: BoxId) => !decided || boxes.includes(id);
   const seatsLit = lit.has("seats");
@@ -48,9 +50,9 @@ export function StageSeating({ lit, active, boxes, onSpot }: Props) {
     );
 
   return (
-    <svg className="vm__svg ss" viewBox="0 0 440 520" role="img" aria-label={`Main Stage seating plan${seatsLit ? (decided ? `, your box: ${boxes.map(boxName).join("; ")}` : ", with the private boxes marked") : ""}`}>
+    <g className="ss" transform={`translate(${at.x} ${at.y}) scale(${at.scale})`} aria-label={`Main Stage seating plan${seatsLit ? (decided ? `, your box: ${boxes.map(boxName).join("; ")}` : ", with the private boxes marked") : ""}`}>
       {/* balcony A-F */}
-      <text className="vm-muted" x="220" y="16" textAnchor="middle">Balcony</text>
+      <text className="ss-label" x="220" y="18" textAnchor="middle">Balcony</text>
       {rows(34, 6, 13, [[70, 370]], 10)}
 
       {/* rear orchestra R-W: left, centre, right */}
@@ -59,17 +61,16 @@ export function StageSeating({ lit, active, boxes, onSpot }: Props) {
       <path className="ss-row ss-row--access" d={band(160, 280, 214, 6)} />
       <path className="ss-row ss-row--access" d={band(90, 140, 230, 4)} />
       <path className="ss-row ss-row--access" d={band(300, 350, 230, 4)} />
-      <text className="vm-muted" x="220" y="236" textAnchor="middle">Q · accessible seating</text>
       {/* orchestra A-P */}
       {rows(250, 15, 10, [[84, 150], [160, 280], [290, 356]], 6)}
-      <text className="vm-label vm-label--tight" x="220" y="414" textAnchor="middle">Orchestra</text>
+      <text className="ss-label" x="220" y="418" textAnchor="middle">Orchestra</text>
       {/* front rows AA-CC */}
       {rows(424, 3, 9, [[110, 150], [160, 280], [290, 330]], 4)}
 
       {/* the stage */}
       <g className={cls("stage")} data-spot="stage" onMouseEnter={() => onSpot("stage")} onMouseLeave={() => onSpot(null)}>
         <path d="M70 462 Q220 446 370 462 L370 508 L70 508 Z" />
-        <text className="vm-on" x="220" y="492" textAnchor="middle">Main Stage</text>
+        <text className="vm-on ss-stage" x="220" y="496" textAnchor="middle">Stage</text>
       </g>
 
       {/* the 12 boxes */}
@@ -92,6 +93,6 @@ export function StageSeating({ lit, active, boxes, onSpot }: Props) {
           </g>
         );
       })}
-    </svg>
+    </g>
   );
 }

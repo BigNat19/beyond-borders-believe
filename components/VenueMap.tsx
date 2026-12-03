@@ -79,7 +79,7 @@ export function VenueMap({ tierName, lit, wideProgram, active, unlocks, onSpot, 
 
   return (
     <div className="vm">
-      <svg className="vm__svg" viewBox="0 0 440 700" role="img" aria-label={`Venue floor plan showing where ${tierName} perks appear`}>
+      <svg className="vm__svg" viewBox="0 0 440 820" role="img" aria-label={`Venue floor plan showing where ${tierName} perks appear`}>
         <text className="vm-muted" x="220" y="16" textAnchor="middle">Speed River and John Galt Park</text>
 
         <rect className="vm-room" x="150" y="28" width="140" height="48" rx="4" />
@@ -107,39 +107,31 @@ export function VenueMap({ tierName, lit, wideProgram, active, unlocks, onSpot, 
         <text className="vm-muted" x="356" y="218" textAnchor="middle">upper level</text>
         <text className="vm-label vm-label--room" x="28" y="306">Canada Company Hall</text>
 
-        <line className="vm-link" x1="137" y1="322" x2="137" y2="346" />
-        <line className="vm-link" x1="352" y1="322" x2="352" y2="346" />
+        <line className="vm-link" x1="156" y1="322" x2="156" y2="346" />
+        <line className="vm-link" x1="370" y1="322" x2="370" y2="346" />
 
-        <rect className="vm-room" x="12" y="346" width="250" height="180" rx="4" />
-        {spot("stage", <rect x="40" y="360" width="194" height="30" rx="2" />, <text className="vm-on" x="137" y="380" textAnchor="middle">Stage</text>)}
-        {spot(
-          "seats",
-          <>
-            <rect x="60" y="420" width="154" height="10" rx="2" />
-            <rect x="60" y="438" width="154" height="10" rx="2" />
-          </>,
-        )}
-        <text className="vm-muted" x="137" y="470" textAnchor="middle">box tickets</text>
-        <text className="vm-label vm-label--room" x="137" y="510" textAnchor="middle">Main Stage · 787 seats</text>
+        {/* Main Stage, with its seating plan and the 12 private boxes (components/StageSeating.tsx) */}
+        <rect className="vm-room" x="12" y="346" width="288" height="300" rx="4" />
+        <StageSeating lit={lit} active={active} boxes={boxes} onSpot={onSpot} at={{ x: 46, y: 354, scale: 0.5 }} />
+        <text className="vm-label vm-label--room" x="156" y="634" textAnchor="middle">Main Stage · 787 seats</text>
 
-        <rect className="vm-room" x="276" y="346" width="152" height="180" rx="4" />
-        {spot("showroom-banner", <rect x="292" y="388" width="120" height="16" rx="2" />)}
-        <text className="vm-label vm-label--room" x="352" y="492" textAnchor="middle">Studio Theatre</text>
-        <text className="vm-muted" x="352" y="510" textAnchor="middle">showroom</text>
+        <rect className="vm-room" x="312" y="346" width="116" height="300" rx="4" />
+        {spot("showroom-banner", <rect x="324" y="388" width="92" height="16" rx="2" />)}
+        <text className="vm-label vm-label--room" x="370" y="596" textAnchor="middle">Studio</text>
+        <text className="vm-label vm-label--room" x="370" y="614" textAnchor="middle">Theatre</text>
+        <text className="vm-muted" x="370" y="632" textAnchor="middle">showroom</text>
 
-        <line className="vm-link" x1="137" y1="526" x2="137" y2="548" />
-        <rect className="vm-room" x="12" y="548" width="250" height="72" rx="4" />
-        {spot("program", <rect x={137 - progW / 2} y="566" width={progW} height="20" rx="2" />)}
-        <text className="vm-label vm-label--room" x="137" y="608" textAnchor="middle">Box office</text>
+        <line className="vm-link" x1="156" y1="646" x2="156" y2="668" />
+        <rect className="vm-room" x="12" y="668" width="288" height="72" rx="4" />
+        {spot("program", <rect x={156 - progW / 2} y="686" width={progW} height="20" rx="2" />)}
+        <text className="vm-label vm-label--room" x="156" y="728" textAnchor="middle">Box office</text>
 
-        <line className="vm-link" x1="137" y1="620" x2="137" y2="642" />
-        <rect className="vm-room" x="12" y="642" width="250" height="44" rx="4" />
-        <text className="vm-label" x="137" y="669" textAnchor="middle">Woolwich St. entrance</text>
-        {spot("entrance-banner", <rect x="274" y="628" width="16" height="66" rx="2" />)}
+        <line className="vm-link" x1="156" y1="740" x2="156" y2="762" />
+        <rect className="vm-room" x="12" y="762" width="288" height="44" rx="4" />
+        <text className="vm-label" x="156" y="789" textAnchor="middle">Woolwich St. entrance</text>
+        {spot("entrance-banner", <rect x="312" y="748" width="16" height="66" rx="2" />)}
       </svg>
 
-      <p className="vm__title">Inside the Main Stage</p>
-      <StageSeating lit={lit} active={active} boxes={boxes} onSpot={onSpot} />
       <p className="vm__note">
         {!lit.has("seats")
           ? unlocks.seats
@@ -148,7 +140,7 @@ export function VenueMap({ tierName, lit, wideProgram, active, unlocks, onSpot, 
           : boxes.length
             ? `Your box: ${boxes.map(boxName).join("; ")}. `
             : "The 12 private boxes are marked; the sales team confirms which one is yours. "}
-        Outer boxes are on the balcony level, inner ones on the orchestra level; A is nearest the stage.
+        In the Main Stage, the outer boxes are on the balcony level and the inner ones on the orchestra level; A is nearest the stage.
       </p>
 
       <div className="vm-chips">

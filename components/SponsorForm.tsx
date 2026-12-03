@@ -4,7 +4,7 @@
 // sponsorship.formEmail in content/site.json; no server of our own is needed on GitHub Pages.
 // The first inquiry sends an "Activate form" email to that address: open it and click the link
 // once, then every inquiry after that arrives as a normal email. Errors show under their fields
-// on submit.
+// on submit. On send, the button draws a checkmark and holds 2 seconds before the thank-you.
 //
 // Speed: FormSubmit's server often takes 15-30 seconds to answer. So the form
 //  - opens the connection to formsubmit.co as soon as the page loads (preconnect),
@@ -22,7 +22,7 @@ const EMPTY: Fields = { name: "", company: "", email: "", phone: "", tier: "", m
 export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; tiers: { id: string; name: string }[]; subject: string }) {
   const [f, setF] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sent" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "checking" | "sent" | "failed">("idle");
   const [note, setNote] = useState("");
   const [honey, setHoney] = useState("");
   const form = useRef<HTMLFormElement>(null);
@@ -79,16 +79,31 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
       _template: "table",
       _captcha: "false",
     });
-    // thank-you first; the send finishes in the background
-    setStatus("sent");
-    setNote(`Thanks, ${firstName}. Your sponsor inquiry is on its way to the sales team, and they will be in touch.`);
-    setF(EMPTY);
-    setErrors({});
+    // The button turns into a drawn checkmark and holds for 2 seconds, then the thank-you shows.
+    // The send starts right away and finishes in the background (FormSubmit can take 15-30 s).
+    setStatus("checking");
+    setNote("Sending…");
+    let failed: string | null = null;
+    let shown = false;
     const fail = (why: string) => {
+      failed = why;
+      if (!shown) return; // the 2-second pause will show it
       setStatus("failed");
       setNote(why);
       setF(sent); // put back everything they typed
     };
+    window.setTimeout(() => {
+      shown = true;
+      if (failed) {
+        setStatus("failed");
+        setNote(failed);
+        return; // fields were never cleared
+      }
+      setStatus("sent");
+      setNote(`Thanks, ${firstName}. Your sponsor inquiry is on its way to the sales team, and they will be in touch.`);
+      setF(EMPTY);
+      setErrors({});
+    }, 2000);
     try {
       // form-encoded with only safelisted headers = no CORS preflight
       const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true });
@@ -145,8 +160,12 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
         <input id="sf-honey" type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
       </div>
       <div className="sform__foot">
-        <button type="submit" className="btn btn--primary">
-          Send sponsor inquiry
+        <button type="submit" className={`btn btn--primary sform__send${status === "checking" ? " is-checking" : ""}`} disabled={status === "checking"} aria-busy={status === "checking"}>
+          <span className="sform__send-label">Send sponsor inquiry</span>
+          <svg className="sform__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10" pathLength="1" />
+            <path d="M7 12.5l3.2 3.2L17 9" pathLength="1" />
+          </svg>
         </button>
         <p className={`form__status${status === "sent" ? " is-sent" : status === "failed" ? " is-failed" : ""}`} role="status">
           {note}
