@@ -8,6 +8,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SpotlightCard } from "./SpotlightCard";
 import { Tick } from "./icons";
+import type { BoxId } from "@/lib/content-schema";
+import { boxName } from "./StageSeating";
 import { ALL_SPOTS, MAP_SPOTS, SPOT_PHRASE, VenueMap, type SpotId } from "./VenueMap";
 
 export type TierPerk = { id: string; label: string; spot: SpotId; replaces?: string[] };
@@ -17,7 +19,7 @@ type Hover = { spot: SpotId; perkId?: string } | null;
 
 const PANEL_ID = "tier-panel";
 
-export function SponsorTiers({ tiers }: { tiers: TierView[] }) {
+export function SponsorTiers({ tiers, boxes = [] }: { tiers: TierView[]; boxes?: BoxId[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<Hover>(null);
   const openers = useRef(new Map<string, HTMLButtonElement | null>());
@@ -100,7 +102,7 @@ export function SponsorTiers({ tiers }: { tiers: TierView[] }) {
         </div>
       ) : (
         <div className="tierview__open">
-          <OpenTier tier={tier} below={index > 0 ? tiers[index - 1] : null} tiers={tiers} hover={hover} setHover={setHover} onClose={() => go(null, { focusBack: tier.id })} />
+          <OpenTier boxes={boxes} tier={tier} below={index > 0 ? tiers[index - 1] : null} tiers={tiers} hover={hover} setHover={setHover} onClose={() => go(null, { focusBack: tier.id })} />
           <ul className="tierview__others" aria-label="Other tiers">
             {tiers
               .filter((t) => t.id !== tier.id)
@@ -120,6 +122,7 @@ export function SponsorTiers({ tiers }: { tiers: TierView[] }) {
 }
 
 function OpenTier({
+  boxes,
   tier,
   below,
   tiers,
@@ -127,6 +130,7 @@ function OpenTier({
   setHover,
   onClose,
 }: {
+  boxes: BoxId[];
   tier: TierView;
   below: TierView | null;
   tiers: TierView[];
@@ -153,7 +157,7 @@ function OpenTier({
 
   const active = hover?.spot ?? null;
   const caption = active
-    ? `${SPOT_PHRASE[active]} · ${lit.has(active) ? "included" : unlocks[active] ? `unlocks at ${unlocks[active]}` : "not part of this tier"}`
+    ? `${active === "seats" && boxes.length ? `Box tickets: ${boxes.map(boxName).join("; ")}` : SPOT_PHRASE[active]} · ${lit.has(active) ? "included" : unlocks[active] ? `unlocks at ${unlocks[active]}` : "not part of this tier"}`
     : `Your business shows up in ${lit.size} of ${total} places. Point at a perk to find it.`;
 
   // "Everything in Silver, plus more" only when it is true: every perk of the tier below is here,
@@ -212,6 +216,7 @@ function OpenTier({
             active={active}
             unlocks={unlocks}
             onSpot={(s) => setHover(s ? { spot: s } : null)}
+            boxes={boxes}
           />
           <p className="tierpanel__caption" aria-live="polite">
             {caption}

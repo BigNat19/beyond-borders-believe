@@ -101,6 +101,16 @@ Perks are listed once, in `sponsorship.perks`; each tier lists the perk ids it i
 - To add a perk to a tier, add its id to that tier's `perks` list. To add a brand-new perk, add it to `perks` first.
 - `"replaces": ["half-program"]` on a perk means it is the bigger version of another one (the full-page program replaces the half-page), so the map draws it larger and it isn't counted twice.
 
+### Mark the sponsor's box on the Main Stage plan
+
+The Sponsors page shows the Main Stage seating with its 12 private boxes. While `boxes` is empty, all 12 are marked in gold. Once the sales team knows which box the box-ticket sponsor gets, list it:
+
+```json
+"boxes": ["orchestra-left-a"]
+```
+
+Box names are `orchestra` or `balcony`, then `left` or `right` (as drawn on the plan and the venue's seating chart, with the stage at the bottom), then `a`, `b` or `c` (A is nearest the stage). For example `balcony-right-c`. You can list more than one. Only the boxes listed light up, and the caption names them.
+
 ### Edit the Our Team page
 
 The Our Team page is on (`"visible": true`). Its top section is a headline, an intro line and the group photo; under it, a card appears for each person you add to `members`. `group` is `"student"` or `"teacher"`, and a headshot is optional.

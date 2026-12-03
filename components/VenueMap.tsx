@@ -6,6 +6,8 @@
 // context only. Room names from riverrun.ca where it lists them (Main Stage 787 seats, Studio
 // Theatre, Canada Company Hall with its glass wall onto the Speed River and John Galt Park).
 import type { ReactNode } from "react";
+import type { BoxId } from "@/lib/content-schema";
+import { StageSeating, boxName } from "./StageSeating";
 
 export type SpotId =
   | "hall-banner" | "slideshow" | "stage" | "seats" | "showroom-banner" | "program" | "entrance-banner"
@@ -57,9 +59,10 @@ type Props = {
   active: SpotId | null;
   unlocks: Partial<Record<SpotId, string>>;
   onSpot: (spot: SpotId | null) => void;
+  boxes: BoxId[];
 };
 
-export function VenueMap({ tierName, lit, wideProgram, active, unlocks, onSpot }: Props) {
+export function VenueMap({ tierName, lit, wideProgram, active, unlocks, onSpot, boxes }: Props) {
   // one spot shape: gold when included, dashed when not, white outline when highlighted
   const spot = (id: SpotId, shape: ReactNode, label?: ReactNode) => (
     <g
@@ -134,6 +137,19 @@ export function VenueMap({ tierName, lit, wideProgram, active, unlocks, onSpot }
         <text className="vm-label" x="137" y="669" textAnchor="middle">Woolwich St. entrance</text>
         {spot("entrance-banner", <rect x="274" y="628" width="16" height="66" rx="2" />)}
       </svg>
+
+      <p className="vm__title">Inside the Main Stage</p>
+      <StageSeating lit={lit} active={active} boxes={boxes} onSpot={onSpot} />
+      <p className="vm__note">
+        {!lit.has("seats")
+          ? unlocks.seats
+            ? `Free box tickets come with the ${unlocks.seats} tier. `
+            : ""
+          : boxes.length
+            ? `Your box: ${boxes.map(boxName).join("; ")}. `
+            : "The 12 private boxes are marked; the sales team confirms which one is yours. "}
+        Outer boxes are on the balcony level, inner ones on the orchestra level; A is nearest the stage.
+      </p>
 
       <div className="vm-chips">
         {CHIPS.map((g) => (

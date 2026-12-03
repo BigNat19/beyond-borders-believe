@@ -62,9 +62,9 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
         {slides.map((s, i) => (
           <li key={s.id} className="carousel__slide" style={{ aspectRatio: `${s.width} / ${s.height}` }}>
             <picture>
-              <source type="image/avif" srcSet={s.avif} sizes="(min-width: 960px) 900px, 90vw" />
-              <source type="image/webp" srcSet={s.webp} sizes="(min-width: 960px) 900px, 90vw" />
-              <img src={s.src} srcSet={s.jpg} sizes="(min-width: 960px) 900px, 90vw" width={s.width} height={s.height} alt={s.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
+              <source type="image/avif" srcSet={s.avif} sizes="(min-width: 960px) 560px, 80vw" />
+              <source type="image/webp" srcSet={s.webp} sizes="(min-width: 960px) 560px, 80vw" />
+              <img src={s.src} srcSet={s.jpg} sizes="(min-width: 960px) 560px, 80vw" width={s.width} height={s.height} alt={s.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
             </picture>
           </li>
         ))}

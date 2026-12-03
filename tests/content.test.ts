@@ -161,3 +161,11 @@ test("a missing time reads as null (shown as 'Announced soon')", () => {
   c.event.endTime = "22:30";
   assert.equal(timeLine(parsed(c)), "6 p.m. to 10:30 p.m.");
 });
+
+test("the sponsor's box must be one of the 12 Main Stage boxes", () => {
+  const c = clone();
+  c.sponsorship.boxes = ["orchestra-left-a"];
+  assert.deepEqual(problems(c), []);
+  c.sponsorship.boxes = ["box 5"];
+  assert.match(problems(c).join("\n"), /sponsorship\.boxes\[0\]: must be one of the Main Stage boxes/);
+});

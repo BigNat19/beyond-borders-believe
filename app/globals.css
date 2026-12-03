@@ -1096,7 +1096,7 @@ a.spot:active { transform: scale(0.985); }
 /* ---------------------------------------------------------------- this semester so far (carousel)
    One shared photo height; each photo keeps its own shape. The row starts in line with the
    page's left edge and runs off the right edge, so it reads as "there's more". */
-.carousel { --slide-h: clamp(260px, 44vw, 560px); }
+.carousel { --slide-h: clamp(200px, 28vw, 360px); }
 .carousel__track {
   position: relative;
   --edge: max(var(--gut), (100% - var(--wrap)) / 2);
@@ -1146,3 +1146,15 @@ a.spot:active { transform: scale(0.985); }
 .carousel__btn:not(:disabled):active { transform: scale(0.97); }
 .carousel__btn:disabled { opacity: 0.35; cursor: default; }
 .carousel__btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* Main Stage seating plan (components/StageSeating.tsx) */
+.vm__title { margin: var(--s-3) 0 0; font-size: var(--t-small); color: var(--ivory); font-weight: 600; }
+.vm__note { margin: 0; font-size: 0.8125rem; color: var(--ivory-muted); }
+.ss-row { fill: none; stroke: rgb(244 239 228 / 0.2); stroke-width: 5; stroke-linecap: round; }
+.ss-row--access { stroke: rgb(188 196 212 / 0.38); }
+.ss-box-letter { fill: var(--ivory-muted); font-size: 12px; font-weight: 600; pointer-events: none; }
+.vm-spot.is-lit .ss-box-letter { fill: var(--navy); }
+.ss .vm-spot path { fill: none; stroke: #6f7f9a; stroke-width: 1.4; stroke-dasharray: 4 3; pointer-events: all; transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out); }
+.ss .vm-spot.is-lit path { fill: var(--gold); stroke: var(--gold); stroke-dasharray: none; }
+.ss .vm-spot.is-active path { stroke: #ffffff; stroke-width: 2.4; stroke-dasharray: none; }
+@media (max-width: 600px) { .ss-box-letter { font-size: 14px; } }

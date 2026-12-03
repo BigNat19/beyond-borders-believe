@@ -40,6 +40,14 @@ const publicPath = z
   .string(e("must be a file path in quotes, like \"/images/hero.jpg\""))
   .regex(/^\/[A-Za-z0-9._\-/]+$/, "must start with / and point to a file in the public folder, like \"/images/hero.jpg\"");
 
+/** The 12 private boxes in the River Run Centre Main Stage, from its seating plan:
+ *  orchestra boxes A-C and balcony boxes A-C on each side (A nearest the stage). */
+export const BOX_IDS = [
+  "orchestra-left-a", "orchestra-left-b", "orchestra-left-c", "orchestra-right-a", "orchestra-right-b", "orchestra-right-c",
+  "balcony-left-a", "balcony-left-b", "balcony-left-c", "balcony-right-a", "balcony-right-b", "balcony-right-c",
+] as const;
+export type BoxId = (typeof BOX_IDS)[number];
+
 /** Every place a perk can show up on the venue map (components/VenueMap.tsx draws them). */
 export const SPOTS = [
   "hall-banner", "slideshow", "stage", "seats", "showroom-banner", "program", "entrance-banner",
@@ -107,6 +115,10 @@ export const siteSchema = z.strictObject({
       .refine((s) => s === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || /^[a-f0-9]{20,}$/i.test(s), "must be a full email address (or the form alias FormSubmit gives you), or \"\"")
       .default(""),
     emailSubject: text("Sponsoring Beyond Borders Believe").min(1, "can't be empty"),
+    // which Main Stage box(es) the box-ticket sponsor gets; empty = not decided yet (all boxes shown)
+    boxes: z
+      .array(z.enum(BOX_IDS, e(`must be one of the Main Stage boxes: ${BOX_IDS.join(", ")}`)))
+      .default([]),
     perks: z
       .array(
         z.strictObject({
