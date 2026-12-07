@@ -8,26 +8,17 @@ export const metadata: Metadata = {
   description: "Every Beyond Borders class picks one word and builds a charity gala around it. Every word on record since 2017, what each gala raised and who it raised it for, with answers to common questions.",
 };
 
-// Totals by year as one gold bar that changes as you scroll, newest gala first (this year's at the
-// top), with the causes each year raised money for under the bar. Years with no published total
+// Totals by year as one gold bar that changes as you scroll, oldest gala first (this year's at the
+// end), with the causes each year raised money for under the bar. Years with no published total
 // are listed after it, then the FAQ. Content: galas and faq in content/site.json.
 export default function Galas() {
   const c = getContent();
   const { event, fundraising, program, galas, faq } = c;
-  const items = [...galas.items].sort((a, b) => b.year - a.year);
+  const items = [...galas.items].sort((a, b) => a.year - b.year);
   const year = Number(event.date.slice(0, 4));
   const earliest = items.length ? Math.min(...items.map((g) => g.year)) : year;
   const unknown = items.filter((g) => g.raised === null);
   const steps: TotalStep[] = [
-    {
-      year,
-      word: event.word,
-      amount: fundraising.raised,
-      approx: false,
-      causes: c.causes.map((x) => x.name),
-      meta: `${longDate(event.date)} · ${event.venue}`,
-      current: true,
-    },
     ...items
       .filter((g) => g.raised !== null)
       .map((g) => ({
@@ -38,6 +29,15 @@ export default function Galas() {
         causes: g.causes,
         meta: [g.when, g.where, g.format].filter(Boolean).join(" · "),
       })),
+    {
+      year,
+      word: event.word,
+      amount: fundraising.raised,
+      approx: false,
+      causes: c.causes.map((x) => x.name),
+      meta: `${longDate(event.date)} · ${event.venue}`,
+      current: true,
+    },
   ];
 
   const faqLd = {
@@ -57,7 +57,7 @@ export default function Galas() {
         </p>
       </section>
 
-      <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Totals by year, newest first">
+      <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Totals by year, oldest first">
         <ScrollTotals steps={steps} goal={fundraising.goal} sponsorHref="/sponsors/#sponsor-form" />
       </section>
 
@@ -68,19 +68,6 @@ export default function Galas() {
               <h2 id="untotalled-title">Years without a published total</h2>
             </div>
             <ol className="nototal">
-              {unknown.map((g) => (
-                <li key={g.year} className="nototal__item">
-                  <p className="nototal__year">{g.year}</p>
-                  <div>
-                    <h3 className="nototal__word">{g.word}</h3>
-                    <p className="nototal__meta">
-                      {g.when} · {g.where}
-                      {g.format && <> · {g.format}</>} · Total not published
-                    </p>
-                    {g.causes.length > 0 && <p className="nototal__causes">Raised money for {g.causes.join(", ")}.</p>}
-                  </div>
-                </li>
-              ))}
               {earliest > program.founded + 1 && (
                 <li className="nototal__item">
                   <p className="nototal__year">
@@ -95,6 +82,19 @@ export default function Galas() {
                     ) : (
                       "tell us"
                     )}
+              {unknown.map((g) => (
+                <li key={g.year} className="nototal__item">
+                  <p className="nototal__year">{g.year}</p>
+                  <div>
+                    <h3 className="nototal__word">{g.word}</h3>
+                    <p className="nototal__meta">
+                      {g.when} · {g.where}
+                      {g.format && <> · {g.format}</>} · Total not published
+                    </p>
+                    {g.causes.length > 0 && <p className="nototal__causes">Raised money for {g.causes.join(", ")}.</p>}
+                  </div>
+                </li>
+              ))}
                     .
                   </p>
                 </li>

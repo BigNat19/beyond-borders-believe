@@ -1,6 +1,6 @@
 "use client";
 
-// "Totals by year", told as you scroll: one gold bar, newest gala first. The section is tall; a
+// "Totals by year", told as you scroll: one gold bar, oldest gala first, ending on this year. The section is tall; a
 // panel sticks to the screen while you scroll through it, and at each step the word, the year and
 // the total change, the number counts to its new value and the bar grows or shrinks against an
 // outline of this year's goal. The causes that year raised money for sit under the bar.
