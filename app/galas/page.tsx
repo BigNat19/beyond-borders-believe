@@ -82,6 +82,10 @@ export default function Galas() {
                     ) : (
                       "tell us"
                     )}
+                    .
+                  </p>
+                </li>
+              )}
               {unknown.map((g) => (
                 <li key={g.year} className="nototal__item">
                   <p className="nototal__year">{g.year}</p>
@@ -95,10 +99,6 @@ export default function Galas() {
                   </div>
                 </li>
               ))}
-                    .
-                  </p>
-                </li>
-              )}
             </ol>
           </div>
         </section>
