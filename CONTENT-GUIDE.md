@@ -84,7 +84,7 @@ Every "Become a sponsor" button leads to the form at the bottom of the Sponsors 
 - Every inquiry is saved in the Forminit dashboard and emailed to the sales inbox with the name, business, email, phone, tier of interest and message. Free plan: 100 inquiries a month.
 - While `formId` is `""`, the form falls back to FormSubmit, which sends to `formEmail` (its first inquiry asks that inbox to click **Activate Form** once).
 - If sending ever fails, the form offers the visitor a link that opens their own email app with the inquiry already written to `contactEmail`.
-- `contactPhone` shows beside the form ("Call the sales team at …") and under the tiers on the home page. Tapping it on a phone starts a call. Set it to `""` to hide it.
+- `contactPhone` shows beside the form ("Call the director at …") and under the tiers on the home page. Tapping it on a phone starts a call. Set it to `""` to hide it.
 
 ### Change the sponsor tiers and perks
 

@@ -53,6 +53,18 @@ export function timeLine(c: SiteContent): string | null {
 
 // ---------------------------------------------------------------- derived state
 
+/** "519-731-5239" -> "(519) 731-5239" for display; other numbers are shown as written. */
+export function phoneText(phone: string): string {
+  const d = phone.replace(/\D/g, "");
+  const n = d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+  return n.length === 10 ? `(${n.slice(0, 3)}) ${n.slice(3, 6)}-${n.slice(6)}` : phone.trim();
+}
+
+/** Spelled-out count for headings and sentences ("four causes"). */
+export function countWord(n: number): string {
+  return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? String(n);
+}
+
 /** "519-731-5239" -> "tel:+15197315239" (a 10-digit number is read as North American). */
 export function telHref(phone: string): string {
   const digits = phone.replace(/[^0-9+]/g, "");

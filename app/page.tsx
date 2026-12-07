@@ -7,7 +7,7 @@ import { SemesterGallery } from "@/components/SemesterGallery";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SponsorButton } from "@/components/SponsorButton";
 import { TierLadder } from "@/components/TierLadder";
-import { getContent, longDate, money, timeLine, telHref } from "@/lib/content";
+import { countWord, getContent, longDate, money, phoneText, timeLine, telHref } from "@/lib/content";
 
 export default function Home() {
   const c = getContent();
@@ -51,7 +51,7 @@ export default function Home() {
           <div className="btn-row btn-row--stack" data-rise style={{ ["--d" as string]: "245ms" }}>
             <SponsorButton href="/sponsors/" />
             <Link className="btn btn--secondary" href="/causes/">
-              See the causes
+              See the Causes
             </Link>
           </div>
         </div>
@@ -62,8 +62,12 @@ export default function Home() {
       <section className="section section--screen" id="causes" aria-labelledby="causes-title">
         <div className="wrap">
           <div className="section__head">
-            <h2 id="causes-title">Three Guelph causes</h2>
-            <p className="lead">Funds raised at the gala will support three local organizations serving children, youth and sport.</p>
+            <h2 id="causes-title">
+              {countWord(c.causes.length).replace(/^./, (x) => x.toUpperCase())} Local Causes
+            </h2>
+            <p className="lead">
+              Funds raised at the gala will support {countWord(c.causes.length)} local organizations serving children, youth, education and sport.
+            </p>
           </div>
           <CauseList headingLevel={3} />
         </div>
@@ -137,9 +141,9 @@ export default function Home() {
             {!c.sponsorship.contactEmail.trim() && <p className="btn-row__note">Sponsorship contact details are coming soon.</p>}
             {c.sponsorship.contactPhone.trim() && (
               <p className="btn-row__note">
-                Or call the sales team at{" "}
+                Or call the director at{" "}
                 <a className="link" href={telHref(c.sponsorship.contactPhone)}>
-                  {c.sponsorship.contactPhone}
+                  {phoneText(c.sponsorship.contactPhone)}
                 </a>
                 .
               </p>

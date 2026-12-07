@@ -163,6 +163,8 @@ test("hidden pages are left out of the nav", () => {
 
 test("a missing time reads as null (shown as 'Announced soon')", () => {
   const c = clone();
+  c.event.startTime = null;
+  c.event.endTime = null;
   assert.equal(timeLine(parsed(c)), null);
   c.event.startTime = "18:00";
   c.event.endTime = "22:30";

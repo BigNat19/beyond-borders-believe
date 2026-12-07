@@ -4,8 +4,8 @@
     "name": "Beyond Borders Believe",
     "fullTitle": "Beyond Borders Believe Charity Gala 2027",
     "date": "2027-01-16",
-    "startTime": null,
-    "endTime": null,
+    "startTime": "17:45",
+    "endTime": "22:00",
     "venue": "River Run Centre",
     "venueArea": "35 Woolwich Street, Guelph, ON N1H 3V1",
     "directionsUrl": "https://maps.google.com/?q=River+Run+Centre,+35+Woolwich+Street,+Guelph,+ON+N1H+3V1",
@@ -26,7 +26,7 @@
     },
     "alt": "Beyond Borders students seated along a stone ledge in a Downtown plaza, listening to a speaker.",
     "headline": "A student charity gala in Guelph",
-    "subline": "An evening of philanthropy, planned and led by 60 Grade 12 students in the Beyond Borders program, in support of three Guelph charitable organizations.",
+    "subline": "An evening of philanthropy, planned and led by 60 Grade 12 students in the Beyond Borders program, in support of four local charitable organizations.",
     "needsReview": true
   },
   "causes": [
@@ -49,6 +49,13 @@
       "name": "Guelph Wish Fund",
       "description": "Grants wishes and provides support to children under the age of 19 in Guelph and Wellington County who are living with a significant illness, a life-altering injury, or a rare and debilitating syndrome.",
       "url": "https://www.kidswishfund.com/",
+      "needsReview": false
+    },
+    {
+      "id": "learning-foundation",
+      "name": "Upper Grand Learning Foundation",
+      "description": "A registered charity supporting students in Upper Grand District School Board schools since 1994. Its Free to Achieve fund provides essentials such as winter coats, boots, eyeglasses and hot lunch programs, and it also operates scholarship and school funds.",
+      "url": "https://www.ugdsb.ca/page/upper-grand-learning-foundation",
       "needsReview": false
     }
   ],
@@ -465,7 +472,7 @@
     },
     {
       "q": "When and where is Believe?",
-      "a": "Believe takes place on Saturday, January 16, 2027, at the River Run Centre, 35 Woolwich Street, in Downtown Guelph. Event times will be announced soon.",
+      "a": "Believe takes place on Saturday, January 16, 2027, from 5:45 p.m. to 10 p.m. at the River Run Centre, 35 Woolwich Street, in Downtown Guelph.",
       "link": {
         "href": "/info/",
         "label": "Event info"
@@ -473,10 +480,10 @@
     },
     {
       "q": "Where does the money go?",
-      "a": "This year's class has selected three Guelph organizations: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, and the Guelph Wish Fund.",
+      "a": "This year's class has selected four local organizations: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, the Guelph Wish Fund, and the Upper Grand Learning Foundation.",
       "link": {
         "href": "/causes/",
-        "label": "About the three causes"
+        "label": "About the four Causes"
       }
     },
     {
@@ -501,7 +508,7 @@
     },
     {
       "q": "How can my business sponsor Believe?",
-      "a": "Select a sponsorship level on the Sponsors page and submit the short inquiry form, or contact the sales team directly at 519-731-5239.",
+      "a": "Select a sponsorship level on the Sponsors page and submit the short inquiry form, or call the director at (519) 731-5239.",
       "link": {
         "href": "/sponsors/#sponsor-form",
         "label": "Send a sponsor inquiry"

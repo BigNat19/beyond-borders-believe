@@ -165,7 +165,7 @@ export function SponsorForm({
       const ok = forminit ? res.ok && typeof data.submission?.hashId === "string" : res.ok && String(data.success) === "true";
       if (!ok) {
         if (forminit) console.error("Forminit:", data); // never shown to the visitor
-        const generic = "Your inquiry could not be sent. Please try again, or contact the sales team by phone.";
+        const generic = "Your inquiry could not be sent. Please try again, or call the director.";
         fail(
           forminit
             ? data.error === "TOO_MANY_REQUESTS"
@@ -179,7 +179,7 @@ export function SponsorForm({
         );
       }
     } catch {
-      fail("Your inquiry could not be sent because of a connection problem. Please try again, or contact the sales team by phone.");
+      fail("Your inquiry could not be sent because of a connection problem. Please try again, or call the director.");
     }
   }
 

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { CauseList } from "@/components/CauseList";
 import { SponsorButton } from "@/components/SponsorButton";
-import { getContent } from "@/lib/content";
+import { getContent, countWord } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "The causes",
-  description: "The three Guelph organizations the Beyond Borders Believe charity gala raises money for.",
+  title: "The Causes",
+  description: "The local organizations the Beyond Borders Believe charity gala raises money for.",
 };
 
 export default function Causes() {
@@ -13,9 +13,9 @@ export default function Causes() {
   return (
     <>
       <section className="wrap page-head" aria-labelledby="causes-title">
-        <h1 id="causes-title">The causes</h1>
+        <h1 id="causes-title">The Causes</h1>
         <p className="lead">
-          {c.event.name} is raising funds for {c.causes.length === 3 ? "three" : c.causes.length} Guelph organizations. Each name links to
+          {c.event.name} is raising funds for {countWord(c.causes.length)} local organizations. Each name links to
           the organization&apos;s website.
         </p>
       </section>

@@ -27,7 +27,7 @@ const text = localFont({
 
 export function generateMetadata(): Metadata {
   const c = getContent();
-  const description = `${c.event.fullTitle}: a student-run charity gala on ${new Date(c.event.date + "T12:00:00Z").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })} at the ${c.event.venue} in Guelph, raising money for three local causes.`;
+  const description = `${c.event.fullTitle}: a student-run charity gala on ${new Date(c.event.date + "T12:00:00Z").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })} at the ${c.event.venue} in Guelph, raising money for ${c.causes.length} local causes.`;
   return {
     metadataBase: new URL(SITE_ORIGIN + BASE_PATH + "/"),
     title: { default: `${c.event.name}: student charity gala in Guelph`, template: `%s · ${c.event.name}` },

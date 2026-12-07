@@ -590,6 +590,8 @@ html.m-enter:not(.m-entered) [data-fill] {
   gap: var(--s-5);
 }
 .cause-cards > li { display: flex; }
+/* four causes sit two by two instead of leaving one alone on a second row */
+@media (min-width: 960px) { .cause-cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cause-cards > li > .spot { flex: 1; }
 .cause-card { display: flex; flex-direction: column; gap: var(--s-4); height: 100%; padding: clamp(22px, 2.2vw, 32px); }
 .cause-card__name {

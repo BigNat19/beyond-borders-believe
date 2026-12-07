@@ -1,4 +1,4 @@
-import { getContent, sponsorHref, telHref } from "@/lib/content";
+import { getContent, sponsorHref, telHref, phoneText } from "@/lib/content";
 import { ArrowRight } from "./icons";
 import { SponsorLink } from "./SponsorLink";
 
@@ -41,7 +41,7 @@ export function SponsorContact() {
           </a>
           {phone && (
             <a className="link link--tap" href={telHref(phone)}>
-              {phone}
+              Call the director at {phoneText(phone)}
             </a>
           )}
         </p>

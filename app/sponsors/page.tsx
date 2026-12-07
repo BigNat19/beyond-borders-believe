@@ -3,7 +3,7 @@ import { SponsorForm } from "@/components/SponsorForm";
 import { SponsorTiers, type TierView } from "@/components/SponsorTiers";
 import type { SpotId } from "@/components/VenueMap";
 import { asset } from "@/lib/asset";
-import { formEndpoint, getContent, money, perksOf, telHref } from "@/lib/content";
+import { formEndpoint, getContent, money, perksOf, phoneText, telHref } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -52,7 +52,7 @@ export default function Sponsors() {
               <div className="sponsor-form__call">
                 <p>Prefer to speak with someone directly?</p>
                 <a className="link link--tap sponsor-form__phone" href={telHref(phone)}>
-                  Call the sales team at {phone}
+                  Call the director at {phoneText(phone)}
                 </a>
               </div>
             )}
@@ -60,7 +60,7 @@ export default function Sponsors() {
           {endpoint ? (
             <SponsorForm endpoint={endpoint} tiers={sorted.map((t) => ({ id: t.id, name: t.name }))} subject="Sponsor inquiry" mailTo={sponsorship.contactEmail.trim() || undefined} />
           ) : (
-            <p className="note">The sponsor form isn&apos;t connected yet.{phone ? " Please call the sales team." : ""}</p>
+            <p className="note">The sponsor form isn&apos;t connected yet.{phone ? " Please call the director." : ""}</p>
           )}
         </div>
       </section>
