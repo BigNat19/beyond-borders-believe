@@ -82,12 +82,24 @@ export function SponsorForm({
     const tierName = tiers.find((t) => t.id === sent.tier)?.name ?? "Not sure yet";
     // Forminit stores only fields named fi-<type>-<name>; FormSubmit takes plain names
     const forminit = new URL(endpoint).hostname.endsWith("forminit.com");
+    // Forminit rules: sender names allow only letters, digits, spaces and - . _ ' (curly
+    // apostrophes straightened); phone numbers must be international, so North American
+    // numbers get +1 and anything else is kept as plain text instead of being rejected.
+    const cleanName = sent.name.trim().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N} .'_-]/gu, " ").replace(/\s+/g, " ").trim();
+    const digits = sent.phone.replace(/\D/g, "");
+    const intl = sent.phone.trim().startsWith("+")
+      ? `+${digits}`
+      : digits.length === 10
+        ? `+1${digits}`
+        : digits.length === 11 && digits.startsWith("1")
+          ? `+${digits}`
+          : "";
     const body = forminit
       ? new URLSearchParams({
-          "fi-sender-fullName": sent.name.trim(),
-          "fi-sender-company": sent.company.trim(),
+          "fi-sender-fullName": cleanName || sent.name.trim(),
           "fi-sender-email": sent.email.trim(),
-          ...(sent.phone.trim() ? { "fi-sender-phone": sent.phone.trim() } : {}),
+          ...(intl ? { "fi-sender-phone": intl } : sent.phone.trim() ? { "fi-text-phone": sent.phone.trim() } : {}),
+          "fi-text-company": sent.company.trim(),
           "fi-text-tier": tierName,
           "fi-text-message": sent.message.trim() || "No message",
         })
@@ -103,7 +115,7 @@ export function SponsorForm({
       _captcha: "false",
     });
     // The button turns into a drawn checkmark and holds for 2 seconds, then the thank-you shows.
-    // The send starts right away and finishes in the background (FormSubmit can take 15-30 s).
+    // The send starts right away and finishes in the background (FormSubmit could take 15-30 s).
     setStatus("checking");
     setNote("Sending…");
     let failed: string | null = null;
@@ -143,9 +155,28 @@ export function SponsorForm({
     try {
       // form-encoded with only safelisted headers = no CORS preflight
       const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true });
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-      if (!(res.ok && String(data.success) === "true")) {
-        fail(data.message ? `Your inquiry could not be sent: ${data.message}` : "Your inquiry could not be sent. Please try again, or contact the sales team by phone.");
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: string | boolean;
+        message?: string;
+        error?: string;
+        fieldName?: string;
+        submission?: { hashId?: string };
+      };
+      const ok = forminit ? res.ok && typeof data.submission?.hashId === "string" : res.ok && String(data.success) === "true";
+      if (!ok) {
+        if (forminit) console.error("Forminit:", data); // never shown to the visitor
+        const generic = "Your inquiry could not be sent. Please try again, or contact the sales team by phone.";
+        fail(
+          forminit
+            ? data.error === "TOO_MANY_REQUESTS"
+              ? "Too many inquiries were sent in a short time. Please wait a moment, then try again."
+              : /email/i.test(data.fieldName ?? data.message ?? "")
+                ? "Please check the email address and try again."
+                : generic
+            : data.message
+              ? `Your inquiry could not be sent: ${data.message}`
+              : generic,
+        );
       }
     } catch {
       fail("Your inquiry could not be sent because of a connection problem. Please try again, or contact the sales team by phone.");
