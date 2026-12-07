@@ -197,6 +197,32 @@ export const siteSchema = z.strictObject({
       raised: dollars,
     }),
   }),
+  // "Past galas" page: one row per earlier gala, each class's one word. Figures only as reported.
+  galas: z.strictObject({
+    visible: flag,
+    needsReview,
+    items: z.array(
+      z.strictObject({
+        year: z.number(e("must be a year, like 2026")).int().min(2012).max(2100),
+        word: text("Evolve").min(1, "can't be empty"),
+        when: text("January 17, 2026").min(1, "can't be empty"),
+        where: text("River Run Centre").min(1, "can't be empty"),
+        // null = no total was published
+        raised: dollars.nullable(),
+        approx: flag.default(false),
+        format: text("Streamed online").optional(),
+        causes: z.array(text("Guelph Wish Fund").min(1)),
+        sources: z.array(text("Wellington Advertiser").min(1)).default([]),
+      }),
+    ),
+  }),
+  faq: z.array(
+    z.strictObject({
+      q: text("Who runs the gala?").min(1, "can't be empty"),
+      a: text("The Grade 12 class plans and runs it.").min(1, "can't be empty"),
+      link: z.strictObject({ href: text("/sponsors/").min(1), label: text("See the sponsor tiers").min(1) }).optional(),
+    }),
+  ),
   footer: z.strictObject({
     instagram: webUrl,
     instagramHandle: text("@beyond.borders"),
@@ -249,6 +275,12 @@ function crossChecks(c: SiteContent): string[] {
   c.sponsors.forEach((s, i) => {
     if (!tierIds.has(s.tierId))
       out.push(`sponsors[${i}].tierId: "${s.tierId}" isn't a tier; use one of ${[...tierIds].map((t) => `"${t}"`).join(", ")}`);
+  });
+  const years = new Set<number>();
+  c.galas.items.forEach((g, i) => {
+    if (years.has(g.year)) out.push(`galas.items[${i}].year: ${g.year} is listed twice`);
+    years.add(g.year);
+    if (g.raised === null && g.approx) out.push(`galas.items[${i}].approx: there's no total to be approximate; set approx to false or add the total`);
   });
   if (c.event.endTime && !c.event.startTime) out.push("event.endTime: set event.startTime too, or set both to null");
   return out;

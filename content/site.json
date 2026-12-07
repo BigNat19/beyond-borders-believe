@@ -33,9 +33,9 @@
     {
       "id": "nash-dunlop",
       "name": "Nash Dunlop Community Fund",
-      "description": "Held at the Guelph Community Foundation and created in memory of Nash Dunlop, the fund supports community building through sport, school spirit through high-school athletics, inclusive boys' and girls' youth basketball, and the recognition of student athletes.",
+      "description": "Created in memory of Nash Dunlop, a kind, funny and gifted 16-year-old athlete who passed away suddenly on September 19, 2026. Nash loved basketball and was known for his competitive spirit and his commitment to his teammates. The fund keeps basketball and youth sport thriving in Guelph, as a pillar of strength in the community.",
       "url": "https://guelphcf.ca/nash-dunlop-community-fund/",
-      "needsReview": true
+      "needsReview": false
     },
     {
       "id": "childrens-foundation",
@@ -284,6 +284,237 @@
       "raised": 255000
     }
   },
+  "galas": {
+    "visible": true,
+    "needsReview": true,
+    "items": [
+      {
+        "year": 2026,
+        "word": "Evolve",
+        "when": "January 17, 2026",
+        "where": "River Run Centre",
+        "raised": 255000,
+        "approx": false,
+        "causes": [
+          "Team Addy",
+          "Guelph Wish Fund",
+          "Children's Foundation of Guelph and Wellington",
+          "UGDSB experiential learning"
+        ],
+        "sources": [
+          "UGDSB",
+          "Wellington Advertiser"
+        ]
+      },
+      {
+        "year": 2025,
+        "word": "Redefine",
+        "when": "January 18, 2025",
+        "where": "River Run Centre",
+        "raised": 164000,
+        "approx": false,
+        "causes": [
+          "Children's Foundation of Guelph and Wellington",
+          "Make Your Mark Foundation",
+          "The Beyond Borders program"
+        ],
+        "sources": []
+      },
+      {
+        "year": 2024,
+        "word": "Inspire",
+        "when": "January 20, 2024",
+        "where": "River Run Centre",
+        "raised": 133000,
+        "approx": true,
+        "format": "Sold out",
+        "causes": [
+          "Guelph General Hospital",
+          "Doctors Without Borders",
+          "The Beyond Borders program"
+        ],
+        "sources": [
+          "Wellington Advertiser",
+          "UGDSB"
+        ]
+      },
+      {
+        "year": 2023,
+        "word": "Imagine",
+        "when": "January 21, 2023",
+        "where": "River Run Centre",
+        "raised": 121000,
+        "approx": true,
+        "causes": [
+          "Guelph General Hospital Foundation",
+          "Children's Foundation of Guelph and Wellington",
+          "David Suzuki Foundation",
+          "Make Your Mark Foundation"
+        ],
+        "sources": [
+          "Wellington Advertiser",
+          "GuelphToday"
+        ]
+      },
+      {
+        "year": 2022,
+        "word": "Envision",
+        "when": "June 10 to 12, 2022",
+        "where": "Strom's Farm and Bakery, with golf at Hidden Lakes",
+        "raised": 40000,
+        "approx": false,
+        "format": "Held outdoors during COVID-19",
+        "causes": [
+          "Guelph General Hospital",
+          "David Suzuki Foundation",
+          "Doctors Without Borders"
+        ],
+        "sources": [
+          "UGDSB"
+        ]
+      },
+      {
+        "year": 2021,
+        "word": "Elevate",
+        "when": "June 24, 2021",
+        "where": "Online",
+        "raised": 30000,
+        "approx": false,
+        "format": "Streamed online during COVID-19",
+        "causes": [
+          "Doctors Without Borders",
+          "McMaster Children's Hospital",
+          "Guelph General Hospital"
+        ],
+        "sources": [
+          "Wellington Advertiser",
+          "UGDSB"
+        ]
+      },
+      {
+        "year": 2020,
+        "word": "Illuminate",
+        "when": "January 18, 2020",
+        "where": "River Run Centre",
+        "raised": 114000,
+        "approx": true,
+        "causes": [
+          "Guelph General Hospital",
+          "Sinai Health twin-to-twin transfusion program",
+          "Nature Conservancy of Canada",
+          "Doctors Without Borders"
+        ],
+        "sources": [
+          "UGDSB"
+        ]
+      },
+      {
+        "year": 2019,
+        "word": "Kairos",
+        "when": "January 12, 2019",
+        "where": "River Run Centre",
+        "raised": null,
+        "approx": false,
+        "causes": [
+          "Guelph General Hospital",
+          "Mount Sinai twin-to-twin transfusion unit",
+          "Doctors Without Borders"
+        ],
+        "sources": [
+          "UGDSB"
+        ]
+      },
+      {
+        "year": 2018,
+        "word": "Ambition",
+        "when": "January 13, 2018",
+        "where": "River Run Centre",
+        "raised": null,
+        "approx": false,
+        "causes": [
+          "Mount Sinai twin-to-twin transfusion unit",
+          "SickKids",
+          "Syrian newcomer families"
+        ],
+        "sources": [
+          "UGDSB",
+          "Global News"
+        ]
+      },
+      {
+        "year": 2017,
+        "word": "Limitless",
+        "when": "January 14, 2017",
+        "where": "River Run Centre",
+        "raised": null,
+        "approx": false,
+        "causes": [
+          "Mount Sinai Hospital twin-to-twin transfusion program"
+        ],
+        "sources": [
+          "GuelphToday"
+        ]
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "What is Beyond Borders?",
+      "a": "A one-semester experiential-learning program for Grade 12 students at Centennial CVI in Guelph, part of the Upper Grand District School Board. Teacher Mike Parsons founded it in 2012, and more than 770 students have been through it since."
+    },
+    {
+      "q": "Who runs the gala?",
+      "a": "The students. Each Grade 12 class plans and runs its own gala, picks the one word it is built around, and chooses the causes it raises money for. The program's teachers guide them.",
+      "link": {
+        "href": "/team/",
+        "label": "Meet this year's class"
+      }
+    },
+    {
+      "q": "When and where is Believe?",
+      "a": "Saturday, January 16, 2027, at the River Run Centre on Woolwich Street in downtown Guelph. Times will be announced soon.",
+      "link": {
+        "href": "/info/",
+        "label": "Event info"
+      }
+    },
+    {
+      "q": "Where does the money go?",
+      "a": "This year's class chose three Guelph causes: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, and the Guelph Wish Fund.",
+      "link": {
+        "href": "/causes/",
+        "label": "About the three causes"
+      }
+    },
+    {
+      "q": "Which gala raised the most?",
+      "a": "Evolve, last year's gala, raised $255,000. Believe's goal is $300,000."
+    },
+    {
+      "q": "Why do some years have no total?",
+      "a": "We list a total only where one was published. For 2017 to 2019 we found the gala but not the amount raised, and for 2013 to 2016 we found no record at all. If you have those numbers, please tell the sales team."
+    },
+    {
+      "q": "Why don't the yearly totals add up to $1,199,052?",
+      "a": "$1,199,052 is everything Beyond Borders has raised since 2012. This page lists a yearly total only where one was published, and some of those are rounded, so the rest comes from the years without a published total."
+    },
+    {
+      "q": "Do sponsors get a tax receipt?",
+      "a": "Yes. Every sponsor tier, from Bronze at $1,000 to Spotlight at $10,000, includes a tax receipt.",
+      "link": {
+        "href": "/sponsors/",
+        "label": "See the sponsor tiers"
+      }
+    },
+    {
+      "q": "How can my business sponsor Believe?",
+      "a": "Pick a tier on the Sponsors page and send the short form there, or call the sales team at 519-731-5239.",
+      "link": {
+        "href": "/sponsors/#sponsor-form",
+        "label": "Send a sponsor inquiry"
+      }
+    }
+  ],
   "footer": {
     "instagram": "https://www.instagram.com/beyondbordersbelieve2027/",
     "instagramHandle": "@beyondbordersbelieve2027"

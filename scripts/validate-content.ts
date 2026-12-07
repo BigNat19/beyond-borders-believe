@@ -34,5 +34,6 @@ const review = [
   ...c.causes.filter((x) => x.needsReview).map((x) => `causes: ${x.id}`),
   ...c.sponsorship.tiers.filter((x) => x.needsReview).map((x) => `sponsorship.tiers: ${x.id}`),
   ...(c.team.needsReview ? ["team"] : []),
+  ...(c.galas.needsReview ? ["galas"] : []),
 ];
 console.log(`content/site.json is valid.${review.length ? ` Still marked needsReview: ${review.join(", ")}.` : ""}`);

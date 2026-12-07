@@ -17,6 +17,7 @@ if (!existsSync(out)) {
 const hidden = [
   ["entertainment", site.entertainment.visible],
   ["team", site.team.visible],
+  ["galas", site.galas.visible],
 ].filter(([, visible]) => !visible).map(([name]) => name);
 
 const removed = [];

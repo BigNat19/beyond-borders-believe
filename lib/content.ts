@@ -107,6 +107,7 @@ export function navItems(c: SiteContent): NavItem[] {
     { href: "/sponsors/", label: "Sponsors" },
     c.entertainment.visible && { href: "/entertainment/", label: "Entertainment" },
     c.team.visible && { href: "/team/", label: "Our Team" },
+    c.galas.visible && { href: "/galas/", label: "Past galas" },
     { href: "/results/", label: "Results" },
   ];
   return items.filter((i): i is NavItem => Boolean(i));

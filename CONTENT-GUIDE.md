@@ -180,6 +180,23 @@ The "This semester so far" carousel on the home page shows the photos in `galler
 - To reorder, move the lines. To remove one, delete its line (and the photo file, if you like).
 - Any size of photo works: the build makes web-sized copies. If the list is empty, the section is hidden.
 
+### Update the Past galas page and its questions
+
+The Past galas page ("One class, one word") lists each earlier gala from `galas.items`, newest first. This year's gala is added at the top automatically from `event` and `fundraising`.
+
+```json
+{ "year": 2026, "word": "Evolve", "when": "January 17, 2026", "where": "River Run Centre", "raised": 255000, "approx": false, "causes": ["Guelph Wish Fund"], "sources": ["UGDSB"] }
+```
+
+- `raised` is whole dollars with no `$` or commas. Use `null` when no total was published; the row then says "Total not published".
+- `approx: true` shows "About" in front of the total. Use it when the source said "about".
+- `format` (optional) adds a short note, like `"Sold out"` or `"Streamed online during COVID-19"`.
+- After this year's gala, add Believe as a new row at the top of `items` with its final total.
+- The figures came from last year's site and the news stories it cites, so `galas.needsReview` is `true` until a teacher confirms them. Set it to `false` once they have.
+- To hide the page, set `galas.visible` to `false`.
+
+The questions at the bottom come from `faq`. Each one has `q` (the question) and `a` (the answer), and can have a `link` with `href` and `label`. Questions show in the order they're listed.
+
 ### Rename the event
 
 Change the four name fields in `event`, and the site updates the title, menu, hero, footer wordmark and share tags everywhere:

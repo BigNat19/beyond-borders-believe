@@ -137,8 +137,7 @@ test("a perk on an unknown map spot fails", () => {
 
 test("a cause description shows only once approved", () => {
   const c = parsed(clone());
-  const nash = c.causes.find((x) => x.id === "nash-dunlop")!;
-  assert.equal(nash.needsReview, true);
+  const nash = { ...c.causes.find((x) => x.id === "nash-dunlop")!, needsReview: true };
   assert.equal(causeDescription(nash), null);
   assert.ok(causeDescription({ ...nash, needsReview: false }));
 });
@@ -168,4 +167,14 @@ test("the sponsor's box must be one of the 12 Main Stage boxes", () => {
   assert.deepEqual(problems(c), []);
   c.sponsorship.boxes = ["box 5"];
   assert.match(problems(c).join("\n"), /sponsorship\.boxes\[0\]: must be one of the Main Stage boxes/);
+});
+
+test("past galas: a year can't be listed twice, and a missing total can't be 'about'", () => {
+  const c = clone();
+  c.galas.items[1].year = c.galas.items[0].year;
+  assert.match(problems(c).join("\n"), /galas\.items\[1\]\.year: \d+ is listed twice/);
+  const d = clone();
+  const unknown = d.galas.items.find((g: { raised: number | null }) => g.raised === null);
+  unknown.approx = true;
+  assert.match(problems(d).join("\n"), /there's no total to be approximate/);
 });
