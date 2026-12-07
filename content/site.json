@@ -26,7 +26,7 @@
     },
     "alt": "Beyond Borders students seated along a stone ledge in a Downtown plaza, listening to a speaker.",
     "headline": "A student charity gala in Guelph",
-    "subline": "An evening of philanthropy, planned and run by 60 Grade 12 students in the Beyond Borders program, in support of three Guelph charitable organizations.",
+    "subline": "An evening of philanthropy, planned and led by 60 Grade 12 students in the Beyond Borders program, in support of three Guelph charitable organizations.",
     "needsReview": true
   },
   "causes": [
@@ -205,7 +205,7 @@
   "team": {
     "visible": true,
     "headline": "The students and teachers behind the evening.",
-    "intro": "Sponsoring Beyond Borders Believe directly supports this year's Grade 12 Beyond Borders class, the students responsible for planning and delivering every aspect of the evening, and the teachers who lead the program.",
+    "intro": "Sponsoring Beyond Borders Believe directly supports this year’s Grade 12 Beyond Borders class, the students responsible for planning and delivering every aspect of the evening, and the teachers who lead the program, while funding future classes and charities.",
     "photo": "/images/team.jpg",
     "photoAlt": "A large group of Beyond Borders students with adults, gathered for a photo in a stone-walled hall with tall arched windows.",
     "objectPosition": "50% 45%",
