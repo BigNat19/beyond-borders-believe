@@ -49,9 +49,9 @@ Find the `fundraising` section and change `raised` and `updatedAt`:
 },
 ```
 
-The gold pill in the menu, the bar on the home page and the Results page all update together. While `raised` is `0`, they say "Goal $300,000"; once it's more than 0, they say "$42,500 raised".
+The gold pill in the menu, the bar on the home page and the 2027 step of the Past galas page all update together. While `raised` is `0`, they say "Goal $300,000"; once it's more than 0, they say "$42,500 raised".
 
-**After the gala:** set `raised` to the final total, then set `"isComplete": true` inside the `event` section. The Results page switches to "The final total".
+**After the gala:** set `raised` to the final total, then set `"isComplete": true` inside the `event` section. The home page and Past galas page then show it as the final total.
 
 ### Add a sponsor
 

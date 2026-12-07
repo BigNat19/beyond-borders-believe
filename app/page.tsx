@@ -169,8 +169,8 @@ export default function Home() {
                 Last year, {program.lastYear.name} raised <span className="money">{money(program.lastYear.raised)}</span>
               </strong>{" "}
               at the {program.lastYear.venue}. This year&apos;s goal is <span className="money">{money(c.fundraising.goal)}</span>.{" "}
-              <Link className="link" href="/results/">
-                See fundraising results
+              <Link className="link" href="/galas/">
+                See every gala&apos;s total
               </Link>
             </p>
           </div>

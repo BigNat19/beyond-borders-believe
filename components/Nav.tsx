@@ -84,7 +84,7 @@ export function Nav({ items, brandPrefix, brandWord, pillLabel, sponsorAction, i
   }, [open, close]);
 
   const homeCurrent = isCurrent(pathname, "/");
-  const resultsCurrent = isCurrent(pathname, "/results/");
+  const galasCurrent = isCurrent(pathname, "/galas/");
 
   return (
     <>
@@ -119,9 +119,9 @@ export function Nav({ items, brandPrefix, brandWord, pillLabel, sponsorAction, i
           <div className="nav__end">
             <Link
               className="raised-pill money"
-              href="/results/"
-              aria-current={resultsCurrent ? "page" : undefined}
-              aria-label={`Results: ${pillLabel}`}
+              href="/galas/"
+              aria-current={galasCurrent ? "page" : undefined}
+              aria-label={`Fundraising: ${pillLabel}`}
             >
               {pillLabel}
             </Link>

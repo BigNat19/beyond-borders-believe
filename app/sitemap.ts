@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((p) => ({
     url: absolute(p),
     lastModified: c.fundraising.updatedAt,
-    changeFrequency: p === "/results/" ? "weekly" : "monthly",
+    changeFrequency: p === "/galas/" ? "weekly" : "monthly",
     priority: p === "/" ? 1 : 0.7,
   }));
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SponsorButton } from "@/components/SponsorButton";
+import { ScrollTotals, type TotalStep } from "@/components/ScrollTotals";
 import { getContent, longDate, money } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -8,18 +8,37 @@ export const metadata: Metadata = {
   description: "Every Beyond Borders class picks one word and builds a charity gala around it. Every word on record since 2017, what each gala raised and who it raised it for, with answers to common questions.",
 };
 
-// "One class, one word": each earlier gala as its word, set large, with what it raised shown on
-// the row (no tapping needed). A gold line under each word is drawn to scale against this year's
-// goal, so the longest line on the page is the one Believe is trying to reach. Totals appear only
-// where one was published; "about" figures say so. Content: galas and faq in content/site.json.
+// Totals by year as one gold bar that changes as you scroll, newest gala first (this year's at the
+// top), with the causes each year raised money for under the bar. Years with no published total
+// are listed after it, then the FAQ. Content: galas and faq in content/site.json.
 export default function Galas() {
   const c = getContent();
   const { event, fundraising, program, galas, faq } = c;
   const items = [...galas.items].sort((a, b) => b.year - a.year);
-  const scale = Math.max(fundraising.goal, ...items.map((g) => g.raised ?? 0));
-  const pct = (n: number) => `${Math.max(1.5, (n / scale) * 100).toFixed(2)}%`;
   const year = Number(event.date.slice(0, 4));
   const earliest = items.length ? Math.min(...items.map((g) => g.year)) : year;
+  const unknown = items.filter((g) => g.raised === null);
+  const steps: TotalStep[] = [
+    {
+      year,
+      word: event.word,
+      amount: fundraising.raised,
+      approx: false,
+      causes: c.causes.map((x) => x.name),
+      meta: `${longDate(event.date)} · ${event.venue}`,
+      current: true,
+    },
+    ...items
+      .filter((g) => g.raised !== null)
+      .map((g) => ({
+        year: g.year,
+        word: g.word,
+        amount: g.raised as number,
+        approx: g.approx,
+        causes: g.causes,
+        meta: [g.when, g.where, g.format].filter(Boolean).join(" · "),
+      })),
+  ];
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -38,89 +57,52 @@ export default function Galas() {
         </p>
       </section>
 
-      <section className="section words" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Every gala, newest first">
-        <ol className="wrap words__list">
-          {/* this year: the open row */}
-          <li className="word word--now">
-            <div className="word__top">
-              <p className="word__year">{year}</p>
-              <h2 className="word__word">{event.word}</h2>
-              <p className="word__money">
-                {fundraising.raised > 0 ? (
-                  <>
-                    <span className="money">{money(fundraising.raised)}</span> raised so far
-                  </>
-                ) : (
-                  <>
-                    Goal <span className="money">{money(fundraising.goal)}</span>
-                  </>
-                )}
-              </p>
-            </div>
-            <div className="word__line word__line--goal" aria-hidden="true">
-              <span style={{ width: fundraising.raised > 0 ? pct(fundraising.raised) : "0%" }} />
-            </div>
-            <p className="word__meta">
-              {longDate(event.date)} · {event.venue}
-            </p>
-            <p className="word__causes">For {c.causes.map((x) => x.name).join(", ")}.</p>
-            <div className="word__cta">
-              <SponsorButton />
-            </div>
-          </li>
-
-          {items.map((g) => (
-            <li key={g.year} className={`word${g.raised === null ? " word--unknown" : ""}`}>
-              <div className="word__top">
-                <p className="word__year">{g.year}</p>
-                <h2 className="word__word">{g.word}</h2>
-                <p className="word__money">
-                  {g.raised === null ? (
-                    "Total not published"
-                  ) : (
-                    <>
-                      {g.approx && "About "}
-                      <span className="money">{money(g.raised)}</span>
-                    </>
-                  )}
-                </p>
-              </div>
-              <div className="word__line" aria-hidden="true">
-                {g.raised !== null && <span style={{ width: pct(g.raised) }} />}
-              </div>
-              <p className="word__meta">
-                {g.when} · {g.where}
-                {g.format && <> · {g.format}</>}
-              </p>
-              {g.causes.length > 0 && <p className="word__causes">For {g.causes.join(", ")}.</p>}
-              {g.sources.length > 0 && <p className="word__source">As reported by {g.sources.join(" and ")}.</p>}
-            </li>
-          ))}
-
-          {earliest > program.founded + 1 && (
-            <li className="word word--gap">
-              <p className="word__year">
-                {program.founded + 1} to {earliest - 1}
-              </p>
-              <p className="word__gapnote">
-                We couldn&apos;t find a record of these galas. If you were in one of those classes, we&apos;d love to add your word:{" "}
-                {c.sponsorship.contactEmail ? (
-                  <a className="link" href={`mailto:${c.sponsorship.contactEmail}?subject=${encodeURIComponent("A Beyond Borders gala word")}`}>
-                    tell us
-                  </a>
-                ) : (
-                  "tell us"
-                )}
-                .
-              </p>
-            </li>
-          )}
-        </ol>
-        <p className="wrap words__key">
-          Each gold line is drawn to scale against this year&apos;s goal of <span className="money">{money(fundraising.goal)}</span>, the longest
-          line on the page.
-        </p>
+      <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Totals by year, newest first">
+        <ScrollTotals steps={steps} goal={fundraising.goal} sponsorHref="/sponsors/#sponsor-form" />
       </section>
+
+      {(unknown.length > 0 || earliest > program.founded + 1) && (
+        <section className="section" aria-labelledby="untotalled-title">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="untotalled-title">Years without a published total</h2>
+            </div>
+            <ol className="nototal">
+              {unknown.map((g) => (
+                <li key={g.year} className="nototal__item">
+                  <p className="nototal__year">{g.year}</p>
+                  <div>
+                    <h3 className="nototal__word">{g.word}</h3>
+                    <p className="nototal__meta">
+                      {g.when} · {g.where}
+                      {g.format && <> · {g.format}</>} · Total not published
+                    </p>
+                    {g.causes.length > 0 && <p className="nototal__causes">Raised money for {g.causes.join(", ")}.</p>}
+                  </div>
+                </li>
+              ))}
+              {earliest > program.founded + 1 && (
+                <li className="nototal__item">
+                  <p className="nototal__year">
+                    {program.founded + 1} to {earliest - 1}
+                  </p>
+                  <p className="nototal__causes">
+                    We couldn&apos;t find a record of these galas. If you were in one of those classes, we&apos;d love to add your word:{" "}
+                    {c.sponsorship.contactEmail ? (
+                      <a className="link" href={`mailto:${c.sponsorship.contactEmail}?subject=${encodeURIComponent("A Beyond Borders gala word")}`}>
+                        tell us
+                      </a>
+                    ) : (
+                      "tell us"
+                    )}
+                    .
+                  </p>
+                </li>
+              )}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {faq.length > 0 && (
         <section className="section" aria-labelledby="faq-title">

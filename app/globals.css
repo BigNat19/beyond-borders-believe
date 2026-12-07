@@ -1180,35 +1180,60 @@ a.spot:active { transform: scale(0.985); }
   .sform__send.is-checking .sform__check circle, .sform__send.is-checking .sform__check path { transition: none; }
 }
 
-/* ---------------------------------------------------------------- past galas: one class, one word */
-.words__list { list-style: none; margin: 0 auto; padding: 0; display: grid; }
-.word { padding-block: clamp(24px, 3.4vw, 40px); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); }
-.word:first-child { border-top: 0; }
-.word__top { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-5); }
-.word__year { color: var(--ivory-muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
-.word__word { font-family: var(--font-display); font-size: clamp(2.25rem, 5.6vw, 4.5rem); line-height: 1; font-weight: 500; letter-spacing: -0.01em; color: var(--ivory); overflow-wrap: anywhere; }
-.word__money { font-size: clamp(1.05rem, 1.6vw, 1.375rem); color: var(--ivory); text-align: right; white-space: nowrap; }
-.word__line { height: 3px; margin-left: calc(4.5rem + var(--s-5)); background: rgb(244 239 228 / 0.06); border-radius: 2px; overflow: hidden; }
-.word__line span { display: block; height: 100%; background: var(--gold); border-radius: 2px; }
-.word__meta, .word__causes, .word__source { margin-left: calc(4.5rem + var(--s-5)); max-width: 46rem; }
-.word__meta { color: var(--ivory); font-size: var(--t-small); margin-top: var(--s-2); }
-.word__causes { color: var(--ivory-muted); font-size: var(--t-small); line-height: 1.55; }
-.word__source { color: rgb(188 196 212 / 0.72); font-size: 0.8125rem; }
-.word--unknown .word__word { color: var(--ivory-muted); }
-.word--unknown .word__money { color: var(--ivory-muted); font-size: var(--t-small); }
-/* this year: the open row. Its line is the goal itself, drawn as an outline to fill in */
-.word--now .word__word { color: var(--gold-light); }
-.word__line--goal { background: transparent; box-shadow: inset 0 0 0 1px rgb(201 161 74 / 0.7); height: 5px; }
-.word__cta { margin: var(--s-4) 0 0 calc(4.5rem + var(--s-5)); }
-.word--gap { grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: var(--s-5); align-items: baseline; }
-.word__gapnote { color: var(--ivory-muted); max-width: 40rem; }
-.words__key { margin-top: var(--s-5); color: var(--ivory-muted); font-size: 0.8125rem; }
+/* ---------------------------------------------------------------- past galas: totals told by scroll */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.st { position: relative; }
+.st__panel {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: flex; align-items: center;
+  padding-top: calc(var(--nav-h) + var(--nav-top) + 8px);
+}
+.st__inner { display: grid; gap: var(--s-3); }
+.st__top { display: grid; gap: 4px; }
+.st__year { color: var(--ivory-muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.st__word { font-family: var(--font-display); font-size: clamp(2.75rem, 8vw, 6rem); line-height: 1; font-weight: 500; letter-spacing: -0.01em; color: var(--ivory); animation: st-in 420ms var(--ease-out) both; overflow-wrap: anywhere; }
+.st__word.is-now { color: var(--gold-light); }
+.st__amount { font-size: clamp(1.5rem, 3.4vw, 2.5rem); color: var(--ivory); font-variant-numeric: tabular-nums; }
+.st__of { color: var(--ivory-muted); font-size: 0.5em; }
+.st__bar { height: 14px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgb(201 161 74 / 0.7); overflow: hidden; }
+.st__bar span { display: block; height: 100%; background: var(--gold); border-radius: 7px; transition: width 600ms var(--ease-out); }
+.st__key { color: var(--ivory-muted); font-size: 0.8125rem; }
+.st__causes { margin-top: var(--s-3); display: grid; gap: var(--s-2); animation: st-in 420ms var(--ease-out) both; }
+.st__meta { color: var(--ivory); font-size: var(--t-small); }
+.st__label { color: var(--ivory-muted); font-size: 0.8125rem; }
+.st__causes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.st__causes li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: var(--t-small); color: var(--ivory); }
+.st__cta { justify-self: start; margin-top: var(--s-2); }
+.st__years { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.st__years button {
+  font: inherit; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--ivory-muted);
+  background: none; border: 1px solid transparent; border-radius: 999px; padding: 6px 10px; cursor: pointer;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.st__years button.is-on { color: var(--gold-light); border-color: rgb(201 161 74 / 0.6); }
+@media (hover: hover) { .st__years button:hover { color: var(--ivory); } }
+@keyframes st-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .st__word, .st__causes { animation: none; }
+  .st__bar span { transition: none; }
+}
 @media (max-width: 640px) {
-  .word__top { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-  .word__year { grid-column: 1 / -1; }
-  .word__line, .word__meta, .word__causes, .word__source, .word__cta { margin-left: 0; }
-  .word--gap { grid-template-columns: 1fr; }
-  .word__money { align-self: end; }
+  .st__inner { gap: var(--s-2); }
+  .st__bar { height: 10px; }
+  .st__causes li { font-size: 0.8125rem; padding: 5px 12px; }
+  .st__years { margin-top: var(--s-3); }
+}
+
+/* years with no published total, listed after the bar */
+.nototal { list-style: none; margin: 0; padding: 0; display: grid; }
+.nototal__item { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--s-5); padding-block: var(--s-4); border-top: 1px solid var(--line); align-items: baseline; }
+.nototal__item:last-child { border-bottom: 1px solid var(--line); }
+.nototal__year { color: var(--ivory-muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.nototal__word { font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 500; line-height: 1.05; color: var(--ivory); }
+.nototal__meta { color: var(--ivory); font-size: var(--t-small); margin-top: var(--s-2); }
+.nototal__causes { color: var(--ivory-muted); font-size: var(--t-small); line-height: 1.55; margin-top: 4px; max-width: 46rem; }
+@media (max-width: 640px) {
+  .nototal__item { grid-template-columns: 1fr; row-gap: 4px; }
 }
 
 /* FAQ: native details/summary, so it works with no JavaScript */
