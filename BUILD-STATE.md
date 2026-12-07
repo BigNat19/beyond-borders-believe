@@ -2,7 +2,7 @@
 
 Pick-up notes for whoever (or whichever session) continues this build. Keep it current.
 
-Live: https://bignat19.github.io/beyond-borders-believe/ · Repo: https://github.com/BigNat19/beyond-borders-believe
+Live: https://beyondbordersbelieve.ca/ (custom domain, GoDaddy DNS; the old github.io address redirects) · Repo: https://github.com/BigNat19/beyond-borders-believe
 
 ## Done
 - Next.js 16 static export (App Router, TypeScript, Tailwind v4) on GitHub Pages via Actions; base path from `actions/configure-pages`.

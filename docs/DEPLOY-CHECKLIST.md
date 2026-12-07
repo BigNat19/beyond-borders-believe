@@ -14,7 +14,7 @@ Every push to `main` builds and deploys automatically (`.github/workflows/deploy
 ## Deploy
 - [ ] Push to `main`; watch **Actions → Deploy to GitHub Pages** to a green tick
 - [ ] Open the live URL; confirm CSS, fonts and the hero photo load
-- [ ] `npm run crawl -- https://bignat19.github.io/beyond-borders-believe/` reports zero broken internal links or assets
+- [ ] `npm run crawl -- https://beyondbordersbelieve.ca/` reports zero broken internal links or assets
 - [ ] Click through: Home → Become a sponsor → /sponsors; nav pill → /results; mobile menu opens, Escape closes
 
 ## Post-deploy

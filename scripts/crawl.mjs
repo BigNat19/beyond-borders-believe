@@ -1,5 +1,5 @@
 // Crawls every internal page, link and asset from a start URL and lists anything that isn't 200.
-// Usage: node scripts/crawl.mjs https://bignat19.github.io/beyond-borders-believe/
+// Usage: node scripts/crawl.mjs https://beyondbordersbelieve.ca/
 // Exit code 1 when a broken internal link or asset is found. External links are listed, not crawled.
 const start = new URL(process.argv[2] || "http://127.0.0.1:4173/");
 const scope = start.origin + start.pathname.replace(/[^/]*$/, "");
