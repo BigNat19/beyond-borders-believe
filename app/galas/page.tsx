@@ -17,14 +17,12 @@ export default function Galas() {
   const items = [...galas.items].sort((a, b) => a.year - b.year);
   const year = Number(event.date.slice(0, 4));
   const earliest = items.length ? Math.min(...items.map((g) => g.year)) : year;
-  const unknown = items.filter((g) => g.raised === null);
   const steps: TotalStep[] = [
-    ...items
-      .filter((g) => g.raised !== null)
-      .map((g) => ({
+    ...items.map((g) => ({
         year: g.year,
         word: g.word,
-        amount: g.raised as number,
+        amount: g.raised ?? 0,
+        unpublished: g.raised === null,
         approx: g.approx,
         causes: g.causes,
         meta: [g.when, g.where, g.format].filter(Boolean).join(" · "),
@@ -51,58 +49,28 @@ export default function Galas() {
       <section className="wrap page-head" aria-labelledby="galas-title">
         <h1 id="galas-title">One class, one word</h1>
         <p className="lead">
-          Every Beyond Borders class picks one word and builds a charity gala around it. These are the words we could find, what each gala raised,
-          and who it raised it for. Together, Beyond Borders students have raised <span className="money">{money(program.totalRaised)}</span> since{" "}
-          {program.founded}.
+          Each Beyond Borders class selects one word and builds its charity gala around it. Below are the galas on record, the amount each
+          raised where it was published, and the organizations each one supported. Since {program.founded}, Beyond Borders students have raised{" "}
+          <span className="money">{money(program.totalRaised)}</span>.
+          {earliest > program.founded + 1 && (
+            <>
+              {" "}No records were found for the {program.founded + 1} to {earliest - 1} galas; if you have them,{" "}
+              {c.sponsorship.contactEmail ? (
+                <a className="link" href={`mailto:${c.sponsorship.contactEmail}?subject=${encodeURIComponent("A Beyond Borders gala record")}`}>
+                  please let us know
+                </a>
+              ) : (
+                "please let us know"
+              )}
+              .
+            </>
+          )}
         </p>
       </section>
 
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Totals by year, oldest first">
         <ScrollTotals steps={steps} goal={fundraising.goal} sponsorHref="/sponsors/#sponsor-form" />
       </section>
-
-      {(unknown.length > 0 || earliest > program.founded + 1) && (
-        <section className="section" aria-labelledby="untotalled-title">
-          <div className="wrap">
-            <div className="section__head">
-              <h2 id="untotalled-title">Years without a published total</h2>
-            </div>
-            <ol className="nototal">
-              {earliest > program.founded + 1 && (
-                <li className="nototal__item">
-                  <p className="nototal__year">
-                    {program.founded + 1} to {earliest - 1}
-                  </p>
-                  <p className="nototal__causes">
-                    We couldn&apos;t find a record of these galas. If you were in one of those classes, we&apos;d love to add your word:{" "}
-                    {c.sponsorship.contactEmail ? (
-                      <a className="link" href={`mailto:${c.sponsorship.contactEmail}?subject=${encodeURIComponent("A Beyond Borders gala word")}`}>
-                        tell us
-                      </a>
-                    ) : (
-                      "tell us"
-                    )}
-                    .
-                  </p>
-                </li>
-              )}
-              {unknown.map((g) => (
-                <li key={g.year} className="nototal__item">
-                  <p className="nototal__year">{g.year}</p>
-                  <div>
-                    <h3 className="nototal__word">{g.word}</h3>
-                    <p className="nototal__meta">
-                      {g.when} · {g.where}
-                      {g.format && <> · {g.format}</>} · Total not published
-                    </p>
-                    {g.causes.length > 0 && <p className="nototal__causes">Raised money for {g.causes.join(", ")}.</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
 
       {faq.length > 0 && (
         <section className="section" aria-labelledby="faq-title">

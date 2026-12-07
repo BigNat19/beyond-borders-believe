@@ -7,8 +7,8 @@
     "startTime": null,
     "endTime": null,
     "venue": "River Run Centre",
-    "venueArea": "Woolwich Street, downtown Guelph",
-    "directionsUrl": "https://maps.google.com/?q=River+Run+Centre,+Woolwich+Street,+Guelph",
+    "venueArea": "35 Woolwich Street, Guelph, ON N1H 3V1",
+    "directionsUrl": "https://maps.google.com/?q=River+Run+Centre,+35+Woolwich+Street,+Guelph,+ON+N1H+3V1",
     "programLines": [],
     "isComplete": false
   },
@@ -24,30 +24,30 @@
       "top": 0,
       "bottom": 14
     },
-    "alt": "Beyond Borders students seated along a stone ledge in a downtown plaza, listening to a speaker.",
+    "alt": "Beyond Borders students seated along a stone ledge in a Downtown plaza, listening to a speaker.",
     "headline": "A student charity gala in Guelph",
-    "subline": "One evening, planned and run by Grade 12 students in the Beyond Borders program, raising money for three Guelph causes.",
+    "subline": "An evening of philanthropy, planned and run by 60 Grade 12 students in the Beyond Borders program, in support of three Guelph charitable organizations.",
     "needsReview": true
   },
   "causes": [
     {
       "id": "nash-dunlop",
       "name": "Nash Dunlop Community Fund",
-      "description": "Created in memory of Nash Dunlop, a dear friend to many of our students, who passed away suddenly on September 19, 2026 at age 16. The fund supports young athletes and brings our community together through sport, so his passion and kindness keep reaching people.",
+      "description": "Created in memory of Nash Dunlop, a dear friend to many of our students, who passed away suddenly on September 19, 2026, at the age of 16. The fund supports young athletes and brings the community together through sport, ensuring that his passion and kindness continue to reach others.",
       "url": "https://guelphcf.ca/nash-dunlop-community-fund/",
       "needsReview": false
     },
     {
       "id": "childrens-foundation",
       "name": "Children's Foundation of Guelph and Wellington",
-      "description": "Connects children and youth with experiences and supports that build a sense of belonging and help them reach their full potential.",
+      "description": "Connects children and youth with the experiences and support that foster a sense of belonging and help them reach their full potential.",
       "url": "https://www.childrensfoundation.org/",
       "needsReview": false
     },
     {
       "id": "guelph-wish-fund",
       "name": "Guelph Wish Fund",
-      "description": "Grants wishes and support to children under 19 in Guelph and Wellington County who are living with a significant illness, a life-altering injury or a rare and debilitating syndrome.",
+      "description": "Grants wishes and provides support to children under the age of 19 in Guelph and Wellington County who are living with a significant illness, a life-altering injury, or a rare and debilitating syndrome.",
       "url": "https://www.kidswishfund.com/",
       "needsReview": false
     }
@@ -56,6 +56,7 @@
     "contactEmail": "beyondbordersales@gmail.com",
     "contactPhone": "519-731-5239",
     "formEmail": "beyondbordersales@gmail.com",
+    "formId": "",
     "emailSubject": "Sponsoring Beyond Borders Believe",
     "boxes": [],
     "perks": [
@@ -73,11 +74,6 @@
         "id": "social",
         "label": "Social media recognition",
         "spot": "online-social"
-      },
-      {
-        "id": "featured-social",
-        "label": "Featured social media placement and recognition",
-        "spot": "online-featured"
       },
       {
         "id": "featured-posts",
@@ -169,7 +165,6 @@
           "tax-receipt",
           "plaque",
           "social",
-          "featured-social",
           "slideshow",
           "sponsor-banner",
           "main-hall-banner",
@@ -187,7 +182,6 @@
           "tax-receipt",
           "plaque",
           "social",
-          "featured-social",
           "featured-posts",
           "slideshow",
           "sponsor-banner",
@@ -210,8 +204,8 @@
   },
   "team": {
     "visible": true,
-    "headline": "The students and teachers putting on the night.",
-    "intro": "When you sponsor Beyond Borders Believe, you back this year's Grade 12 Beyond Borders class: the students planning and running every part of the night, and the teachers who lead the program.",
+    "headline": "The students and teachers behind the evening.",
+    "intro": "Sponsoring Beyond Borders Believe directly supports this year's Grade 12 Beyond Borders class, the students responsible for planning and delivering every aspect of the evening, and the teachers who lead the program.",
     "photo": "/images/team.jpg",
     "photoAlt": "A large group of Beyond Borders students with adults, gathered for a photo in a stone-walled hall with tall arched windows.",
     "objectPosition": "50% 45%",
@@ -227,7 +221,7 @@
     {
       "id": "ottawa-sign",
       "src": "/images/semester/ottawa-sign.jpg",
-      "alt": "The class gathered at night around the large lit-up OTTAWA letters in a downtown square."
+      "alt": "The class gathered at night around the large lit-up OTTAWA letters in a Downtown square."
     },
     {
       "id": "ballpark",
@@ -273,7 +267,6 @@
   "program": {
     "founded": 2012,
     "founder": "Mike Parsons",
-    "school": "Centennial CVI",
     "board": "Upper Grand District School Board",
     "alumni": "770+",
     "totalRaised": 1199052,
@@ -460,11 +453,11 @@
   "faq": [
     {
       "q": "What is Beyond Borders?",
-      "a": "A one-semester experiential-learning program for Grade 12 students at Centennial CVI in Guelph, part of the Upper Grand District School Board. Teacher Mike Parsons founded it in 2012, and more than 770 students have been through it since."
+      "a": "Beyond Borders is a one-semester experiential-learning program for Grade 12 students in the Upper Grand District School Board. It was founded in 2012 by teacher Mike Parsons, and more than 770 students have completed the program since."
     },
     {
       "q": "Who runs the gala?",
-      "a": "The students. Each Grade 12 class plans and runs its own gala, picks the one word it is built around, and chooses the causes it raises money for. The program's teachers guide them.",
+      "a": "The gala is planned and run entirely by students. Each Grade 12 class organizes its own gala, selects the word that defines it, and chooses the causes it supports, with guidance from the program's teachers.",
       "link": {
         "href": "/team/",
         "label": "Meet this year's class"
@@ -472,7 +465,7 @@
     },
     {
       "q": "When and where is Believe?",
-      "a": "Saturday, January 16, 2027, at the River Run Centre on Woolwich Street in downtown Guelph. Times will be announced soon.",
+      "a": "Believe takes place on Saturday, January 16, 2027, at the River Run Centre, 35 Woolwich Street, in Downtown Guelph. Event times will be announced soon.",
       "link": {
         "href": "/info/",
         "label": "Event info"
@@ -480,7 +473,7 @@
     },
     {
       "q": "Where does the money go?",
-      "a": "This year's class chose three Guelph causes: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, and the Guelph Wish Fund.",
+      "a": "This year's class has selected three Guelph organizations: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, and the Guelph Wish Fund.",
       "link": {
         "href": "/causes/",
         "label": "About the three causes"
@@ -488,19 +481,19 @@
     },
     {
       "q": "Which gala raised the most?",
-      "a": "Evolve, last year's gala, raised $255,000. Believe's goal is $300,000."
+      "a": "Evolve, last year's gala, raised $255,000, the highest total on record. Believe has set a goal of $300,000."
     },
     {
       "q": "Why do some years have no total?",
-      "a": "We list a total only where one was published. For 2017 to 2019 we found the gala but not the amount raised, and for 2013 to 2016 we found no record at all. If you have those numbers, please tell the sales team."
+      "a": "Totals are listed only where an amount was published. For 2017 to 2019, records of each gala exist but the amount raised was not published, and no records were found for 2013 to 2016. If you have this information, please contact the sales team."
     },
     {
       "q": "Why don't the yearly totals add up to $1,199,052?",
-      "a": "$1,199,052 is everything Beyond Borders has raised since 2012. This page lists a yearly total only where one was published, and some of those are rounded, so the rest comes from the years without a published total."
+      "a": "$1,199,052 is the total raised by Beyond Borders since 2012. Yearly totals appear on this page only where they were published, and some are rounded; the balance was raised in years without a published total."
     },
     {
       "q": "Do sponsors get a tax receipt?",
-      "a": "Yes. Every sponsor tier, from Bronze at $1,000 to Spotlight at $10,000, includes a tax receipt.",
+      "a": "Yes. Every sponsorship level, from Bronze at $1,000 to Spotlight at $10,000, includes a tax receipt.",
       "link": {
         "href": "/sponsors/",
         "label": "See the sponsor tiers"
@@ -508,7 +501,7 @@
     },
     {
       "q": "How can my business sponsor Believe?",
-      "a": "Pick a tier on the Sponsors page and send the short form there, or call the sales team at 519-731-5239.",
+      "a": "Select a sponsorship level on the Sponsors page and submit the short inquiry form, or contact the sales team directly at 519-731-5239.",
       "link": {
         "href": "/sponsors/#sponsor-form",
         "label": "Send a sponsor inquiry"

@@ -70,17 +70,20 @@ The sponsor wall on the Sponsors page appears as soon as there's at least one sp
 
 ### Change where sponsor inquiries go
 
-Every "Become a sponsor" button leads to the form at the bottom of the Sponsors page. Each inquiry is emailed to the address in `formEmail`:
+Every "Become a sponsor" button leads to the form at the bottom of the Sponsors page. Inquiries go through **Forminit** (forminit.com) once `formId` is filled in:
 
 ```json
 "sponsorship": {
   "contactEmail": "beyondbordersales@gmail.com",
   "contactPhone": "519-731-5239",
   "formEmail": "beyondbordersales@gmail.com",
+  "formId": "your-forminit-form-id",
 ```
 
-- **The first time** a new address receives an inquiry, it gets an email from FormSubmit with an **Activate Form** button. Click it once; every inquiry after that arrives as a normal email (subject "Sponsor inquiry: <business> (<tier>)", with the name, business, email, phone, tier and message in a table). Replying to it replies to the sponsor.
-- To keep the address out of the page's code, FormSubmit's activation email also gives a random alias (a long string of letters and numbers). You can put that alias in `formEmail` instead of the address.
+- **Set up Forminit once:** sign up at forminit.com with the sales email (on the free plan, notification emails go to the account's own address). Create a form, set it to **Public** mode in Form Settings, then in **Workflow** add **Send email notification** and click **Publish**. Copy the **Form ID** into `formId`.
+- Every inquiry is saved in the Forminit dashboard and emailed to the sales inbox with the name, business, email, phone, tier of interest and message. Free plan: 100 inquiries a month.
+- While `formId` is `""`, the form falls back to FormSubmit, which sends to `formEmail` (its first inquiry asks that inbox to click **Activate Form** once).
+- If sending ever fails, the form offers the visitor a link that opens their own email app with the inquiry already written to `contactEmail`.
 - `contactPhone` shows beside the form ("Call the sales team at …") and under the tiers on the home page. Tapping it on a phone starts a call. Set it to `""` to hide it.
 
 ### Change the sponsor tiers and perks

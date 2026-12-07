@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Sponsors() {
   const c = getContent();
-  const { sponsorship, sponsors, pastSupporters, program } = c;
+  const { sponsorship, sponsors, pastSupporters } = c;
   const tiersDesc = [...sponsorship.tiers].sort((a, b) => b.amount - a.amount);
   const sorted = [...sponsorship.tiers].sort((a, b) => a.amount - b.amount);
   const steps = sorted.length - 1 || 1;
@@ -32,8 +32,8 @@ export default function Sponsors() {
       <section className="wrap page-head" aria-labelledby="sponsors-title">
         <h1 id="sponsors-title">Sponsor the gala</h1>
         <p className="lead">
-          Local businesses make the night possible. Last year&apos;s gala, {program.lastYear.name}, raised{" "}
-          <span className="money">{money(program.lastYear.raised)}</span> for the community. Choose the tier that fits your business.
+          The generosity of local businesses makes this evening possible. Please review the sponsorship levels below and select the one that
+          best suits your business.
         </p>
       </section>
 
@@ -47,10 +47,10 @@ export default function Sponsors() {
         <div className="wrap sponsor-form__grid">
           <div className="sponsor-form__intro">
             <h2 id="form-title">Become a sponsor</h2>
-            <p className="lead">Tell us about your business and the tier you have in mind. The Beyond Borders sales team will get back to you.</p>
+            <p className="lead">Share a few details about your business and the sponsorship level you are considering, and the Beyond Borders sales team will follow up with you.</p>
             {phone && (
               <div className="sponsor-form__call">
-                <p>Prefer to talk it through?</p>
+                <p>Prefer to speak with someone directly?</p>
                 <a className="link link--tap sponsor-form__phone" href={telHref(phone)}>
                   Call the sales team at {phone}
                 </a>
@@ -58,7 +58,7 @@ export default function Sponsors() {
             )}
           </div>
           {endpoint ? (
-            <SponsorForm endpoint={endpoint} tiers={sorted.map((t) => ({ id: t.id, name: t.name }))} subject="Sponsor inquiry" />
+            <SponsorForm endpoint={endpoint} tiers={sorted.map((t) => ({ id: t.id, name: t.name }))} subject="Sponsor inquiry" mailTo={sponsorship.contactEmail.trim() || undefined} />
           ) : (
             <p className="note">The sponsor form isn&apos;t connected yet.{phone ? " Please call the sales team." : ""}</p>
           )}

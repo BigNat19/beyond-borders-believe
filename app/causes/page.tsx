@@ -15,8 +15,8 @@ export default function Causes() {
       <section className="wrap page-head" aria-labelledby="causes-title">
         <h1 id="causes-title">The causes</h1>
         <p className="lead">
-          {c.event.name} raises money for {c.causes.length === 3 ? "three" : c.causes.length} Guelph organizations. Each name links to the
-          organization&apos;s own site.
+          {c.event.name} is raising funds for {c.causes.length === 3 ? "three" : c.causes.length} Guelph organizations. Each name links to
+          the organization&apos;s website.
         </p>
       </section>
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Causes">

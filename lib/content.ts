@@ -64,8 +64,11 @@ export function sponsorHref(_c?: SiteContent): { href: string; external: boolean
   return { href: "/sponsors/#sponsor-form", external: false };
 }
 
-/** The address the sponsor form posts to (FormSubmit relays it to formEmail), or null when unset. */
+/** Where the sponsor form posts: Forminit when formId is set, otherwise FormSubmit (relays it to
+ *  formEmail), or null when neither is set. */
 export function formEndpoint(c: SiteContent): string | null {
+  const id = c.sponsorship.formId.trim();
+  if (id) return `https://forminit.com/f/${encodeURIComponent(id)}`;
   const to = c.sponsorship.formEmail.trim();
   return to ? `https://formsubmit.co/ajax/${encodeURIComponent(to)}` : null;
 }

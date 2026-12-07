@@ -47,7 +47,7 @@ export function ProgressBar({ large = false, animate = false }: { large?: boolea
       <p className="progress__note">
         {p.started
           ? `Last year's gala, ${c.program.lastYear.name}, raised ${money(c.program.lastYear.raised)}.`
-          : `Last year's gala, ${c.program.lastYear.name}, raised ${money(c.program.lastYear.raised)}. This year starts here.`}
+          : `Last year's gala, ${c.program.lastYear.name}, raised ${money(c.program.lastYear.raised)}.`}
       </p>
     </div>
   );

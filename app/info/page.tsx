@@ -15,7 +15,7 @@ export default function Info() {
       <section className="wrap page-head" aria-labelledby="info-title">
         <h1 id="info-title">Event Info</h1>
         <p className="lead">
-          {event.fullTitle} takes place on <time dateTime={event.date}>{longDate(event.date)}</time> at the {event.venue} in downtown Guelph.
+          {event.fullTitle} will be held on <time dateTime={event.date}>{longDate(event.date)}</time> will take place at the {event.venue} in Downtown Guelph.
         </p>
       </section>
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Details">
@@ -56,7 +56,7 @@ export default function Info() {
                   </ul>
                 ) : (
                   <>
-                    What the evening includes will be posted here once the program is confirmed.
+                    Full program coming soon.
                   </>
                 )}
               </dd>

@@ -111,9 +111,17 @@ test("Become a sponsor goes to the sponsor form", () => {
 test("the form posts to FormSubmit for formEmail", () => {
   const c = clone();
   c.sponsorship.formEmail = "sales@example.ca";
+  c.sponsorship.formId = "";
   assert.equal(formEndpoint(parsed(c)), "https://formsubmit.co/ajax/sales%40example.ca");
   c.sponsorship.formEmail = "";
   assert.equal(formEndpoint(parsed(c)), null);
+});
+
+test("the form posts to Forminit when formId is set", () => {
+  const c = clone();
+  c.sponsorship.formEmail = "sales@example.ca";
+  c.sponsorship.formId = "abc123xyz";
+  assert.equal(formEndpoint(parsed(c)), "https://forminit.com/f/abc123xyz");
 });
 
 test("a tier pointing at a perk that doesn't exist fails", () => {

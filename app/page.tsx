@@ -63,7 +63,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section__head">
             <h2 id="causes-title">Three Guelph causes</h2>
-            <p className="lead">The money raised on the night goes to three local organizations working with children, youth and sport.</p>
+            <p className="lead">Funds raised at the gala will support three local organizations serving children, youth and sport.</p>
           </div>
           <CauseList headingLevel={3} />
         </div>
@@ -78,7 +78,7 @@ export default function Home() {
             </time>
           </h2>
           <p className="lead" style={{ marginTop: "var(--s-5)" }}>
-            Gala night at the {event.venue}, in downtown Guelph.
+            The gala will be held at the {event.venue} in Downtown Guelph.
           </p>
           <dl className="facts">
             <div>
@@ -108,7 +108,7 @@ export default function Home() {
                   </ul>
                 </dd>
               ) : (
-                <dd className="muted">A night produced by Grade 12 students. The program will be posted once it is confirmed.</dd>
+                <dd className="muted">Full program coming soon.</dd>
               )}
               <dd>
                 <Link className="link link--tap" href="/info/">
@@ -126,10 +126,9 @@ export default function Home() {
           <div className="section__head">
             <h2 id="tiers-title">Ways to sponsor the gala</h2>
             <p className="lead">
-              Four ways for a Guelph business to back the night, from <span className="money">{money(lowest)}</span> to{" "}
+              Four ways for businesses to give back. Sponsorship begins at <span className="money">{money(lowest)}</span> and extends to{" "}
               <span className="money">{money(top.amount)}</span>
-              {top.orMore ? " or more" : ""}. Last year&apos;s gala raised <span className="money">{money(program.lastYear.raised)}</span>, and
-              Beyond Borders has raised <span className="money">{money(program.totalRaised)}</span> since {program.founded}.
+              {top.orMore ? " or more" : ""}, and every level includes a tax receipt.
             </p>
           </div>
           <TierLadder linked />
@@ -156,13 +155,13 @@ export default function Home() {
             Who&apos;s behind the gala
           </h2>
           <p className="mo-wh__text" role="group">
-            Since {program.founded}, {program.alumni} Grade 12 students have come through Beyond Borders, and together they have raised{" "}
+            Since {program.founded}, {program.alumni} Grade 12 students have completed Beyond Borders, collectively raising{" "}
             <strong className="money">{money(program.totalRaised)}</strong> for the Guelph community.
           </p>
           <div className="statement__more">
             <p>
-              <strong>Beyond Borders</strong> is a one-semester experiential-learning program at {program.school}, part of the {program.board},
-              founded by teacher {program.founder}. Each class produces a charity gala as the capstone of its semester.
+              <strong>Beyond Borders</strong> is a one-semester experiential-learning program in the {program.board}, founded by teacher{" "}
+              {program.founder}. Each class produces a charity gala as the culminating project of its semester.
             </p>
             <p>
               <strong>

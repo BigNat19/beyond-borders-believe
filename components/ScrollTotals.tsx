@@ -18,6 +18,7 @@ export type TotalStep = {
   causes: string[];
   meta: string;
   current?: boolean; // this year's gala, still raising
+  unpublished?: boolean; // a gala on record whose total was never published
 };
 
 const SEEN = "bb-galas-seen"; // remembers that this browser has scrolled through the years once
@@ -137,7 +138,9 @@ export function ScrollTotals({ steps, goal, sponsorHref }: { steps: TotalStep[];
               </p>
             </div>
             <p className="st__amount">
-              {s.current && s.amount === 0 ? (
+              {s.unpublished ? (
+                <span className="st__of st__of--na">Total not published</span>
+              ) : s.current && s.amount === 0 ? (
                 <>
                   <span className="st__of">Goal </span>
                   <span className="money">{fmt(goal)}</span>
@@ -188,7 +191,7 @@ export function ScrollTotals({ steps, goal, sponsorHref }: { steps: TotalStep[];
       <ol className="sr-only">
         {steps.map((x) => (
           <li key={x.year}>
-            {x.year}, {x.word}: {x.current ? (x.amount > 0 ? `${fmt(x.amount)} raised so far of a ${fmt(goal)} goal` : `goal ${fmt(goal)}`) : `${x.approx ? "about " : ""}${fmt(x.amount)} raised`}. {x.meta}.
+            {x.year}, {x.word}: {x.unpublished ? "total not published" : x.current ? (x.amount > 0 ? `${fmt(x.amount)} raised so far of a ${fmt(goal)} goal` : `goal ${fmt(goal)}`) : `${x.approx ? "about " : ""}${fmt(x.amount)} raised`}. {x.meta}.
             {" "}
             {x.current ? "Raising money for" : "Raised money for"} {x.causes.join(", ")}.
           </li>

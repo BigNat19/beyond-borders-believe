@@ -32,7 +32,7 @@ export function SemesterGallery() {
       <div className="wrap">
         <div className="section__head">
           <h2 id="semester-title">This semester so far</h2>
-          <p className="lead">The class putting on Believe, from the first week of the semester to now.</p>
+          <p className="lead">The class behind Believe, from the first week of the semester to the present.</p>
         </div>
       </div>
       <Carousel slides={slides} label="Photos from this semester" />

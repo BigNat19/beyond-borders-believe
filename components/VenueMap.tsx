@@ -35,7 +35,6 @@ const CHIPS: { group: string; spots: { id: SpotId; label: string; icon: ReactNod
     group: "Online",
     spots: [
       { id: "online-social", label: "Social media recognition", icon: <path d="M3 4h10v7H7l-3 2v-2H3z" /> },
-      { id: "online-featured", label: "Featured social placement", icon: <path d="M8 2.5a3.5 3.5 0 0 1 3.5 3.5c0 2.6-3.5 7-3.5 7S4.5 8.6 4.5 6A3.5 3.5 0 0 1 8 2.5zM8 5v2" /> },
       { id: "online-posts", label: "3 featured social posts", icon: <path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4z" /> },
       { id: "online-videos", label: "Event videos", icon: <path d="M2.5 3.5h11v9h-11zM7 6v4l3-2z" /> },
     ],

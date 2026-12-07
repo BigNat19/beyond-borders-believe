@@ -67,7 +67,7 @@ export const siteSchema = z.strictObject({
     startTime: time,
     endTime: time,
     venue: text("River Run Centre").min(1, "can't be empty"),
-    venueArea: text("Woolwich Street, downtown Guelph").min(1, "can't be empty"),
+    venueArea: text("35 Woolwich Street, Guelph, ON N1H 3V1").min(1, "can't be empty"),
     directionsUrl: webUrl,
     programLines: z.array(text("Silent auction").min(1, "can't be an empty line"), e("must be a list in square brackets, like [\"Student speeches\", \"Silent auction\"]")),
     isComplete: flag,
@@ -113,6 +113,12 @@ export const siteSchema = z.strictObject({
     formEmail: z
       .string(e("must be the email address the sponsor form sends to, in quotes"))
       .refine((s) => s === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || /^[a-f0-9]{20,}$/i.test(s), "must be a full email address (or the form alias FormSubmit gives you), or \"\"")
+      .default(""),
+    // Forminit form ID (app.forminit.com → the form → Form ID, form in Public mode). When set, the
+    // sponsor form posts to Forminit; formEmail (FormSubmit) is only used while this is "".
+    formId: z
+      .string(e("must be the Forminit Form ID in quotes, or \"\""))
+      .refine((s) => s === "" || /^[A-Za-z0-9_-]{3,}$/.test(s), "must be the Form ID from Forminit (letters, numbers, - and _), or \"\"")
       .default(""),
     emailSubject: text("Sponsoring Beyond Borders Believe").min(1, "can't be empty"),
     // which Main Stage box(es) the box-ticket sponsor gets; empty = not decided yet (all boxes shown)
@@ -186,7 +192,6 @@ export const siteSchema = z.strictObject({
   program: z.strictObject({
     founded: z.number().int().min(1990).max(2100),
     founder: text("Mike Parsons"),
-    school: text("Centennial CVI"),
     board: text("Upper Grand District School Board"),
     alumni: text("770+"),
     totalRaised: dollars,

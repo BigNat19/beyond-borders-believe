@@ -158,7 +158,7 @@ function OpenTier({
   const active = hover?.spot ?? null;
   const caption = active
     ? `${active === "seats" && boxes.length ? `Box tickets: ${boxes.map(boxName).join("; ")}` : SPOT_PHRASE[active]} · ${lit.has(active) ? "included" : unlocks[active] ? `unlocks at ${unlocks[active]}` : "not part of this tier"}`
-    : `Your business shows up in ${lit.size} of ${total} places. Point at a perk to find it.`;
+    : `Your business is featured in ${lit.size} of ${total} places. Select a perk to see where it appears.`;
 
   // "Everything in Silver, plus more" only when it is true: every perk of the tier below is here,
   // or replaced by a bigger version of it; otherwise the honest count.

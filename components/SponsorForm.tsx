@@ -1,9 +1,8 @@
 "use client";
 
-// The sponsor inquiry form. It posts to FormSubmit (formsubmit.co), which emails each inquiry to
-// sponsorship.formEmail in content/site.json; no server of our own is needed on GitHub Pages.
-// The first inquiry sends an "Activate form" email to that address: open it and click the link
-// once, then every inquiry after that arrives as a normal email. Errors show under their fields
+// The sponsor inquiry form. It posts to Forminit (forminit.com) when sponsorship.formId is set in
+// content/site.json, which stores each inquiry and emails it to the Forminit account's address;
+// otherwise to FormSubmit (formsubmit.co) for sponsorship.formEmail. No server of our own is needed. Errors show under their fields
 // on submit. On send, the button draws a checkmark and holds 2 seconds before the thank-you.
 //
 // Speed: FormSubmit's server often takes 15-30 seconds to answer. So the form
@@ -19,11 +18,24 @@ import { preconnect } from "react-dom";
 type Fields = { name: string; company: string; email: string; phone: string; tier: string; message: string };
 const EMPTY: Fields = { name: "", company: "", email: "", phone: "", tier: "", message: "" };
 
-export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; tiers: { id: string; name: string }[]; subject: string }) {
+// If the send fails (FormSubmit down, no connection), the form offers to open the visitor's own
+// email app with the whole inquiry already written, addressed to the sales team.
+export function SponsorForm({
+  endpoint,
+  tiers,
+  subject,
+  mailTo,
+}: {
+  endpoint: string;
+  tiers: { id: string; name: string }[];
+  subject: string;
+  mailTo?: string;
+}) {
   const [f, setF] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<"idle" | "checking" | "sent" | "failed">("idle");
   const [note, setNote] = useState("");
+  const [fallback, setFallback] = useState<string | null>(null);
   const [honey, setHoney] = useState("");
   const form = useRef<HTMLFormElement>(null);
   preconnect(new URL(endpoint).origin, { crossOrigin: "anonymous" });
@@ -43,10 +55,10 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
   function check(v: Fields) {
     const out: Partial<Record<keyof Fields, string>> = {};
     if (!v.name.trim()) out.name = "Write your name.";
-    if (!v.company.trim()) out.company = "Write your business or organization.";
-    if (!v.email.trim()) out.email = "Write an email address so the sales team can reply.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) out.email = "Write a full email address, like name@business.ca.";
-    if (v.phone.trim() && !/^\+?[0-9][0-9 ().-]{6,}$/.test(v.phone.trim())) out.phone = "Write a phone number like 519-555-0123, or leave it blank.";
+    if (!v.company.trim()) out.company = "Please enter your business or organization.";
+    if (!v.email.trim()) out.email = "Please enter an email address so the sales team can reply.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) out.email = "Please enter a complete email address, such as name@business.ca.";
+    if (v.phone.trim() && !/^\+?[0-9][0-9 ().-]{6,}$/.test(v.phone.trim())) out.phone = "Please enter a phone number such as 519-555-0123, or leave this field blank.";
     return out;
   }
 
@@ -68,7 +80,18 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
     const sent = f;
     const firstName = sent.name.trim().split(" ")[0];
     const tierName = tiers.find((t) => t.id === sent.tier)?.name ?? "Not sure yet";
-    const body = new URLSearchParams({
+    // Forminit stores only fields named fi-<type>-<name>; FormSubmit takes plain names
+    const forminit = new URL(endpoint).hostname.endsWith("forminit.com");
+    const body = forminit
+      ? new URLSearchParams({
+          "fi-sender-fullName": sent.name.trim(),
+          "fi-sender-company": sent.company.trim(),
+          "fi-sender-email": sent.email.trim(),
+          ...(sent.phone.trim() ? { "fi-sender-phone": sent.phone.trim() } : {}),
+          "fi-text-tier": tierName,
+          "fi-text-message": sent.message.trim() || "No message",
+        })
+      : new URLSearchParams({
       Name: sent.name.trim(),
       Company: sent.company.trim(),
       email: sent.email.trim(),
@@ -85,8 +108,21 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
     setNote("Sending…");
     let failed: string | null = null;
     let shown = false;
+    setFallback(null);
     const fail = (why: string) => {
       failed = why;
+      if (mailTo) {
+        const text = [
+          `Name: ${sent.name.trim()}`,
+          `Company: ${sent.company.trim()}`,
+          `Email: ${sent.email.trim()}`,
+          `Phone: ${sent.phone.trim() || "Not given"}`,
+          `Tier of interest: ${tierName}`,
+          "",
+          sent.message.trim(),
+        ].join("\n");
+        setFallback(`mailto:${mailTo}?subject=${encodeURIComponent(`${subject}: ${sent.company.trim()} (${tierName})`)}&body=${encodeURIComponent(text)}`);
+      }
       if (!shown) return; // the 2-second pause will show it
       setStatus("failed");
       setNote(why);
@@ -100,7 +136,7 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
         return; // fields were never cleared
       }
       setStatus("sent");
-      setNote(`Thanks, ${firstName}. Your sponsor inquiry is on its way to the sales team, and they will be in touch.`);
+      setNote(`Thank you, ${firstName}. Your sponsorship inquiry has been sent to the sales team, who will be in touch shortly.`);
       setF(EMPTY);
       setErrors({});
     }, 2000);
@@ -109,10 +145,10 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
       const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true });
       const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
       if (!(res.ok && String(data.success) === "true")) {
-        fail(data.message ? `Your inquiry didn't go through: ${data.message}` : "Your inquiry didn't go through. Please try again, or call the sales team.");
+        fail(data.message ? `Your inquiry could not be sent: ${data.message}` : "Your inquiry could not be sent. Please try again, or contact the sales team by phone.");
       }
     } catch {
-      fail("Your inquiry didn't go through (no connection). Please try again, or call the sales team.");
+      fail("Your inquiry could not be sent because of a connection problem. Please try again, or contact the sales team by phone.");
     }
   }
 
@@ -169,6 +205,15 @@ export function SponsorForm({ endpoint, tiers, subject }: { endpoint: string; ti
         </button>
         <p className={`form__status${status === "sent" ? " is-sent" : status === "failed" ? " is-failed" : ""}`} role="status">
           {note}
+          {status === "failed" && fallback && (
+            <>
+              {" "}
+              <a className="link" href={fallback}>
+                Email your inquiry instead
+              </a>
+              , with your details already filled in.
+            </>
+          )}
         </p>
       </div>
     </form>
