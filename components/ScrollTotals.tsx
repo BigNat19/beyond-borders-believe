@@ -4,7 +4,8 @@
 // panel sticks to the screen while you scroll through it, and at each step the word, the year and
 // the total change, the number counts to its new value and the bar grows or shrinks against an
 // outline of this year's goal. The causes that year raised money for sit under the bar.
-// The year marks under the panel jump straight to a year. Screen readers get the same years as a
+// Once you reach this year's gala it stays put when you scroll back up; the year marks under
+// the panel jump straight to any year. Screen readers get the same years as a
 // plain list (the moving panel is hidden from them). Reduced motion: no counting, no bar easing.
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -27,6 +28,9 @@ export function ScrollTotals({ steps, goal, sponsorHref }: { steps: TotalStep[];
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(steps[0]?.amount ?? 0);
   const from = useRef(shown);
+  // once the reader reaches this year's gala it stays on screen when they scroll back up;
+  // a year mark releases it
+  const held = useRef(false);
   const scale = Math.max(goal, ...steps.map((s) => s.amount));
 
   // which step is on screen: how far through the tall section the page has scrolled
@@ -39,7 +43,10 @@ export function ScrollTotals({ steps, goal, sponsorHref }: { steps: TotalStep[];
       const r = el.getBoundingClientRect();
       const run = el.offsetHeight - window.innerHeight;
       const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
-      setI(Math.min(steps.length - 1, Math.floor(p * steps.length)));
+      const last = steps.length - 1;
+      const k = Math.min(last, Math.floor(p * steps.length));
+      if (k === last) held.current = true;
+      setI(held.current ? last : k);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(read);
@@ -79,6 +86,7 @@ export function ScrollTotals({ steps, goal, sponsorHref }: { steps: TotalStep[];
     (k: number) => {
       const el = root.current;
       if (!el) return;
+      held.current = false;
       const run = el.offsetHeight - window.innerHeight;
       const top = el.getBoundingClientRect().top + window.scrollY + ((k + 0.5) / steps.length) * run;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
