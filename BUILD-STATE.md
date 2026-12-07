@@ -10,7 +10,7 @@ Live: https://bignat19.github.io/beyond-borders-believe/ · Repo: https://github
 - `CONTENT-GUIDE.md` for non-coders.
 - Image pipeline (`scripts/build-images.mjs`, prebuild): hero AVIF/WebP/JPG (≤1600 px, never wider than source), share image, favicons.
 - Hidden pages: `scripts/postbuild.mjs` removes `out/entertainment*`, `out/team*` while flags are false; also writes the prefetch payload names Next 16's client requests.
-- Pages: Home, Results, Info, Sponsors, Causes, Entertainment (hidden), Team (hidden), 404, sitemap, robots.
+- Pages: Home, Past galas (Results removed 2026-12-07), Info, Sponsors, Causes, Entertainment (hidden), Team (hidden), 404, sitemap, robots.
 - Tests: `npm test` (15 content tests, in CI). Live crawler: `npm run crawl -- <url>`. Plan: `docs/TESTING.md`. Deploy: `docs/DEPLOY-CHECKLIST.md`.
 - Section 10 checks: 1 (broken content fails readably) ✓, 5 (5 widths, all pages) ✓, 6 (flags) ✓, 7 (raised 150000) ✓, 8 (Lighthouse ≥ 90) ✓, 9 (live crawl, 0 broken) ✓.
 - Design gate: GATE: OPEN 27 after 3 rounds (most remaining items conflict with the brief or contradict each other).

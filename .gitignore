@@ -22,3 +22,7 @@ build-kit/.claude/
 build-kit/.playwright-mcp/
 public/brand/*-badge-*.png
 public/brand/*-badge-*.webp
+# private working notes (Obsidian vault) and Claude pointers
+vault/
+CLAUDE.md
+build-kit/CLAUDE.md
