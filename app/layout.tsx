@@ -27,10 +27,13 @@ const text = localFont({
 
 export function generateMetadata(): Metadata {
   const c = getContent();
-  const description = `${c.event.fullTitle}: a student-run charity gala on ${new Date(c.event.date + "T12:00:00Z").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })} at the ${c.event.venue} in Guelph, raising money for ${c.causes.length} local causes.`;
+  const when = new Date(c.event.date + "T12:00:00Z").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  // Written for search results: the exact names people search for ("Beyond Borders Believe",
+  // "Beyond Borders charity gala") appear early.
+  const description = `${c.event.fullTitle}, the Beyond Borders charity gala in Guelph: a student-led evening on ${when} at the ${c.event.venue}, raising money for ${c.causes.length} local causes. Sponsorship and event details.`;
   return {
     metadataBase: new URL(SITE_ORIGIN + BASE_PATH + "/"),
-    title: { default: `${c.event.name}: student charity gala in Guelph`, template: `%s · ${c.event.name}` },
+    title: { default: `${c.event.fullTitle} · Guelph`, template: `%s · ${c.event.name} Charity Gala` },
     description,
     applicationName: c.event.name,
     openGraph: {

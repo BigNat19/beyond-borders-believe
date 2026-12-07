@@ -4,8 +4,9 @@ import { ScrollTotals, type TotalStep } from "@/components/ScrollTotals";
 import { getContent, longDate, money } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/galas/" },
   title: "Past galas",
-  description: "Every Beyond Borders class picks one word and builds a charity gala around it. Every word on record since 2017, what each gala raised and who it raised it for, with answers to common questions.",
+  description: "Past Beyond Borders charity galas: every Beyond Borders class picks one word and builds a charity gala around it. Every word on record since 2017, what each gala raised and who it raised it for, with answers to common questions.",
 };
 
 // Totals by year as one gold bar that changes as you scroll, oldest gala first (this year's at the

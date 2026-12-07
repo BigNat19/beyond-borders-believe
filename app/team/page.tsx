@@ -8,6 +8,7 @@ import { asset } from "@/lib/asset";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/team/" },
   title: "Our Team",
   description: "The Grade 12 students and teachers behind the Beyond Borders Believe charity gala in Guelph.",
 };

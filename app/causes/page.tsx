@@ -4,6 +4,7 @@ import { SponsorButton } from "@/components/SponsorButton";
 import { getContent, countWord } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/causes/" },
   title: "The Causes",
   description: "The local organizations the Beyond Borders Believe charity gala raises money for.",
 };

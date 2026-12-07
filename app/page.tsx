@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CauseList } from "@/components/CauseList";
 import { HeroImage } from "@/components/HeroImage";
@@ -7,7 +8,66 @@ import { SemesterGallery } from "@/components/SemesterGallery";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SponsorButton } from "@/components/SponsorButton";
 import { TierLadder } from "@/components/TierLadder";
+import { absolute } from "@/lib/asset";
 import { countWord, getContent, longDate, money, phoneText, timeLine, telHref } from "@/lib/content";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Search-engine data for the home page: the site's name (with the names people search for),
+ *  the organizing program and the event itself (date, times, venue address). Built from
+ *  content/site.json so it stays in step with the page. Guelph is on Eastern time (UTC-5 in January). */
+function searchData(c: ReturnType<typeof getContent>) {
+  const at = (t: string | null) => (t ? `${c.event.date}T${t}:00-05:00` : c.event.date);
+  const [street, city, provPostal] = c.event.venueArea.split(",").map((s) => s.trim());
+  const [region, ...postal] = (provPostal ?? "").split(" ");
+  const org = {
+    "@type": "Organization",
+    "@id": absolute("/#org"),
+    name: "Beyond Borders Leadership Program",
+    alternateName: ["Beyond Borders", c.event.name],
+    url: absolute("/"),
+    logo: absolute("/brand/believe-badge-512.png"),
+    sameAs: [c.footer.instagram],
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": absolute("/#website"),
+        name: c.event.name,
+        alternateName: [c.event.fullTitle, "Beyond Borders Charity Gala", "Beyond Borders Believe Gala"],
+        url: absolute("/"),
+        publisher: { "@id": absolute("/#org") },
+      },
+      org,
+      {
+        "@type": "Event",
+        name: c.event.fullTitle,
+        description: c.hero.subline,
+        startDate: at(c.event.startTime),
+        ...(c.event.endTime ? { endDate: at(c.event.endTime) } : {}),
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        image: [absolute("/og.jpg")],
+        url: absolute("/"),
+        location: {
+          "@type": "Place",
+          name: c.event.venue,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: street,
+            addressLocality: city,
+            addressRegion: region,
+            postalCode: postal.join(" "),
+            addressCountry: "CA",
+          },
+        },
+        organizer: { "@id": absolute("/#org") },
+      },
+    ],
+  };
+}
 
 export default function Home() {
   const c = getContent();
@@ -22,6 +82,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(searchData(c)).replace(/</g, "\\u003c") }} />
       {/* ------------------------------------------------------------ hero */}
       <section className="hero" data-enter aria-labelledby="hero-title">
         <HeroImage />

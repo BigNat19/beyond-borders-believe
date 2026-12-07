@@ -6,6 +6,7 @@ import { asset } from "@/lib/asset";
 import { formEndpoint, getContent, money, perksOf, phoneText, telHref } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sponsors/" },
   title: "Sponsors",
   description: "Sponsorship tiers for the Beyond Borders Believe charity gala in Guelph, from $1,000 to $10,000, what each one includes and where it shows up at the venue.",
 };

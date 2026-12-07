@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getContent, longDate, timeLine } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/info/" },
   title: "Event Info",
   description: "Date, time, venue and directions for the Beyond Borders Believe charity gala at the River Run Centre in Guelph.",
 };

@@ -5,6 +5,7 @@ import { asset } from "@/lib/asset";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/entertainment/" },
   title: "Entertainment",
   description: "The performers at the Beyond Borders Believe charity gala.",
 };
