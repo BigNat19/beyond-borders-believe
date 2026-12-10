@@ -95,7 +95,7 @@ export const siteSchema = z.strictObject({
     .array(
       z.strictObject({
         id,
-        name: text("Guelph Wish Fund").min(1, "can't be empty"),
+        name: text("Kids Wish Fund").min(1, "can't be empty"),
         description: text("One factual line from the charity's own site"),
         url: webUrl,
         needsReview,

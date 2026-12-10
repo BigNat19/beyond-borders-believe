@@ -46,7 +46,7 @@
     },
     {
       "id": "guelph-wish-fund",
-      "name": "Guelph Wish Fund",
+      "name": "Kids Wish Fund",
       "description": "Grants wishes and provides support to children under the age of 19 in Guelph and Wellington County who are living with a significant illness, a life-altering injury, or a rare and debilitating syndrome.",
       "url": "https://www.kidswishfund.com/",
       "needsReview": false
@@ -480,7 +480,7 @@
     },
     {
       "q": "Where does the money go?",
-      "a": "This year's class has selected four local organizations: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, the Guelph Wish Fund, and the Upper Grand Learning Foundation.",
+      "a": "This year's class has selected four local organizations: the Nash Dunlop Community Fund, the Children's Foundation of Guelph and Wellington, the Kids Wish Fund, and the Upper Grand Learning Foundation.",
       "link": {
         "href": "/causes/",
         "label": "About the four Causes"

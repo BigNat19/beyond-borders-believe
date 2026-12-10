@@ -50,7 +50,7 @@ A gala planned and run by Grade 12 students, in its 14th year of a program that 
 - Program: founded 2012 by teacher Mike Parsons; 770+ alumni; $1,199,052 raised over 14 years.
 - Evolve gala, January 17, 2026, River Run Centre: $255,000.
 - Hero photo: `build-kit/hero-placeholder.jpg.JPG`, a night group shot of students at the OTTAWA sign. Cleared to use, but it is a **placeholder**: the team will replace it with a final photo via `hero.image`, so the layout and crop must survive a different photo. Used in the hero and the share image only.
-- Causes: Nash Dunlop Community Fund, Children's Foundation of Guelph and Wellington, Guelph Wish Fund. No splits between causes.
+- Causes: Nash Dunlop Community Fund, Children's Foundation of Guelph and Wellington, Kids Wish Fund (formerly Guelph Wish Fund). No splits between causes.
 - Absent and never to be fabricated: testimonials, sponsor names, performer names, times, archive photos (minors; permission unconfirmed).
 
 ## Product Principles

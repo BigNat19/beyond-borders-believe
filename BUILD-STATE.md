@@ -24,4 +24,4 @@ Live: https://beyondbordersbelieve.ca/ (custom domain, GoDaddy DNS; the old gith
 ## Open decisions
 - 21st.dev Spotlight Card CLI install was blocked by this session's permission check; the card is hand-built from the component's documented behaviour (`components/SpotlightCard.tsx`). To try the real one: `npx @21st-dev/cli add jahed/spotlight-card`.
 - Who issues tax receipts (Bronze/Silver tiers promise one).
-- Guelph Wish Fund's site now brands itself "Kids Wish Fund"; the site uses "Guelph Wish Fund" per the brief.
+- The cause formerly called Guelph Wish Fund is now "Kids Wish Fund" (renamed at the team's request, 2026-12-10). The 2026 Evolve record keeps the name it had then.
