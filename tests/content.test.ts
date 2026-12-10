@@ -98,6 +98,7 @@ test("money is Canadian dollars with no cents", () => {
 
 test("the nav pill reads Goal at $0 and $X raised after", () => {
   const c = clone();
+  c.fundraising.raised = 0;
   assert.equal(pillLabel(parsed(c)), "Goal $300,000");
   c.fundraising.raised = 150000;
   assert.equal(pillLabel(parsed(c)), "$150,000 raised");
