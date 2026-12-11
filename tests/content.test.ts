@@ -185,7 +185,21 @@ test("past galas: a year can't be listed twice, and a missing total can't be 'ab
   c.galas.items[1].year = c.galas.items[0].year;
   assert.match(problems(c).join("\n"), /galas\.items\[1\]\.year: \d+ is listed twice/);
   const d = clone();
-  const unknown = d.galas.items.find((g: { raised: number | null }) => g.raised === null);
-  unknown.approx = true;
+  d.galas.items[0].raised = null;
+  d.galas.items[0].approx = true;
   assert.match(problems(d).join("\n"), /there's no total to be approximate/);
+});
+
+test("the money raised updater reads the amounts people type", async () => {
+  // @ts-expect-error plain .mjs script with no type declarations
+  const { parseAmount } = await import("../scripts/set-raised.mjs");
+  assert.equal(parseAmount("30000"), 30000);
+  assert.equal(parseAmount("$30,000"), 30000);
+  assert.equal(parseAmount(" 26.5k "), 26500);
+  assert.equal(parseAmount("48,816"), 48816);
+  assert.equal(parseAmount("0"), 0);
+  assert.equal(parseAmount("abc"), null);
+  assert.equal(parseAmount("-5"), null);
+  assert.equal(parseAmount(""), null);
+  assert.equal(parseAmount("99999999"), null);
 });

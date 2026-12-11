@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 // Totals by year as one gold bar that changes as you scroll, oldest gala first (this year's at the
-// end), with the causes each year raised money for under the bar. Years with no published total
-// are listed after it, then the FAQ. Content: galas and faq in content/site.json.
+// end), with the causes each year raised money for under the bar. Years with no published total (raised null)
+// show "Total not published" as a step. Then the FAQ. Content: galas and faq in content/site.json.
 export default function Galas() {
   const c = getContent();
   const { event, fundraising, program, galas, faq } = c;
@@ -51,7 +51,7 @@ export default function Galas() {
         <h1 id="galas-title">One class, one word</h1>
         <p className="lead">
           Each Beyond Borders class selects one word and builds its charity gala around it. Below are the galas on record, the amount each
-          raised where it was published, and the organizations each one supported. Since {program.founded}, Beyond Borders students have raised{" "}
+          raised, and the organizations each one supported. Since {program.founded}, Beyond Borders students have raised{" "}
           <span className="money">{money(program.totalRaised)}</span>.
           {earliest > program.founded + 1 && (
             <>

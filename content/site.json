@@ -413,7 +413,7 @@
         "word": "Kairos",
         "when": "January 12, 2019",
         "where": "River Run Centre",
-        "raised": null,
+        "raised": 125000,
         "approx": false,
         "causes": [
           "Guelph General Hospital",
@@ -421,7 +421,8 @@
           "Doctors Without Borders"
         ],
         "sources": [
-          "UGDSB"
+          "UGDSB",
+          "Beyond Borders team"
         ]
       },
       {
@@ -429,7 +430,7 @@
         "word": "Ambition",
         "when": "January 13, 2018",
         "where": "River Run Centre",
-        "raised": null,
+        "raised": 48816,
         "approx": false,
         "causes": [
           "Mount Sinai twin-to-twin transfusion unit",
@@ -438,7 +439,8 @@
         ],
         "sources": [
           "UGDSB",
-          "Global News"
+          "Global News",
+          "Beyond Borders team"
         ]
       },
       {
@@ -446,13 +448,14 @@
         "word": "Limitless",
         "when": "January 14, 2017",
         "where": "River Run Centre",
-        "raised": null,
+        "raised": 35000,
         "approx": false,
         "causes": [
           "Mount Sinai Hospital twin-to-twin transfusion program"
         ],
         "sources": [
-          "GuelphToday"
+          "GuelphToday",
+          "Beyond Borders team"
         ]
       }
     ]
@@ -491,8 +494,8 @@
       "a": "Evolve, last year's gala, raised $255,000, the highest total on record. Believe has set a goal of $300,000."
     },
     {
-      "q": "Why do some years have no total?",
-      "a": "Totals are listed only where an amount was published. For 2017 to 2019, records of each gala exist but the amount raised was not published, and no records were found for 2013 to 2016. If you have this information, please contact the sales team."
+      "q": "Why do some years have no record?",
+      "a": "Every gala from 2017 onward is listed with its total. No records were found for the 2013 to 2016 galas. If you have this information, please contact the sales team."
     },
     {
       "q": "Why don't the yearly totals add up to $1,199,052?",

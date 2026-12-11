@@ -1,0 +1,62 @@
+name: Update money raised
+
+# The button for the money raised bar. On GitHub: Actions → "Update money raised" → Run workflow,
+# type the new total, press Run. It saves the amount to content/site.json, then starts the deploy;
+# the site shows the new amount in about 2 minutes. Only people with write access to the repo see the button.
+on:
+  workflow_dispatch:
+    inputs:
+      amount:
+        description: "Total raised so far (for example 30000, $30,000 or 30k)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-raised
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set the amount
+        id: set
+        env:
+          AMOUNT: ${{ inputs.amount }}
+        run: node scripts/set-raised.mjs
+
+      - name: Check the content
+        run: |
+          npm ci
+          npm run validate
+
+      - name: Save
+        env:
+          SUMMARY: ${{ steps.set.outputs.summary }}
+        run: |
+          if git diff --quiet content/site.json; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add content/site.json
+          git commit -m "$SUMMARY (updated by ${GITHUB_ACTOR})"
+          git push
+
+      # A push made by this workflow does not start other workflows by itself, so start the deploy here.
+      - name: Deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

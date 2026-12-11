@@ -39,7 +39,18 @@ Some items have `"needsReview": true`. It means someone on the team still needs 
 
 ### Update the fundraising total
 
-Find the `fundraising` section and change `raised` and `updatedAt`:
+**The quick way (no file editing):**
+
+1. Sign in to GitHub and open the repository (github.com/BigNat19/beyond-borders-believe).
+2. Click the **Actions** tab, then **Update money raised** in the list on the left.
+3. Click **Run workflow**, type the new total in the box (`30000`, `$30,000` and `30k` all work), and click the green **Run workflow** button.
+4. In about 2 minutes the site shows the new amount. The date is set for you.
+
+Only people with write access to the repository can see the button. If the amount is mistyped, the run fails with a red X and the site doesn't change; run it again with the right number.
+
+On a computer with the project, `npm run raised -- 30000` does the same edit locally (then commit and push).
+
+**By hand:** find the `fundraising` section and change `raised` and `updatedAt`:
 
 ```json
 "fundraising": {
@@ -188,7 +199,7 @@ The "This semester so far" carousel on the home page shows the photos in `galler
 The Past galas page ("One class, one word") lists each earlier gala from `galas.items`, newest first. This year's gala is added at the top automatically from `event` and `fundraising`.
 
 ```json
-{ "year": 2026, "word": "Evolve", "when": "January 17, 2026", "where": "River Run Centre", "raised": 255000, "approx": false, "causes": ["Guelph Wish Fund"], "sources": ["UGDSB"] }
+{ "year": 2026, "word": "Evolve", "when": "January 17, 2026", "where": "River Run Centre", "raised": 255000, "approx": false, "causes": ["Kids Wish Fund"], "sources": ["UGDSB"] }
 ```
 
 - `raised` is whole dollars with no `$` or commas. Use `null` when no total was published; the row then says "Total not published".
