@@ -526,7 +526,7 @@ a { color: inherit; }
 }
 html.m-enter:not(.m-entered) [data-rise] {
   animation: rise 640ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
+  animation-delay: calc(var(--d, 0ms) + var(--pl-d, 0ms));
 }
 
 /* --------------------------------------------------------------- progress */
@@ -572,7 +572,7 @@ html.m-enter:not(.m-entered) [data-rise] {
   from { transform: scaleX(0); }
 }
 html.m-enter:not(.m-entered) [data-fill] {
-  animation: fill 900ms var(--ease-in-out) 320ms both;
+  animation: fill 900ms var(--ease-in-out) calc(320ms + var(--pl-d, 0ms)) both;
 }
 .progress__note { font-size: var(--t-small); color: var(--ivory-muted); }
 .progress--large { max-width: none; gap: var(--s-4); }
@@ -1086,7 +1086,7 @@ a.spot:active { transform: scale(0.985); }
 /* --------------------------------------------------------------- reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  html.m-enter:not(.m-entered) [data-rise] { animation: fade-in 220ms linear both; animation-delay: 0ms; }
+  html.m-enter:not(.m-entered) [data-rise] { animation: fade-in 220ms linear both; animation-delay: var(--pl-d, 0ms); }
   html.m-enter:not(.m-entered) [data-fill] { animation: none; }
   .btn:active, .raised-pill:active, .nav__toggle:active, a.spot:active { transform: none; }
   a.spot:hover { transform: none; }
@@ -1285,3 +1285,85 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .faq__item summary:hover span { color: var(--gold-light); } }
 .faq__answer { padding-bottom: var(--s-5); display: grid; gap: var(--s-3); color: var(--ivory-muted); max-width: 44rem; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .faq__item summary svg { transition: none; } }
+
+/* --------------------------------------------------------------- opening logo (components/Preloader) */
+/* Shown only while html.pl-on is set (first page of a browser tab). 1.7 s: the Beyond Borders badge
+   settles in (0.2 s), holds, turns one and a half times onto the Believe badge (0.73 s), holds,
+   then the screen fades into the site (0.35 s). */
+.pl { display: none; }
+html.pl-on { overflow: hidden; }
+html.pl-on .pl {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(70vmax circle at 50% 46%, var(--navy-lift), var(--navy) 55%, var(--navy-deep));
+  animation: pl-out 1700ms linear both;
+  pointer-events: none;
+}
+.pl__stage {
+  /* the fade and the push-in live here: opacity on the coin itself would flatten its 3D turn */
+  perspective: 900px;
+  animation: pl-in 1700ms both;
+}
+.pl__coin {
+  position: relative;
+  width: min(46vw, 210px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  animation: pl-turn 1700ms both;
+}
+.pl__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0 0 3px var(--gold), 0 18px 50px rgb(0 0 0 / 0.45);
+}
+.pl__face--back { transform: rotateY(180deg); }
+@keyframes pl-in {
+  0% { opacity: 0; transform: scale(0.88); animation-timing-function: var(--ease-out); }
+  12% { opacity: 1; transform: scale(1); }
+  79% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes pl-turn {
+  0%, 25% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  68%, 100% { transform: rotateY(540deg); }
+}
+@keyframes pl-out {
+  0%, 79% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no turning: the Believe badge fades in over the Beyond Borders badge */
+  .pl__stage { animation: fade-in 200ms linear both; }
+  .pl__coin { animation: none; }
+  .pl__face--back { transform: none; backface-visibility: visible; animation: pl-swap 1700ms linear both; }
+  @keyframes pl-swap { 0%, 35% { opacity: 0; } 55%, 100% { opacity: 1; } }
+}
+
+/* --------------------------------------------------------------- donations under the lowest tier (components/DonateBox) */
+.donate {
+  margin-top: var(--s-6);
+  padding: var(--s-5) var(--s-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  flex-wrap: wrap;
+  scroll-margin-top: calc(var(--nav-h) + var(--nav-top) * 2 + 24px);
+}
+.donate__text { flex: 1 1 26rem; min-width: 0; }
+.donate__title { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2; margin: 0 0 var(--s-2); }
+.donate__text p { margin: 0; color: var(--ivory-muted); max-width: 46rem; }
+.donate__btn { flex: none; }
+@media (max-width: 639px) {
+  .donate { padding: var(--s-5); }
+  .donate__btn { width: 100%; }
+}

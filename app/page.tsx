@@ -8,6 +8,7 @@ import { SemesterGallery } from "@/components/SemesterGallery";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SponsorButton } from "@/components/SponsorButton";
 import { TierLadder } from "@/components/TierLadder";
+import { DonateBox } from "@/components/DonateBox";
 import { absolute } from "@/lib/asset";
 import { countWord, getContent, longDate, money, phoneText, timeLine, telHref } from "@/lib/content";
 
@@ -210,6 +211,7 @@ export default function Home() {
               </p>
             )}
           </div>
+          <DonateBox compact />
         </div>
       </section>
 

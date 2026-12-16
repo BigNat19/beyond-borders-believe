@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Nav } from "@/components/Nav";
+import { Preloader } from "@/components/Preloader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SponsorButton } from "@/components/SponsorButton";
 import { absolute, asset, BASE_PATH, SITE_ORIGIN } from "@/lib/asset";
@@ -59,10 +60,12 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// The opening logo (components/Preloader) shows once per browser tab: html.pl-on shows it, and
+// --pl-d holds the hero's entrance back until the logo has turned (1500 ms).
 // The hero's entrance runs once: html.m-enter lets its CSS hide the start frame, and only a
 // script can set it, so the hero stands whole without scripts. m-entered ends it for later visits.
 const enterScript =
-  "(function(h){h.classList.add('m-enter');setTimeout(function(){h.classList.add('m-enter-done')},700);setTimeout(function(){h.classList.add('m-entered')},2400)})(document.documentElement)";
+  "(function(h){var d=0;try{if(!sessionStorage.getItem('bb-intro')){sessionStorage.setItem('bb-intro','1');d=1500;h.classList.add('pl-on');setTimeout(function(){h.classList.remove('pl-on')},1800)}}catch(e){}h.style.setProperty('--pl-d',d+'ms');h.classList.add('m-enter');setTimeout(function(){h.classList.add('m-enter-done')},700+d);setTimeout(function(){h.classList.add('m-entered')},2400+d)})(document.documentElement)";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const c = getContent();
@@ -74,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: enterScript }} />
       </head>
       <body>
+        <Preloader />
         <Nav
           items={navItems(c)}
           brandPrefix={prefix}

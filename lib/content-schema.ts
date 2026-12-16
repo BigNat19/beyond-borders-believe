@@ -121,6 +121,11 @@ export const siteSchema = z.strictObject({
       .refine((s) => s === "" || /^[A-Za-z0-9_-]{3,}$/.test(s), "must be the Form ID from Forminit (letters, numbers, - and _), or \"\"")
       .default(""),
     emailSubject: text("Sponsoring Beyond Borders Believe").min(1, "can't be empty"),
+    // Donations under the lowest tier: a payment page (School Cash Online). "" hides the "Donate online" box.
+    donateUrl: z
+      .string(e("must be a web address in quotes, starting with https://, or \"\""))
+      .refine((s) => s === "" || /^https:\/\/\S+$/.test(s), "must start with https://, or be \"\"")
+      .default(""),
     // which Main Stage box(es) the box-ticket sponsor gets; empty = not decided yet (all boxes shown)
     boxes: z
       .array(z.enum(BOX_IDS, e(`must be one of the Main Stage boxes: ${BOX_IDS.join(", ")}`)))

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DonateBox } from "@/components/DonateBox";
 import { SponsorForm } from "@/components/SponsorForm";
 import { SponsorTiers, type TierView } from "@/components/SponsorTiers";
 import type { SpotId } from "@/components/VenueMap";
@@ -41,6 +42,7 @@ export default function Sponsors() {
       <section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-label="Sponsorship tiers">
         <div className="wrap">
           <SponsorTiers tiers={views} boxes={sponsorship.boxes} />
+          <DonateBox id="donate" />
         </div>
       </section>
 

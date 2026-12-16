@@ -65,6 +65,7 @@
     "formEmail": "beyondbordersales@gmail.com",
     "formId": "xa9gu05kdfb",
     "emailSubject": "Sponsoring Beyond Borders Believe",
+    "donateUrl": "https://ugdsb.schoolcashonline.com/Fee/Details/131915/64/False/True",
     "boxes": [],
     "perks": [
       {
@@ -508,6 +509,10 @@
         "href": "/sponsors/",
         "label": "See the sponsor tiers"
       }
+    },
+    {
+      "q": "Can I donate less than $1,000?",
+      "a": "Yes. Donations under $1,000 can be made online through School Cash Online, the Upper Grand District School Board's payment site. Use the Donate online button on the Sponsors page."
     },
     {
       "q": "How can my business sponsor Believe?",
