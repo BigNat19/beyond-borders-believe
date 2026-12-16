@@ -1287,9 +1287,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .faq__item summary svg { transition: none; } }
 
 /* --------------------------------------------------------------- opening logo (components/Preloader) */
-/* Shown only while html.pl-on is set (first page of a browser tab). 1.7 s: the Beyond Borders badge
-   settles in (0.2 s), holds, turns one and a half times onto the Believe badge (0.73 s), holds,
-   then the screen fades into the site (0.35 s). */
+/* Shown only while html.pl-on is set (first page of a browser tab). 2.6 s: the Beyond Borders coin
+   settles in (0.35 s), holds, turns one and a half times onto the Believe side (1.05 s), holds,
+   then the screen fades into the site (0.5 s). Coin faces: public/brand/coin-*.webp, cut from the
+   logo intro render (media/logo-intro) and media/preloader/coin_front.py. */
 .pl { display: none; }
 html.pl-on { overflow: hidden; }
 html.pl-on .pl {
@@ -1298,21 +1299,21 @@ html.pl-on .pl {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: radial-gradient(70vmax circle at 50% 46%, var(--navy-lift), var(--navy) 55%, var(--navy-deep));
-  animation: pl-out 1700ms linear both;
+  background: radial-gradient(60vmax circle at 50% 46%, #0c1c37 0%, #060e1c 50%, #02050b 100%);
+  animation: pl-out 2600ms linear both;
   pointer-events: none;
 }
 .pl__stage {
   /* the fade and the push-in live here: opacity on the coin itself would flatten its 3D turn */
   perspective: 900px;
-  animation: pl-in 1700ms both;
+  animation: pl-in 2600ms both;
 }
 .pl__coin {
   position: relative;
-  width: min(46vw, 210px);
+  width: min(54vw, 240px);
   aspect-ratio: 1;
   transform-style: preserve-3d;
-  animation: pl-turn 1700ms both;
+  animation: pl-turn 2600ms both;
 }
 .pl__face {
   position: absolute;
@@ -1323,28 +1324,28 @@ html.pl-on .pl {
   object-fit: cover;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 0 0 3px var(--gold), 0 18px 50px rgb(0 0 0 / 0.45);
+  box-shadow: 0 22px 60px rgb(0 0 0 / 0.55);
 }
 .pl__face--back { transform: rotateY(180deg); }
 @keyframes pl-in {
   0% { opacity: 0; transform: scale(0.88); animation-timing-function: var(--ease-out); }
-  12% { opacity: 1; transform: scale(1); }
-  79% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  13.5% { opacity: 1; transform: scale(1); }
+  81% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
   100% { opacity: 1; transform: scale(1.08); }
 }
 @keyframes pl-turn {
-  0%, 25% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  68%, 100% { transform: rotateY(540deg); }
+  0%, 27% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  67%, 100% { transform: rotateY(540deg); }
 }
 @keyframes pl-out {
-  0%, 79% { opacity: 1; visibility: visible; }
+  0%, 81% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   /* no turning: the Believe badge fades in over the Beyond Borders badge */
   .pl__stage { animation: fade-in 200ms linear both; }
   .pl__coin { animation: none; }
-  .pl__face--back { transform: none; backface-visibility: visible; animation: pl-swap 1700ms linear both; }
+  .pl__face--back { transform: none; backface-visibility: visible; animation: pl-swap 2600ms linear both; }
   @keyframes pl-swap { 0%, 35% { opacity: 0; } 55%, 100% { opacity: 1; } }
 }
 
