@@ -40,7 +40,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "en_CA",
-      siteName: c.event.fullTitle,
+      siteName: c.event.name,
       title: c.event.fullTitle,
       description,
       url: absolute("/"),
